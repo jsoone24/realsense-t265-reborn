@@ -1,14 +1,26 @@
 # T265 Reborn
 
-Use a RealSense T265 on a modern Linux toolchain, or develop stereo depth and mapping algorithms without a camera. The Python package reads synthetic frames, neutral recordings and SDK streams through a common interface. The geometry header also works in a C++17 project.
+T265 Reborn computes depth from stereo images and builds maps on Linux. Start with synthetic frames on the CPU or connect a RealSense T265 using the [hardware setup guide](docs/reproduce.md). The Python package reads synthetic frames, neutral recordings and SDK streams through a common interface. The geometry header also works in a C++17 project.
 
 [한국어 시작 안내](START_HERE.md) · [API](docs/api.md) · [Compatibility](docs/compatibility.md) · [Known issues](docs/known-issues.md)
 
-This independent project has no affiliation with Intel or RealSense. This source snapshot is under review. Original project code is available under the [MIT License](LICENSE). [SDK and USB/IP patches](patches/README.md) have separate Apache-2.0 and GPL-3.0-only terms. See [third-party terms](THIRD_PARTY_NOTICES.md) before using the patches.
+This independent project has no affiliation with Intel or RealSense. Original project code is available under the [MIT License](LICENSE). [SDK and USB/IP patches](patches/README.md) have separate Apache-2.0 and GPL-3.0-only terms. See [third-party terms](THIRD_PARTY_NOTICES.md) before using the patches.
 
 **Source distribution only.** Optional T265 builds can embed proprietary firmware.
 Do not publish locally built SDK binaries, staged libraries, firmware caches or
 system images on the strength of the source license. See the [firmware boundary](THIRD_PARTY_NOTICES.md#firmware-and-compiled-artifacts).
+
+## Check the geometry header
+
+With a C++17 compiler, run this standalone check from the repository root. It requires no Python environment, SDK or camera.
+
+```bash
+mkdir -p private
+c++ -std=c++17 -Iinclude examples/geometry.cpp -o private/geometry-example
+./private/geometry-example
+```
+
+Look for `geometry PASS`. This checks disparity correction and projection with known inputs. See [verification status](STATUS.md) for the hardware tests that remain open.
 
 ## Try the CPU pipeline
 
