@@ -1,0 +1,13 @@
+T265 Reborn modification to librealsense v2.50.0 (2026-10-02): gcc13 cstdint.
+See patches/README.md for original notices and scope.
+
+--- a/common/sw-update/http-downloader.h
++++ b/common/sw-update/http-downloader.h
+@@ -3,6 +3,7 @@
+ 
+ #pragma once
+ 
++#include <cstdint>
+ #include <string>
+ #include <functional>
+ #include <vector>

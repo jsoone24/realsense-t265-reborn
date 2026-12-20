@@ -1,0 +1,185 @@
+{
+  "schema": 1,
+  "created_utc": "2026-10-03T14:09:45.127204+00:00",
+  "status": "PASS_REVIEWED_FOLLOWUP_WITH_FAILURES_PRESERVED",
+  "base_commit": "private-revision-57",
+  "workers": [
+    {
+      "role": "research",
+      "reviewed_commit": "private-revision-56",
+      "files_sha256": {
+        "experiments/research_synthetic_diagnosis.py": "be254489c06c9a5b21b2119537c4d95c6d0ed56f1be5d7fe5cb7cdaeb2f74616",
+        "experiments/research_synthetic_diagnosis_protocol.json": "888c5e98283c230f7a60c520fb0a864a3a41c42025a5e2357fae0616012ccdfc",
+        "reports/research-synthetic-diagnosis.json": "b5711364010fca47b1edafb5668f54a31cdb0eef01de78b663b49be2ddfca718",
+        "reports/research-synthetic-diagnosis.md": "1bfbdddadd3990dfa1694ed7c7ce64196b79750870bfc1e742790e937679a81b"
+      }
+    },
+    {
+      "role": "platform",
+      "reviewed_commit": "private-revision-55",
+      "files_sha256": {
+        "docs/ros-calibration-contract.md": "23522c8e87334d025a832eb0d25b3a09d920e2c78787e76e21ac78875c6c58e0",
+        "examples/ros_calibrated_replay.py": "611c096d5657c0e16b90817725279047765ea8ef59d1ee930d5ac279e47ed32d",
+        "reports/ros-calibration-contract.json": "b8213f5a9ff2cfc9e3a10375fdf7e1c566a025df710d4d9a6c177ac5b9c22098",
+        "reports/ros-calibration-contract.md": "f97b84621fab202c0d57127f35844011bd0ea156caf54aac893d56f45e20efa3",
+        "src/t265_reborn/ros.py": "740e3e905b22a922ef3f031d5e75e0482266409ce7ad294e02ec7f77d0236f43",
+        "tests/test_ros_calibration.py": "69a205846116a0695d78b0aafbb317e563d4fdf696f0659339cb513e9b3b6cac"
+      }
+    }
+  ],
+  "hardware_access": false,
+  "downloads": 0,
+  "lead_core": {
+    "report": "reports/sdk-source-session.json",
+    "source_sha256": "72f5fd49849efc66775188b022d0d1390251128c505f7e14fe278ca8a8f37ac0",
+    "actual_software_sessions": [
+      12,
+      12,
+      12
+    ],
+    "new_live_or_nano_claim": false
+  },
+  "research": {
+    "worker_report": "reports/research-synthetic-diagnosis.json",
+    "measurement_sha256": "b6b7d28fdb4c74a57f68cde5323796930ece29a39d2cd89d7145815a501eb104",
+    "conclusion": "Fractional-render/LK subsystem supported candidate in this fixture; renderer vs LK not separated",
+    "fixed3mm_gate": "FAIL_UNCHANGED",
+    "oracle_component_not_operational_performance": true,
+    "real_runs_repeated": false,
+    "closed_elapsed_s_reported": 493.99,
+    "deadline_s": 600,
+    "max_rss_kib": 66912
+  },
+  "ros": {
+    "worker_report": "reports/ros-calibration-contract.json",
+    "contract": "Already rectified virtual left,K=DepthResult.K,D=0,R=I,P=[K|0]; shared explicit Image/CameraInfo stamp/frame/shape",
+    "new_tests": 4,
+    "actual_CDR": true,
+    "recorded_example_frames": 3,
+    "new_DDS_transport": "NOT_TESTED",
+    "live_clock_tf": "NOT_TESTED"
+  },
+  "lead_validation": {
+    "original1GiB": {
+      "scope": "Lead integration: software/recorded data, optional real ROS messages, private package; no hardware",
+      "cases": [
+        {
+          "name": "full-ros-unit",
+          "command": [
+            "prlimit",
+            "--as=1073741824",
+            "--",
+            "timeout",
+            "--kill-after=2s",
+            "120s",
+            "bash",
+            "scripts/python_ros.sh",
+            "-B",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests",
+            "-v"
+          ],
+          "exit": 1,
+          "timeout": false,
+          "wall_s": 1.5935604489932302
+        },
+        {
+          "name": "ros-calibrated-example",
+          "command": [
+            "prlimit",
+            "--as=1073741824",
+            "--",
+            "timeout",
+            "--kill-after=2s",
+            "120s",
+            "bash",
+            "scripts/python_ros.sh",
+            "-B",
+            "examples/ros_calibrated_replay.py",
+            "<project>/private/worker-worktrees/platform-repro/private/ros-calibration-contract/recording",
+            "--frames",
+            "3",
+            "--check-only"
+          ],
+          "exit": 0,
+          "timeout": false,
+          "wall_s": 0.30903588499495527
+        },
+        {
+          "name": "private-package",
+          "command": [
+            "python3",
+            "-B",
+            "scripts/package_platform.py",
+            "--run",
+            "--output",
+            "<project>/private/integration/parallel-followup-20261003/package-1",
+            "--python",
+            "<project>/.venv/bin/python",
+            "--pybind11-dir",
+            "<project>/.deps/src/pybind11-2.13.6/tools",
+            "--dependency-site",
+            "<project>/.venv/lib/python3.12/site-packages",
+            "--source-date-epoch",
+            "1791030039"
+          ],
+          "exit": 0,
+          "timeout": false,
+          "wall_s": 11.406295498003601
+        }
+      ],
+      "status": "FAIL",
+      "recording": "<project>/private/worker-worktrees/platform-repro/private/ros-calibration-contract/recording"
+    },
+    "failure": "Full90-test suite bool array allocation at848x800fisheye ROI; cap failure retained",
+    "changed_assumption": "Only Lead full suite2GiB AS/30s; scientific thresholds and worker budgets unchanged",
+    "combined2GiB": {
+      "tests": 90,
+      "skips": 0,
+      "failures": 0,
+      "errors": 0,
+      "status": "PASS",
+      "address_space_cap_bytes": 2147483648,
+      "memory": {
+        "VmPeak": "1326416 kB",
+        "VmSize": "1229340 kB",
+        "VmHWM": "116092 kB",
+        "VmRSS": "116092 kB"
+      },
+      "max_rss_kib": 115308
+    },
+    "current_package": {
+      "status": "PASS_PRIVATE_EXTRACTION_AND_CONSUMERS",
+      "wall_s": 11.36300791400572,
+      "output_bytes": 3558335,
+      "package": {
+        "sha256": "cc81fdae2b8318f759c3bfcae78e0afa1cca9fea478fb800bf324f39414db4bc",
+        "repeat_sha256": "cc81fdae2b8318f759c3bfcae78e0afa1cca9fea478fb800bf324f39414db4bc",
+        "bytes": 123734,
+        "repack_same_verified_stage": true,
+        "independent_build_reproducible": "NOT_TESTED"
+      },
+      "payload": {
+        "files": 21,
+        "manifest_sha256": "217f31ecdbcafe8fc120508943078eac2766bf314716b37ee44c169292ad13bd",
+        "all_extract_hashes_match": true
+      },
+      "native_sha256": "35a8b28445e0d7664eb78a821a4e8370be49869827225bd1c67256b6e720f21a"
+    }
+  },
+  "reproducibility": "Earlier two-fresh-build match is private-revision-57 snapshot. Updated sdk/ros payload one fresh build plus same-stage repeat; no new independent-build claim.",
+  "evidence_roots": {
+    "lead": "private/integration/parallel-followup-20261003",
+    "research_worker": "private/worker-worktrees/research-integrity",
+    "platform_worker": "private/worker-worktrees/platform-repro"
+  },
+  "required_gate_state": {
+    "full_v01_complete": false,
+    "frozen_wheel": "SCENE-DEPENDENT unchanged",
+    "no_new_required_gate": true,
+    "initial_negative_R0_R3": "Completed scope, broad accuracy not established"
+  }
+}

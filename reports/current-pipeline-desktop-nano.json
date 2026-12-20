@@ -1,0 +1,333 @@
+{
+  "schema": 1,
+  "date_utc": "2026-10-03T17:27:19.174613+00:00",
+  "base_commit": "private-revision-50",
+  "status": "PASS_CURRENT_SAME_RECORDING_COMPARISON",
+  "purpose": "Close corrected current full depth-map-recording and measured RSS comparison on actual Nano",
+  "frozen_input": {
+    "sequence": "OpenLORIS Office1-7",
+    "selected_pairs": 32,
+    "source_span_s": 33.4652915,
+    "raw_bag_sha256": "ffd010a83e78a2bbcdca8bb9b366b62105ec1f17fe22745dcc7fb52a44cb276c",
+    "metadata_sha256": "2c44116a957d21159a297113c027709098e3cd37169d73133bc5b9e823040557",
+    "input_sha256": "afb287578610c16a3e2ca9b958627de12e61a52c214f5cd2e05f220d1b921750",
+    "neutral_manifest_sha256": "87d5ddbce098a03008f66621117b8bd0fe297b0ff5920e72ca84c5251f685e72",
+    "pose_origin": "Prior new physical firmware raw-1; no recorded T265 pose, wheel or OptiTrack input",
+    "pose_case_sha256": "a4963175aaf995db5db63cc418f0cf726de26e73967358423377a3d9a8b02853",
+    "calibration_hash": "618b46272e8ba6d06ad1751834ba78685446a7ac4d4626f8e705352d2d8539a7",
+    "association_max_age_s": 0.002438832171874239,
+    "warmup_s": 0.75,
+    "confidence_min": 2,
+    "frozen_sample_selection_changed": false
+  },
+  "implementation": {
+    "public_api": [
+      "Recorder",
+      "RecordingSource",
+      "ResizedSource",
+      "pipeline.run"
+    ],
+    "backend": "opencv-sgbm-cpu/native-depth-cpu + octomap-cpu",
+    "centered_vertical_fov_degrees": 90,
+    "profile": "edge",
+    "policy": "none",
+    "repeats_each_profile": 3,
+    "mapping_capacity_policy": "max_nodes20000, max_points512; capacity reset skips3/4 insertions, not detected errors",
+    "core_source_changed": false,
+    "product_source_sha256": {
+      "src/t265_reborn/__init__.py": "972b5da035a23cae0738962b9d17222cc083f30debe7f60a86a5db10a6748226",
+      "src/t265_reborn/cuda_depth.py": "f7d0288489233fd81cb76788ec82205dbd947ed048ce046a8347e89730fcb082",
+      "src/t265_reborn/depth.py": "02f301b37854b8a44accda3e77ef94cb0ac4cadb6e9af0a700229bb0679d199b",
+      "src/t265_reborn/geometry.py": "3b5c097652a0d44b7cfc00e4c61d83f05c5d8467742da7193ea44c9fe8e6a81e",
+      "src/t265_reborn/mapping.py": "152a6540c962b8f7984170fe0a1d51ab9cfe3be7a63ef147caebaf5fc74c33fa",
+      "src/t265_reborn/model.py": "1d9493ec5c3ffe1f74f2d54aaca0957472418dad5976b91211c0397f5001bc21",
+      "src/t265_reborn/pipeline.py": "83868437771b543d9486ad1ea3397b08079f3784d85279b359452b386a93a009",
+      "src/t265_reborn/recording.py": "e24b3dac84d5f46d1d07dcc6a597e2afe7057cfe4013e954706bbea21f7bffff",
+      "src/t265_reborn/ros.py": "740e3e905b22a922ef3f031d5e75e0482266409ce7ad294e02ec7f77d0236f43",
+      "src/t265_reborn/sdk.py": "72f5fd49849efc66775188b022d0d1390251128c505f7e14fe278ca8a8f37ac0",
+      "src/t265_reborn/sources.py": "0f0bec7c312362164386520d2e447290ea73df953fff3905d1a0420cbfe9439a",
+      "src/t265_reborn/verification.py": "d7088170327a3c28260e3196230d6109aca8dce1db26ab6a950473b96396aacf",
+      "src/t265_reborn/viewer.py": "e102aaf01f269daea12d7c130f1a9a5f974cea273d94f8f8925e945b294815e6",
+      "src/t265_reborn/wheel.py": "f041cfd0c1554b4f172edb078cb1c88601a6f991f018ebf9a516ffc674add652"
+    },
+    "experiment_sha256": "81c434d58f38bcda008dd4472ebd1cfa88c2d4dc2754ad587e4da3d6c8931c81",
+    "arm_native_sha256": "3225ee16f69e5d49b48e9eadceaef85eab0830f9dcd3fe6bf3014604e0e50c27",
+    "arm_native_scope": "Reused hash-pinned immutable runtime native module; native/include Git source unchanged since original implementation; no fresh ARM package build"
+  },
+  "comparison": {
+    "checks_passed": 118,
+    "checks_failed": [],
+    "equality_scope": "Both profiles, each3 repeats: last depth/validity arrays, full trajectory CSV, sorted exported occupied-map arrays, summaries, input/cal/source hashes",
+    "profiles": {
+      "212x200": {
+        "wsl": {
+          "median_with_resize_ms": [
+            11.09714999984135,
+            10.966822006594157,
+            10.790319000079762
+          ],
+          "p95_without_resize_ms": [
+            11.886073199275415,
+            11.818621199199697,
+            11.60043659619987
+          ],
+          "integrated_frames": [
+            29,
+            29,
+            29
+          ],
+          "occupied_cells": [
+            1250,
+            1250,
+            1250
+          ],
+          "mean_valid_fraction": 0.6898356426886793
+        },
+        "nano": {
+          "median_with_resize_ms": [
+            79.55473399988477,
+            79.44915799998853,
+            79.27837200031718
+          ],
+          "p95_without_resize_ms": [
+            84.94308260019352,
+            83.67103534956186,
+            84.59490565028318
+          ],
+          "integrated_frames": [
+            29,
+            29,
+            29
+          ],
+          "occupied_cells": [
+            1250,
+            1250,
+            1250
+          ],
+          "mean_valid_fraction": 0.6898356426886793
+        }
+      },
+      "424x400": {
+        "wsl": {
+          "median_with_resize_ms": [
+            36.93104549893178,
+            36.785767995752394,
+            36.368125500302995
+          ],
+          "p95_without_resize_ms": [
+            42.314047448235215,
+            39.64993099980347,
+            40.66385269870807
+          ],
+          "integrated_frames": [
+            28,
+            28,
+            28
+          ],
+          "occupied_cells": [
+            1165,
+            1165,
+            1165
+          ],
+          "mean_valid_fraction": 0.7630549823113207
+        },
+        "nano": {
+          "median_with_resize_ms": [
+            273.3298855000612,
+            272.8420624998762,
+            273.1312125006298
+          ],
+          "p95_without_resize_ms": [
+            277.81443115,
+            277.06222969977716,
+            278.26227904956795
+          ],
+          "integrated_frames": [
+            28,
+            28,
+            28
+          ],
+          "occupied_cells": [
+            1165,
+            1165,
+            1165
+          ],
+          "mean_valid_fraction": 0.7630549823113207
+        }
+      }
+    },
+    "whole_process_high_water_rss_kib": {
+      "wsl": 212448,
+      "nano": 210144
+    },
+    "whole_processing_execution_s": {
+      "wsl": 8.220163097001205,
+      "nano": 51.27707834600005
+    },
+    "scope": "Current whole neutral-recording CPU depth/map/recording, no physical-camera, pose/depth truth or per-profile RSS reduction claim"
+  },
+  "raw_sdk_boundary": {
+    "host": "WSL only this trial",
+    "status": "PASS_CURRENT_RECORDED_PIPELINE",
+    "raw_counts": {
+      "/t265/gyro/sample": 6870,
+      "/t265/fisheye1/image_raw": 1034,
+      "/t265/fisheye2/image_raw": 1034,
+      "/t265/accel/sample": 2147
+    },
+    "selected_pixel_time_exposure_exact": true,
+    "recorded_pose_profiles": 0,
+    "neutral_replay_exact": true,
+    "whole_process_rss_kib": 237548,
+    "not_same_rss_scope": "Raw capture high-water differs; not compared to neutral-mode RSS"
+  },
+  "deployment": {
+    "archive_bytes": 116336640,
+    "archive_sha256": "33a3eb6412f2b4cf7b688168fd672eba3e927101f5989267c0b6ad80f1035e6b",
+    "public_record_bytes": 28005435,
+    "runtime_sha256": "16ebde2b425fc27ce89aaf2dd31678605efd78b427b3f7cca33baf8bfef16bae",
+    "download_bytes": 0,
+    "transfer_seconds": 3.0700553899951046,
+    "execution_seconds": 62.9983,
+    "controller_seconds": 66.58780920699792,
+    "transfer_cap_s": 60,
+    "remote_execution_cap_s": 120,
+    "process_address_space_cap_bytes": 1073741824,
+    "output_cap_bytes": 67108864,
+    "thread_count": 1,
+    "disk_estimate_correction_bytes": 495852850,
+    "disk_preflight_free_bytes": 536870912,
+    "actual_disk_peak": "NOT_MEASURED",
+    "own_new_scratch_cleanup": "PASS",
+    "own_control_exit": 0,
+    "own_socket_present_after_close": false,
+    "own_master_wrapper_exit": 1,
+    "wrapper_scope": "PowerShell PTY terminal restoration; kept separately from control-exit0/socket absence",
+    "physical_camera_or_sdk_opened_in_neutral_runs": false,
+    "root_os_calibration_reset_changes": false
+  },
+  "failures_preserved": [
+    "First WSL experiment import-shadow collision before measurement, repaired experiment-only path",
+    "Original cached-SDK Nano protocol exits before SDK because all previous /tmp dependencies/input are absent; retained, not rerun or counted PASS",
+    "Private controller preparation quoting SyntaxError before any SSH/write",
+    "Lead wheel audit schema assumption failed; actual PASS_CAPTURE and wheel_send records verified without new trial",
+    "Lead research audit used assumed result.json; actual receipt names results.json, corrected without measurement retry",
+    "First report tool wrapper JavaScript backtick parse error before any file write",
+    "Two fresh600s audit workers interrupted after deadline; Platform uncommitted report reviewed, Research final report not returned; no successful budget claim"
+  ],
+  "limits": [
+    "No new physical-camera, wheel, calibration, reset, accuracy or firmware experiment",
+    "No sustained30fps, sensor-to-output latency, power, PSS or whole-device memory claim",
+    "Whole process RSS includes both resolutions/repeats and retained recording inputs; no per-profile memory saving claim",
+    "Resolution reduction changes valid coverage and map resets; not equivalent quality or algorithmic efficiency improvement",
+    "Initial raw-SDK and new equivalent-neutral protocols stay distinct",
+    "WSL and original Nano isolated Noble userspace CPU; not full Nano Noble boot or native desktop hardware",
+    "Frozen wheel SCENE-DEPENDENT, synthetic3mm FAIL, integrity NOT_ESTABLISHED unchanged"
+  ],
+  "evidence": [
+    {
+      "path": "private/core-audit/current-pipeline-20261004/protocol.json",
+      "sha256": "66adfa2bc6579bef7e3d774e9e792cde9cbffef482df213db7e58c041ef76c7c"
+    },
+    {
+      "path": "private/core-audit/current-pipeline-20261004/bundle.json",
+      "sha256": "5cfa94d4c3c863a3cd679630e9882acd2269e8f0f28a62bfeb1fa1bd383f3516"
+    },
+    {
+      "path": "private/core-audit/current-pipeline-20261004/import-failure-analysis.json",
+      "sha256": "8e28a0bcf8d362173ab403111c7fe35eeefbb3e583f2070962665fa4810488a6"
+    },
+    {
+      "path": "private/core-audit/current-pipeline-20261004/wsl-execution.json",
+      "sha256": "ad164017207957f844db0bc841b50808e697b71b517173235d2f4c00b7cf6c52"
+    },
+    {
+      "path": "private/core-audit/current-pipeline-20261004/wsl-execution-2.json",
+      "sha256": "2475caf8df5c6eb8975376c0cae731da9676ea84d14431f8ae8f518e0afe1c0e"
+    },
+    {
+      "path": "private/core-audit/current-pipeline-20261004/wsl-result-2/result.json",
+      "sha256": "8aca4ff4111fa0d8a86988e5506a3bf648a2f290bccd353ef8cf401fdbd67b78"
+    },
+    {
+      "path": "private/core-audit/current-pipeline-20261004/nano-controller.json",
+      "sha256": "a57c88e773ad1961bf5705d70771aa214777054e96174d7eb0e9bdaaa85d076a"
+    },
+    {
+      "path": "private/core-audit/current-pipeline-20261004/nano-cache-probe.json",
+      "sha256": "779448ad5db0db73cc81f8482ddde8b95a480d78ce3874999f7c40caa6f68ffa"
+    },
+    {
+      "path": "private/core-audit/current-pipeline-20261004/failed-preflight-session-close.json",
+      "sha256": "89efb1805ce274ed5fa303c7cac2b345c99a53e9b089cb8be01b082095c4adf7"
+    },
+    {
+      "path": "private/core-audit/current-pipeline-20261004/neutral-mode-change.json",
+      "sha256": "15ccf066a95ea481c7a8eade0f3842b2cbe68211ee118c08c4c9f85527b30b3e"
+    },
+    {
+      "path": "private/core-audit/current-pipeline-20261004/nano-preflight.json",
+      "sha256": "21423206e8661507ca82b440bf7d81ffdf4d8aef2a7ac2faefc8e57988070c41"
+    },
+    {
+      "path": "private/core-audit/current-pipeline-20261004/worker-budget-interruption.json",
+      "sha256": "bb9320b8cafdc087d6e0bf72eff1db533a2d14864efe7caca469e165b1d6d63d"
+    },
+    {
+      "path": "private/core-audit/current-pipeline-20261004/lead-raw-audit-schema-failure-1.json",
+      "sha256": "5fa022a6c465f853c10e3f1d19836073ef7ed109b9b25ab98ee8aa1dcb0fe6f8"
+    },
+    {
+      "path": "private/core-audit/current-pipeline-20261004/lead-raw-audit.json",
+      "sha256": "3f0111e2619f9d221752ff129b252c377c225e4394ce802f798a4299f8a68eae"
+    },
+    {
+      "path": "private/core-audit/current-pipeline-20261004/research-audit-path-error.json",
+      "sha256": "d7308d04d45bc4b9336d154dc76825cbd5deb2001d05383a81e867157eda5541"
+    },
+    {
+      "path": "private/core-audit/current-pipeline-20261004/lead-research-audit.json",
+      "sha256": "d53fd0b8afe4ac1d1eb50c7926fa48aea568880b4d35b2eed8c6b330cfce7e9a"
+    },
+    {
+      "path": "private/core-audit/current-pipeline-20261004/disk-accounting-correction.json",
+      "sha256": "be6645efe7fec35bf31d698503086d3adb5f31001d5795082308753e69c945a1"
+    },
+    {
+      "path": "private/core-audit/current-pipeline-20261004/neutral-mode/protocol.json",
+      "sha256": "cf0f05e92776c70d532021f6eece3d2b0f84f587ffd580fc72495675ba590e77"
+    },
+    {
+      "path": "private/core-audit/current-pipeline-20261004/neutral-mode/wsl-execution.json",
+      "sha256": "c173c8a87b251193128698411286f2187a6af7b207db891962dc398113cf0b57"
+    },
+    {
+      "path": "private/core-audit/current-pipeline-20261004/neutral-mode/wsl/result.json",
+      "sha256": "9c54e6e5a654631440e63ef59a83931ea4e9aa37c0b5e073bfd107569d925f33"
+    },
+    {
+      "path": "private/core-audit/current-pipeline-20261004/neutral-mode/transfer.json",
+      "sha256": "1620b7472c3fc8cc5a9954ae59e488ba07c88d7c90a4bf54cb6c02937faac77b"
+    },
+    {
+      "path": "private/core-audit/current-pipeline-20261004/neutral-mode/execution.json",
+      "sha256": "aefcdd12a432c65e03f3b004c78232a7505029a78056b98bd22cefe9eb1a7fd3"
+    },
+    {
+      "path": "private/core-audit/current-pipeline-20261004/neutral-mode/controller.json",
+      "sha256": "3abe8a20e71f54e4b77517aca05b854bd7cbe7a2eda649a52187499d58a6c493"
+    },
+    {
+      "path": "private/core-audit/current-pipeline-20261004/neutral-mode/nano-result.json",
+      "sha256": "65097b9c9a02d653e3bce01fa81c17244d5aeeae4bfe2f77b9ff5813d9817c70"
+    },
+    {
+      "path": "private/core-audit/current-pipeline-20261004/neutral-mode/comparison.json",
+      "sha256": "3ff425cf5505cf7d62c649331a2b36b3b57211b059c3328acf9836de01eae8d6"
+    },
+    {
+      "path": "private/core-audit/current-pipeline-20261004/neutral-mode/session-close.json",
+      "sha256": "6f548f2b4e1fdf9b4162fd9f296fd8163f6e5098467d436822e2ce190dbcfe1e"
+    }
+  ]
+}

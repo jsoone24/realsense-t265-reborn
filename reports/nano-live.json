@@ -1,0 +1,371 @@
+{
+  "schema": 1,
+  "cpp_live_status": "PASS_REAL_HW",
+  "backend": "ARM64 librealsense2.50.0, isolated Noble userspace on stock original Nano kernel/BSP",
+  "usb_observations": [
+    [
+      {
+        "vid": "03e7",
+        "pid": "2150",
+        "speed_mbps": "480",
+        "node_read_write": true
+      }
+    ],
+    [
+      {
+        "vid": "8087",
+        "pid": "0b37",
+        "speed_mbps": "5000",
+        "node_read_write": true
+      }
+    ]
+  ],
+  "cpu_archive_sha256": "16ebde2b425fc27ce89aaf2dd31678605efd78b427b3f7cca33baf8bfef16bae",
+  "sdk_archive_sha256": "1c03a015ff1826232f53c1234b62945d643b1371e9b6b0969aa9aa5dffc5b688",
+  "cycles": [
+    {
+      "clean_shutdown": true,
+      "streams": {
+        "Accel:0": {
+          "count": 320,
+          "sequence_gaps": 0,
+          "reordered": 0,
+          "nonfinite": 0,
+          "observed_sensor_hz": 64.2200644449731
+        },
+        "Fisheye:1": {
+          "count": 148,
+          "sequence_gaps": 0,
+          "reordered": 0,
+          "nonfinite": 0,
+          "observed_sensor_hz": 29.9239585790294
+        },
+        "Fisheye:2": {
+          "count": 148,
+          "sequence_gaps": 0,
+          "reordered": 0,
+          "nonfinite": 0,
+          "observed_sensor_hz": 29.9239585790294
+        },
+        "Gyro:0": {
+          "count": 997,
+          "sequence_gaps": 0,
+          "reordered": 0,
+          "nonfinite": 0,
+          "observed_sensor_hz": 200.242158750827
+        },
+        "Pose:0": {
+          "count": 892,
+          "sequence_gaps": 0,
+          "reordered": 0,
+          "nonfinite": 0,
+          "observed_sensor_hz": 200.241879049721
+        }
+      }
+    },
+    {
+      "clean_shutdown": true,
+      "streams": {
+        "Accel:0": {
+          "count": 320,
+          "sequence_gaps": 0,
+          "reordered": 0,
+          "nonfinite": 0,
+          "observed_sensor_hz": 64.2177603619641
+        },
+        "Fisheye:1": {
+          "count": 149,
+          "sequence_gaps": 0,
+          "reordered": 0,
+          "nonfinite": 0,
+          "observed_sensor_hz": 29.9244405506656
+        },
+        "Fisheye:2": {
+          "count": 149,
+          "sequence_gaps": 0,
+          "reordered": 0,
+          "nonfinite": 0,
+          "observed_sensor_hz": 29.9244405506656
+        },
+        "Gyro:0": {
+          "count": 997,
+          "sequence_gaps": 0,
+          "reordered": 0,
+          "nonfinite": 0,
+          "observed_sensor_hz": 200.281058084274
+        },
+        "Pose:0": {
+          "count": 899,
+          "sequence_gaps": 0,
+          "reordered": 0,
+          "nonfinite": 0,
+          "observed_sensor_hz": 200.242825609468
+        }
+      }
+    },
+    {
+      "clean_shutdown": true,
+      "streams": {
+        "Accel:0": {
+          "count": 319,
+          "sequence_gaps": 0,
+          "reordered": 0,
+          "nonfinite": 0,
+          "observed_sensor_hz": 64.214961729938
+        },
+        "Fisheye:1": {
+          "count": 149,
+          "sequence_gaps": 0,
+          "reordered": 0,
+          "nonfinite": 0,
+          "observed_sensor_hz": 29.9227419018391
+        },
+        "Fisheye:2": {
+          "count": 149,
+          "sequence_gaps": 0,
+          "reordered": 0,
+          "nonfinite": 0,
+          "observed_sensor_hz": 29.9227419018391
+        },
+        "Gyro:0": {
+          "count": 998,
+          "sequence_gaps": 0,
+          "reordered": 0,
+          "nonfinite": 0,
+          "observed_sensor_hz": 200.243123279468
+        },
+        "Pose:0": {
+          "count": 900,
+          "sequence_gaps": 0,
+          "reordered": 0,
+          "nonfinite": 0,
+          "observed_sensor_hz": 200.243578758836
+        }
+      }
+    }
+  ],
+  "raw_evidence": "private/nano-live/first-live/",
+  "limitations": [
+    "Normal volatile SDK initialization; no root, OS, udev or permanent firmware changes.",
+    "Short stream checks do not establish long-run stability or position accuracy.",
+    "Noble runtime on stock kernel/BSP is not full Ubuntu24.04 Nano boot.",
+    "Local60-pair recording is followed by processing after capture stops, not continuous simultaneous30fps.",
+    "Fixed verification tried7pairs but all were UNAVAILABLE because of insufficient tracks, not detected pose errors.",
+    "Smaller images change valid coverage and map results; no quality-preservation claim without ground truth."
+  ],
+  "python_live": {
+    "status": "PASS_REAL_HW",
+    "exit_code": 0,
+    "application_exit_code": 0,
+    "source_sha256": {
+      "src/t265_reborn/__init__.py": "972b5da035a23cae0738962b9d17222cc083f30debe7f60a86a5db10a6748226",
+      "src/t265_reborn/cuda_depth.py": "f7d0288489233fd81cb76788ec82205dbd947ed048ce046a8347e89730fcb082",
+      "src/t265_reborn/depth.py": "bfb68b1c6f8a29d17121e78f25e90b5d561bc9ce4cac18e3eddd9c9fd1815c26",
+      "src/t265_reborn/geometry.py": "ff055cc0e7fcf2924736bccf047ac9643b9bf464b94136d749a22b312c72fd70",
+      "src/t265_reborn/mapping.py": "152a6540c962b8f7984170fe0a1d51ab9cfe3be7a63ef147caebaf5fc74c33fa",
+      "src/t265_reborn/model.py": "1d9493ec5c3ffe1f74f2d54aaca0957472418dad5976b91211c0397f5001bc21",
+      "src/t265_reborn/pipeline.py": "cf8ca5481807d76d52681bef7b2a0e49e9b86806dc3097c5a22a535d7bbab8b4",
+      "src/t265_reborn/recording.py": "4afdc1426a5d347b87cb7421e0dec6b00ec77317d342f71530ab42d2f86fa376",
+      "src/t265_reborn/ros.py": "2ce17e71cfe8451bc8968a3eecdc1c238ddf7d394ffa1f026f6050a45a75902a",
+      "src/t265_reborn/sdk.py": "5e35eb3b2d29b8377466b06758475a8fb65ae68affafa696d7c059a56aab7bc8",
+      "src/t265_reborn/sources.py": "0f0bec7c312362164386520d2e447290ea73df953fff3905d1a0420cbfe9439a",
+      "src/t265_reborn/verification.py": "48840804983c33675c1a51844a01664e176d78c50a56f0339e5cab09b813b302",
+      "src/t265_reborn/viewer.py": "4645a63c1ec926ba42d8303e3c3c54af49e3c01de36740a3a141b6dfa2b95187",
+      "tools/live_edge_probe.py": "884b51786c4b034fde9e4f932d0759a49f0ae0a3388ee15c3ccafafa09a58759"
+    },
+    "measurement": {
+      "schema": 1,
+      "machine": "aarch64",
+      "capture": {
+        "observation_seconds": 2.50677166999958,
+        "received_counts": {
+          "stream.gyro:0": 501,
+          "stream.accel:0": 161,
+          "stream.fisheye:1": 75,
+          "stream.fisheye:2": 75,
+          "stream.pose:0": 402
+        },
+        "dropped": 0,
+        "callback_max_ms": 2.8236050056875683,
+        "discontinuities": [],
+        "skipped_before_pose_alignment": 15,
+        "owned_pairs": 60,
+        "owned_image_bytes": 81408000
+      },
+      "record_manifest_sha256": "781789fa500109bd273b225026f6aa3858bd6d1de2bfbe146ae9a26c0f3cc1be",
+      "record_bytes": 47487941,
+      "processing": [
+        {
+          "schema": 1,
+          "frames": 60,
+          "profile": "edge",
+          "config": {
+            "disparities": 32,
+            "max_points": 512,
+            "max_nodes": 20000,
+            "resolution": 0.12
+          },
+          "policy": "none",
+          "image_size": [
+            424,
+            400
+          ],
+          "checks": 0,
+          "backend": "opencv-sgbm-cpu/native-depth-cpu + octomap-cpu",
+          "calibration_hash": "e313fb0203f2c57a41a9c71b92988cb911a3ab585c5989c94494c3e8b0804e15",
+          "processing_median_ms": 241.31629249677644,
+          "processing_p95_ms": 244.8439818501356,
+          "mean_valid_fraction": 0.2356059355345912,
+          "integrated_frames": 60,
+          "occupied_cells_exported": 921,
+          "gui_ms": 0.0,
+          "gui_bytes": 0,
+          "sensor_to_output_latency": "NOT_MEASURED; clocks not synchronized",
+          "processing_plus_resize_median_ms": 242.586737498641,
+          "process_high_water_rss_kib": 158012
+        },
+        {
+          "schema": 1,
+          "frames": 60,
+          "profile": "edge",
+          "config": {
+            "disparities": 32,
+            "max_points": 512,
+            "max_nodes": 20000,
+            "resolution": 0.12
+          },
+          "policy": "none",
+          "image_size": [
+            212,
+            200
+          ],
+          "checks": 0,
+          "backend": "opencv-sgbm-cpu/native-depth-cpu + octomap-cpu",
+          "calibration_hash": "b0929a0561230e6002494e4bc9ee9b212375554c811dc54d9b8a92af6e52c56e",
+          "processing_median_ms": 65.61286500073038,
+          "processing_p95_ms": 67.39540035268874,
+          "mean_valid_fraction": 0.3907185534591195,
+          "integrated_frames": 60,
+          "occupied_cells_exported": 1802,
+          "gui_ms": 0.0,
+          "gui_bytes": 0,
+          "sensor_to_output_latency": "NOT_MEASURED; clocks not synchronized",
+          "processing_plus_resize_median_ms": 66.85291899339063,
+          "process_high_water_rss_kib": 159928
+        },
+        {
+          "schema": 1,
+          "frames": 30,
+          "profile": "edge",
+          "config": {
+            "disparities": 32,
+            "max_points": 512,
+            "max_nodes": 20000,
+            "resolution": 0.12
+          },
+          "policy": "fixed",
+          "image_size": [
+            424,
+            400
+          ],
+          "checks": 7,
+          "backend": "opencv-sgbm-cpu/native-depth-cpu + octomap-cpu",
+          "calibration_hash": "e313fb0203f2c57a41a9c71b92988cb911a3ab585c5989c94494c3e8b0804e15",
+          "processing_median_ms": 242.39564099843847,
+          "processing_p95_ms": 244.35134425038996,
+          "mean_valid_fraction": 0.2391320754716981,
+          "integrated_frames": 23,
+          "occupied_cells_exported": 750,
+          "gui_ms": 0.0,
+          "gui_bytes": 0,
+          "sensor_to_output_latency": "NOT_MEASURED; clocks not synchronized",
+          "processing_plus_resize_median_ms": 243.60340350176557,
+          "process_high_water_rss_kib": 161508
+        }
+      ],
+      "scope": "Short local recording workflow; no sustained30fps, energy or accuracy claim",
+      "status": "PASS"
+    },
+    "raw_evidence": "private/nano-live/python-edge-clean-env/",
+    "verification_details": {
+      "decisions": {
+        "UNCHECKED": 23,
+        "UNAVAILABLE": 7
+      },
+      "reasons": {
+        "first-frame": 1,
+        "fixed": 22,
+        "insufficient-tracks": 7
+      },
+      "residual_px": [],
+      "check_ms": [
+        17.76040199911222,
+        17.209921003086492,
+        17.132731998572126,
+        17.347371998766903,
+        17.19278499513166,
+        17.228461998456623,
+        17.334402997221332
+      ]
+    }
+  },
+  "calibration_comparison": {
+    "numeric_max_abs_difference": {
+      "K_left": 0.0,
+      "K_right": 0.0,
+      "D_left": 0.0,
+      "D_right": 0.0,
+      "T_right_left": 4.656612873077393e-10,
+      "T_pose_left": 0.0
+    },
+    "nonarray_fields_equal": {
+      "width": true,
+      "height": true,
+      "distortion": true,
+      "schema": true
+    },
+    "all_values_equal": false,
+    "note": "Numerical comparison across hosts; max difference4.66e-10 and signed zero can affect digests. Not calibration accuracy."
+  },
+  "failed_trials": [
+    {
+      "evidence": "private/nano-live/python-edge-1/",
+      "exit_code": 139,
+      "status": "FAIL_REAL_HW",
+      "cause": "Native stack unavailable; not assigned a definitive cause."
+    },
+    {
+      "evidence": "private/nano-live/python-edge-lifetime-fixed/",
+      "exit_code": 134,
+      "status": "FAIL_REAL_HW",
+      "cause": "System Python postflight inherited isolated PYTHONHOME; missing encodings."
+    }
+  ],
+  "sdk_lifetime_regression": {
+    "before_retained": true,
+    "after_retained": false,
+    "unit_tests": 35,
+    "synthetic_sdk_pairs": 12,
+    "scope": "Verified callback ownership defect, not proof of initial exit139 cause.",
+    "nano_unit_tests": 17,
+    "nano_sdk_python_lifetime_assertion": "PASS",
+    "nano_evidence": "private/nano-final/20261002T070033Z/result.json",
+    "nano_source_sha256": {
+      "src/t265_reborn/recording.py": "4afdc1426a5d347b87cb7421e0dec6b00ec77317d342f71530ab42d2f86fa376",
+      "src/t265_reborn/ros.py": "2ce17e71cfe8451bc8968a3eecdc1c238ddf7d394ffa1f026f6050a45a75902a",
+      "src/t265_reborn/mapping.py": "152a6540c962b8f7984170fe0a1d51ab9cfe3be7a63ef147caebaf5fc74c33fa",
+      "src/t265_reborn/depth.py": "bfb68b1c6f8a29d17121e78f25e90b5d561bc9ce4cac18e3eddd9c9fd1815c26",
+      "src/t265_reborn/__init__.py": "972b5da035a23cae0738962b9d17222cc083f30debe7f60a86a5db10a6748226",
+      "src/t265_reborn/verification.py": "48840804983c33675c1a51844a01664e176d78c50a56f0339e5cab09b813b302",
+      "src/t265_reborn/viewer.py": "4645a63c1ec926ba42d8303e3c3c54af49e3c01de36740a3a141b6dfa2b95187",
+      "src/t265_reborn/cuda_depth.py": "f7d0288489233fd81cb76788ec82205dbd947ed048ce046a8347e89730fcb082",
+      "src/t265_reborn/sources.py": "0f0bec7c312362164386520d2e447290ea73df953fff3905d1a0420cbfe9439a",
+      "src/t265_reborn/sdk.py": "5e35eb3b2d29b8377466b06758475a8fb65ae68affafa696d7c059a56aab7bc8",
+      "src/t265_reborn/geometry.py": "ff055cc0e7fcf2924736bccf047ac9643b9bf464b94136d749a22b312c72fd70",
+      "src/t265_reborn/pipeline.py": "cf8ca5481807d76d52681bef7b2a0e49e9b86806dc3097c5a22a535d7bbab8b4",
+      "src/t265_reborn/model.py": "1d9493ec5c3ffe1f74f2d54aaca0957472418dad5976b91211c0397f5001bc21",
+      "tests/test_pipeline.py": "7286500c6ca76497218ec344c5b046c1aaf2e6036ae81188512d02dee86f4fae",
+      "tests/check_sdk_python.py": "71dd5348fc170951db6d5b2707ee0f55f46f13b11dac67b8120ce0c95f774257"
+    }
+  }
+}

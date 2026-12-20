@@ -1,0 +1,12 @@
+{
+  "status": "FAIL",
+  "wsl_boot_attach": "PASS",
+  "chunked_runtime_bytes": 9323648,
+  "runtime_skip_port_cycle": true,
+  "runtime_attach": "FAIL",
+  "final_mode": "BOOT",
+  "server_error": "FileNotFoundException in VBoxUsb.ClaimDeviceOnce",
+  "interpretation": "Skipping explicit port cycle is insufficient; Configuration Manager remove/setup and driver transition remain.",
+  "recorded_images": false,
+  "backend": "WSL USB/IP via temporary usbipd5.3.0 managed diagnostic"
+}

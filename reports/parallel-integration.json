@@ -1,0 +1,301 @@
+{
+  "schema": 1,
+  "created_utc": "2026-10-03T13:19:56.344956+00:00",
+  "status": "PASS_REVIEW_AND_PRODUCT_PACKAGING_REGRESSION_WITH_RESEARCH_FAILURE_PRESERVED",
+  "base_commit": "private-revision-59",
+  "integration_method": "git cherry-pick --no-commit; final commit/push reserved to Lead",
+  "worker_isolation": {
+    "hardware_owner": "Lead only",
+    "separate_worktrees_branches": true,
+    "shared_cache": "read-only; no duplicated downloads",
+    "lead_reserved_docs": true,
+    "worker_hardware_access": false,
+    "core_patch_sources_changed": false
+  },
+  "workers": {
+    "platform": {
+      "branch": "private-branch-3",
+      "reviewed_commit": "private-revision-58",
+      "original_files_sha256": {
+        "CMakeLists.txt": "6ff68f88bd731f4122ad002b5ef02cd457f8f190d979423f3ea338aeec11f212",
+        "docs/platform-packaging.md": "b9578d0d01bb8a6113b98c933032404274724c59193cd0e3cd0da439527401c4",
+        "packaging/check_install_contract.py": "702d6733e8d529e27b8721d863f12d2ea6e1fb31a7c59efe9f0e8be85d215aba",
+        "packaging/clean_consumer.py": "b0f8285777578e3bdbdb5f66682ca1e26a10667ffaf92a0e5847cc702f4de8e9",
+        "reports/platform-reproducibility.json": "f3e40a19f0cef481740c68666db2934296ee09122b92eef3a61dd8fef2865c93",
+        "reports/platform-reproducibility.md": "da4aa25676c761f3a8c77acacf56f3253ced05cafc0d314eae196cf98e6ff86e",
+        "scripts/package_platform.py": "d2305d302814918aa3a431438c2b3235e602725402851bda21f7c1e56e69c4d7"
+      },
+      "evidence_root": "private/worker-worktrees/platform-repro"
+    },
+    "research": {
+      "branch": "private-branch-4",
+      "worker_commit": null,
+      "original_files_sha256": {
+        "experiments/research_integrity_vo.py": "82ada48bab6f958b74b4c6836e6813d8364b382a2285a21be3bc01be86c23eea",
+        "experiments/research_integrity_config.json": "1c58597c1446f05e537f03d087f8cac6c2d52783f9c700d781bf85054ee23011",
+        "experiments/research_integrity_cumulative.py": "2c8e1b0be878a7d2f49efd07f6c043366c75f071b3c14c3835e58012cd408356",
+        "experiments/research_integrity_checks.py": "27ac4533ddbda3e157c1a3b0f7e55e5bb81fc106d32f6eb2477dc1abcd062034",
+        "reports/research-integrity.md": "cd4f8ad66b586dfd07123acf04ccbef2158a6921849e073b2015c19754bb85c8",
+        "reports/research-integrity.json": "069c8a683511440edd0425f4173d8b36901d46b5d0eb36333796c94a3e9b3760"
+      },
+      "evidence_root": "private/worker-worktrees/research-integrity",
+      "initial_coordination_budget_s": 1200,
+      "reported_approximate_elapsed_s": 1320,
+      "budget_state": "OVERRUN_REPORTED_APPROXIMATELY_22MIN; report generation/cleanup, not budget PASS",
+      "actual_evidence_bytes": 617215
+    }
+  },
+  "lead_validation": {
+    "cases": [
+      {
+        "name": "product-unit",
+        "command": [
+          "prlimit",
+          "--as=1073741824",
+          "--",
+          "bash",
+          "scripts/python_legacy.sh",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-v"
+        ],
+        "exit": 0,
+        "timeout": false,
+        "wall_s": 1.0116558079971583,
+        "expected_exit": 0,
+        "scope": "Integration validation"
+      },
+      {
+        "name": "research-quality",
+        "command": [
+          "prlimit",
+          "--as=1073741824",
+          "--",
+          "bash",
+          "scripts/python_legacy.sh",
+          "-B",
+          "experiments/research_integrity_checks.py",
+          "-v"
+        ],
+        "exit": 1,
+        "timeout": false,
+        "wall_s": 0.3136336909956299,
+        "expected_exit": 1,
+        "scope": "Quality exit1 is a preserved failure, not a product PASS"
+      },
+      {
+        "name": "doctor",
+        "command": [
+          "python3",
+          "-B",
+          "scripts/doctor.py",
+          "--json"
+        ],
+        "exit": 0,
+        "timeout": false,
+        "wall_s": 0.2562404089985648,
+        "expected_exit": 0,
+        "scope": "Integration validation"
+      },
+      {
+        "name": "install-contract",
+        "command": [
+          "python3",
+          "-B",
+          "packaging/check_install_contract.py",
+          "--output",
+          "<project>/private/integration/parallel-workers-20261003/contract-1",
+          "--python",
+          "<project>/.venv/bin/python",
+          "--pybind11-dir",
+          "<project>/.deps/src/pybind11-2.13.6/tools"
+        ],
+        "exit": 0,
+        "timeout": false,
+        "wall_s": 10.367730285004654,
+        "expected_exit": 0,
+        "scope": "Integration validation"
+      },
+      {
+        "name": "private-package",
+        "command": [
+          "python3",
+          "-B",
+          "scripts/package_platform.py",
+          "--run",
+          "--output",
+          "<project>/private/integration/parallel-workers-20261003/package-1",
+          "--python",
+          "<project>/.venv/bin/python",
+          "--pybind11-dir",
+          "<project>/.deps/src/pybind11-2.13.6/tools",
+          "--dependency-site",
+          "<project>/.venv/lib/python3.12/site-packages",
+          "--source-date-epoch",
+          "1791030039"
+        ],
+        "exit": 0,
+        "timeout": false,
+        "wall_s": 11.313377573002072,
+        "expected_exit": 0,
+        "scope": "Integration validation"
+      }
+    ],
+    "product": {
+      "tests": 84,
+      "skips": 0,
+      "status": "PASS"
+    },
+    "research_quality": {
+      "checks": 3,
+      "pass": 2,
+      "fail": 1,
+      "exit": 1,
+      "status": "FAIL_FIXED_3MM_SYNTHETIC_ENDPOINT",
+      "error_m": 0.004647171933709275,
+      "threshold_m": 0.003,
+      "threshold_changed": false,
+      "skip_or_expected_failure": false,
+      "product_monitor_adopted": false
+    },
+    "install_contract": {
+      "cases": 4,
+      "status": "PASS"
+    },
+    "private_package": {
+      "status": "PASS_PRIVATE_EXTRACTION_AND_CONSUMERS",
+      "wall_s": 11.267246798997803,
+      "output_bytes": 3550017,
+      "payload_files": 21,
+      "python_consumer": {
+        "status": "PASS_ISOLATED_CONSUMER",
+        "python": "3.12.3",
+        "numpy": "1.26.4",
+        "opencv": "4.10.0",
+        "depth_backend": "opencv-sgbm-cpu/native-depth-cpu",
+        "mapping_backend": "octomap-cpu",
+        "frames": 3,
+        "depth_medians_m": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "occupied_cells": 44,
+        "sdk_module_loaded": false,
+        "sdk_library_mapped": false,
+        "pth_files_processed": false,
+        "sensor_opened": false
+      },
+      "cpp_consumer": "PASS_FIND_PACKAGE_FROM_EXTRACTED_PREFIX"
+    }
+  },
+  "fresh_build_comparison": {
+    "status": "PASS_TWO_FRESH_PATHS_SAME_WSL_HOST_TOOLCHAIN_DEPENDENCIES_EPOCH",
+    "checks": {
+      "same_source_sha256": true,
+      "same_source_head": true,
+      "same_epoch": true,
+      "native_sha_equal": true,
+      "deb_sha_equal": true,
+      "resolved_elf_dependencies_equal": true,
+      "payload_manifest_equal": true,
+      "distinct_build_and_stage_paths": true
+    },
+    "source_head": "private-revision-59",
+    "source_date_epoch": 1791030039,
+    "native_sha256": "35a8b28445e0d7664eb78a821a4e8370be49869827225bd1c67256b6e720f21a",
+    "deb_sha256": "ee34ec37a3997134aef04bd6a7457bbc47b50e36d1bb819257b5c259d3f6f199",
+    "deb_bytes": 123058,
+    "payload_manifest_sha256": "7d401a28ab9c29d2d1b3ca2d6585999324ddfc8b215171df331c21c5f7f1b558",
+    "interpretation": "Worker NOT_TESTED independent-build field is its historical snapshot. This Lead comparison adds a second fresh CMake build/stage at a distinct path on the same host, fixed dependencies/epoch; no cross-host/ABI guarantee."
+  },
+  "research_assessment": {
+    "trajectory_run_count": 2,
+    "online_pose_or_gt_inputs": false,
+    "quality_status": "NOT_ESTABLISHED",
+    "local_gate": "0alarms, misses138/71 global10cm labels; no local-step10cm failure",
+    "post_result_cumulative": "Exploratory only: Office1-5 34good/3unlabelled alarms; Office1-7 9bad misses. Temporally correlated frames.",
+    "shared_sensor_calibration": "Separate estimator, not independent sensor or error source",
+    "gt_holes_preserved": 3,
+    "no_new_measurement_retries": true,
+    "rl_entry": false
+  },
+  "required_gate_audit": {
+    "full_v01_complete": false,
+    "M2_installed_consumer_gap": "RESOLVED_WITH_EXTRACTED_PREFIX_CONSUMERS",
+    "full_original_parity": "NOT_ESTABLISHED; conservative matrix retained, no universal wheel improvement requirement added",
+    "frozen_wheel": "SCENE-DEPENDENT; no new camera/A-B trial",
+    "R0_R3_initial_negative_result": "Completed bounded comparison; research success not required for platform usefulness",
+    "not_new_required_gates": [
+      "Optional long soak",
+      "Universal wheel accuracy improvement",
+      "Bare-metal Ubuntu without a host",
+      "Full Noble Nano boot",
+      "ROS robot-specific live TF",
+      "Formal public release",
+      "RL"
+    ]
+  },
+  "limits": {
+    "new_download_bytes": 0,
+    "hardware_access": false,
+    "new_os_install": false,
+    "lead_build_memory_limit_bytes": 2147483648,
+    "lead_build_timeout_s": 240,
+    "memory_limit_is_peak_measurement": false,
+    "lead_test_timeout_s": 120,
+    "no_continuous_service": true
+  },
+  "preserved_failures": {
+    "research_quality": "Original and moved2PASS/1FAIL lineage retained",
+    "research_report_generation": "private/research-integrity/report-generation-failures.json at worker evidence root",
+    "research_budget": "Initial20min exceeded to reported approximately22min; stopped without worker commit",
+    "platform_initial_candidate": "INVALID_DEPENDENCY_METADATA retained; fresh candidate uses Noble liboctomap1.9t64",
+    "lead_aggregation": "evidence-join-attempt-1.json: KeyError schema lookup; no experiment repeated",
+    "lead_report_check": "report-write-attempt-1.json: test name substring mistaken for unittest skip; no tests repeated"
+  },
+  "private_evidence": {
+    "root": "private/integration/parallel-workers-20261003",
+    "worker_path_rule": "Worker report paths are relative to their preserved worker checkout, not the integrated main checkout",
+    "joins_sha256": "82b815bc80583d1c95c9cfc5900de6959b76357bf517fe080a48fdce33be31d4",
+    "validation_sha256": "9808bb1017bb1381dbf3f196af2a915c24d2a0f0725f0a8dd456e81c5627673d",
+    "package_result_sha256": "fe54546b4929b244ddafde1372b007d6e7184ba2e489927834cdb192e84d3927",
+    "research_measurement_joins": [
+      {
+        "case": "office1-5",
+        "measurement": {
+          "path": "private/worker-worktrees/research-integrity/private/research-integrity/office1-5-1/result.json",
+          "sha256": "14d8ca06b0e136efd7a26a19dee7680626727af93bc3a9540de07b1a5e3e0b1a"
+        },
+        "post_result": {
+          "path": "private/worker-worktrees/research-integrity/private/research-integrity/office1-5-cumulative-1/result.json",
+          "sha256": "b7c211cf6e5c94e91422c4d52cb6d79226f21c0a8f36c90e52ad038e1e2fa957"
+        },
+        "trajectory_sha_verified": true,
+        "config_and_algorithm_sha_verified": true
+      },
+      {
+        "case": "office1-7",
+        "measurement": {
+          "path": "private/worker-worktrees/research-integrity/private/research-integrity/office1-7-1/result.json",
+          "sha256": "f7c89f782aceb453b24a6f0809098c701841c1d39b77f5c441154635b04f854c"
+        },
+        "post_result": {
+          "path": "private/worker-worktrees/research-integrity/private/research-integrity/office1-7-cumulative-1/result.json",
+          "sha256": "8a5d1d1efeaf117a7df9bd2e998ea57d817dcef6d6d5fc4ef24bdc66938c3689"
+        },
+        "trajectory_sha_verified": true,
+        "config_and_algorithm_sha_verified": true
+      }
+    ]
+  },
+  "next_actions": [
+    "Lead: keep hardware serialized; audit concrete remaining core/lifecycle contracts against frozen evidence. No duplicate cohort or optional soak as a new gate.",
+    "Research: diagnose synthetic scale error and predeclare holdout/cumulative alignment/uncertainty before monitor adoption.",
+    "Platform: native Ubuntu device/live ROS clock-TF need actual environment. Private package license/system dependency install remain unresolved."
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "status": "PASS_LOCALHOST_CALIBRATED_DDS",
+  "scope": "Actual same-host DDS Image/CameraInfo/meta/clock contents; not live clock/TF",
+  "domain": 221,
+  "discovery": "LOCALHOST",
+  "sdk_or_camera_opened": false,
+  "limits": {
+    "experiment_s": 45,
+    "per_process_address_space_bytes": 2147483648,
+    "threads": 1,
+    "evidence_bytes": 16777216
+  },
+  "attempt": 1,
+  "sender_command": [
+    "<project>/.venv/bin/python",
+    "-B",
+    "<project>/private/worker-worktrees/platform-repro/examples/ros_calibrated_replay.py",
+    "<project>/private/worker-worktrees/platform-repro/private/ros-calibration-contract/recording",
+    "--frames",
+    "3",
+    "--wait-subscribers",
+    "5"
+  ],
+  "received": {
+    "depth": 3,
+    "camera_info": 3,
+    "metadata": 3,
+    "clock": 3
+  },
+  "frames": [
+    {
+      "frame": 0,
+      "depth_sha256": "43203de01245123f0f44d945acc49b7de57d64b1b5c1953ec65cf2e38414bec6",
+      "depth_bytes": 98304,
+      "source_calibration_hash": "62690f122f75e68700769f31dcdb9ce676e79f078ed188e3563909c9ec4dd89c",
+      "projection_sha256": "9bc01661eeaf73537ab608e2d59634eb1293736a899d2d87db681825cb750d50",
+      "sensor_timestamp_s": 0.0,
+      "ros_stamp": {
+        "sec": 0,
+        "nanosec": 0
+      },
+      "all_checks": true
+    },
+    {
+      "frame": 1,
+      "depth_sha256": "f990b1ef5d71e099c0647fc36ae7606602e364c264159b007086f3dbcf5f7d6f",
+      "depth_bytes": 98304,
+      "source_calibration_hash": "62690f122f75e68700769f31dcdb9ce676e79f078ed188e3563909c9ec4dd89c",
+      "projection_sha256": "9bc01661eeaf73537ab608e2d59634eb1293736a899d2d87db681825cb750d50",
+      "sensor_timestamp_s": 0.03333333333333333,
+      "ros_stamp": {
+        "sec": 0,
+        "nanosec": 33333333
+      },
+      "all_checks": true
+    },
+    {
+      "frame": 2,
+      "depth_sha256": "aee97ec4653efc9548613e67b006f5543dc6caf5d6a4cf182d4b05c56b9f0412",
+      "depth_bytes": 98304,
+      "source_calibration_hash": "62690f122f75e68700769f31dcdb9ce676e79f078ed188e3563909c9ec4dd89c",
+      "projection_sha256": "9bc01661eeaf73537ab608e2d59634eb1293736a899d2d87db681825cb750d50",
+      "sensor_timestamp_s": 0.06666666666666667,
+      "ros_stamp": {
+        "sec": 0,
+        "nanosec": 66666667
+      },
+      "all_checks": true
+    }
+  ],
+  "sender_exit": 0,
+  "runtime_backend": "opencv-sgbm-cpu/native-depth-cpu",
+  "source_sha256": {
+    "src/t265_reborn/ros.py": "740e3e905b22a922ef3f031d5e75e0482266409ce7ad294e02ec7f77d0236f43",
+    "src/t265_reborn/depth.py": "02f301b37854b8a44accda3e77ef94cb0ac4cadb6e9af0a700229bb0679d199b",
+    "examples/ros_calibrated_replay.py": "611c096d5657c0e16b90817725279047765ea8ef59d1ee930d5ac279e47ed32d",
+    "tests/check_ros_calibrated_transport.py": "4badd54917f117ad4daee66c753b8e2dbcfe7bf086b6e9b878dd5ddec26941bc"
+  },
+  "input_manifest_sha256": "059575c4d6588e4980d3d30b3a574ab9e6a23f15f9b5c9e70f85d2e2539611c9",
+  "live_clock_tf": "NOT_TESTED",
+  "cleanup": {
+    "sender_only": true,
+    "sender_terminated": false,
+    "sender_killed": false,
+    "sender_exit": 0,
+    "sender_reaped": true,
+    "subscriber_node_destroyed": true,
+    "subscriber_context_shutdown": true
+  },
+  "wall_s": 1.4395012309978483,
+  "evidence_bytes": 1411,
+  "base_commit": "private-revision-55",
+  "actual_evidence_bytes_after_terminal_write": 4329,
+  "result_sha256": "cebee0a2d7ad93f3fb2746cce9cb1b8c6588cbfc93acba94a2c67f0b9662da69",
+  "sender_log_sha256": "e3c7f8a00ed713acc36d1c00f7a9670cd5fb886dbd83b02d06114f67da6f2789",
+  "receiver_exit": 0,
+  "retry_count": 0,
+  "same_host_transport_limit": "FastDDS may use intra-host shared memory; localhost discovery asserted, no packet-route capture or LAN qualification",
+  "command": "env T265_REBORN_ROS_DOMAIN_ID=221 ROS_DOMAIN_ID=221 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 timeout --signal=TERM --kill-after=5 60 bash <project>/scripts/python_ros.sh -B tests/check_ros_calibrated_transport.py --recording private/ros-calibration-contract/recording --output private/ros-calibrated-dds/trial-1 --domain 221",
+  "evidence": "private/ros-calibrated-dds/trial-1/{result.json,sender.log}",
+  "measurement_scope": "Functional delivery/content/cleanup; not latency benchmark, ROS live clock or robot TF",
+  "lead_task_budget": {
+    "seconds_limit": 300,
+    "reported_elapsed_seconds": 335,
+    "state": "OVERRUN_REPORTED",
+    "started_utc": "2026-10-03T14:36:20Z",
+    "committed_utc": "2026-10-03T14:41:55Z"
+  },
+  "worker_original_report_sha256": "45dfa12f4aef69208544da1a8084fbe20d0b7d682aa206da1f0f8f892a6b1db0",
+  "worker_reviewed_commit": "private-revision-53",
+  "lead_source_input_result_hash_validation": true,
+  "lead_thread_limit_scope": "OpenCV/OpenBLAS/OMP compute workers1; ROS/FastDDS can create runtime threads"
+}

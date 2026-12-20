@@ -1,0 +1,1 @@
+Keep T265 capture isolated from the sensor-neutral stereo, replay and mapping APIs. Make the CPU path reproducible without a camera and document which experiments still need real devices.

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "accessed_at": "2026-10-02",
+  "purpose": "Windows WinUSB raw USB transport only; WSL runs SDK and Viewer. Local embedded Python3.14.8, no system installation.",
+  "dependencies": [
+    {
+      "name": "libusb1-windows-transport",
+      "version": "3.4.0-win_amd64",
+      "url": "https://files.pythonhosted.org/packages/5f/08/02aecf6dad627534a5835244ece14d7f187ef430354d9b8551199934d059/libusb1-3.4.0-py3-none-win_amd64.whl",
+      "sha256": "b7dcc1f324a895af6aac708bc5513a17373f97349cc2ab8a277519c788bd18ca",
+      "bytes": 141212,
+      "path": ".deps/archives/libusb1-3.4.0-py3-none-win_amd64.whl",
+      "kind": "wheel",
+      "extract_to": ".deps/windows-usbip",
+      "hash_source": "https://pypi.org/pypi/libusb1/3.4.0/json",
+      "license_expression": "LGPL-2.1-or-later",
+      "source": "https://github.com/vpelletier/python-libusb1"
+    },
+    {
+      "name": "python-embedded-windows-transport",
+      "version": "3.14.8-amd64",
+      "url": "https://www.python.org/ftp/python/3.14.8/python-3.14.8-embed-amd64.zip",
+      "sha256": "a93abe456ab01bd96d7a085b3cdb6566b3063f4241360d114142fbdb07f0a310",
+      "bytes": 12601679,
+      "path": ".deps/archives/python-3.14.8-embed-amd64.zip",
+      "kind": "zip",
+      "extract_to": ".deps/windows-transport/python",
+      "hash_source": "https://www.python.org/downloads/release/python-3148/",
+      "license": "PSF-2.0"
+    }
+  ]
+}

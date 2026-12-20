@@ -1,0 +1,13 @@
+T265 Reborn modification to librealsense v2.50.0 (2026-10-02): explicit iostream.
+See patches/README.md for original notices and scope.
+
+--- a/wrappers/python/pyrs_device.cpp
++++ b/wrappers/python/pyrs_device.cpp
+@@ -2,6 +2,7 @@
+ Copyright(c) 2017 Intel Corporation. All Rights Reserved. */
+ 
+ #include "python.hpp"
++#include <iostream>
+ #include <librealsense2/hpp/rs_internal.hpp>
+ #include <librealsense2/hpp/rs_device.hpp>
+ #include <librealsense2/hpp/rs_record_playback.hpp> // for downcasts

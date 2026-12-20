@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "accessed_at": "2026-10-02",
+  "purpose": "Temporary Windows sensor reference only; WSL remains the product runtime. No OS installation. Python 3.9 is obsolete and is not a supported product dependency.",
+  "dependencies": [
+    {
+      "name": "pyrealsense2-windows-reference",
+      "version": "2.50.0.3812-cp39-win_amd64",
+      "url": "https://files.pythonhosted.org/packages/e0/8e/6ec1eec2c0d451ac140ec32de55a90316f1f7a0a15bbf02655d6d7893e6f/pyrealsense2-2.50.0.3812-cp39-cp39-win_amd64.whl",
+      "sha256": "040142daf6f667db7af069a5d5e1829db02106ee6a3615faf1f6bdf9ce2055bf",
+      "bytes": 24210061,
+      "path": ".deps/windows-diagnostic/downloads/pyrealsense2-2.50.0.3812-cp39-cp39-win_amd64.whl",
+      "kind": "wheel",
+      "extract_to": ".deps/windows-diagnostic/sdk",
+      "hash_source": "https://pypi.org/pypi/pyrealsense2/2.50.0.3812/json"
+    },
+    {
+      "name": "python-embedded-windows-reference",
+      "version": "3.9.13-amd64",
+      "url": "https://www.python.org/ftp/python/3.9.13/python-3.9.13-embed-amd64.zip",
+      "sha256": "938a1f3b80d580320836260612084d74ce094a261e36f9ff3ac7b9463df5f5e4",
+      "bytes": 8570740,
+      "path": ".deps/windows-diagnostic/downloads/python-3.9.13-embed-amd64.zip",
+      "kind": "zip",
+      "extract_to": ".deps/windows-diagnostic/python",
+      "sha256_provenance": "Observed from official HTTPS artifact; official published MD5 matched and both python.exe/python39.dll Authenticode signatures validated as Python Software Foundation.",
+      "published_md5": "57731cf80b1c429a0be7133266d7d7cf",
+      "source": "https://www.python.org/downloads/release/python-3913/"
+    }
+  ]
+}

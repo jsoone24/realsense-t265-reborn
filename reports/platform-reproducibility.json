@@ -1,0 +1,243 @@
+{
+  "schema_version": 1,
+  "measured_utc": "2026-10-03T12:44:06.985476+00:00",
+  "status": "PASS_PRIVATE_EXTRACTION_AND_CONSUMERS",
+  "base_commit": "private-revision-59",
+  "scope": "SDK-free C++/Python local package candidate, extraction and consumers on WSL Ubuntu24.04 amd64",
+  "fixed_pass_conditions": [
+    "source/native reside in extracted prefix",
+    "all extracted payload SHA match staging",
+    "no RealSense SDK module/library loaded",
+    "CMake find_package export has no checkout path",
+    "Debian ABI owner is liboctomap1.9t64",
+    "same stage repack SHA identical",
+    "default native-only destination preserved",
+    "absolute/traversing/empty install destinations rejected"
+  ],
+  "candidate": {
+    "sha256": "ee34ec37a3997134aef04bd6a7457bbc47b50e36d1bb819257b5c259d3f6f199",
+    "repeat_sha256": "ee34ec37a3997134aef04bd6a7457bbc47b50e36d1bb819257b5c259d3f6f199",
+    "bytes": 123058,
+    "repack_same_verified_stage": true,
+    "independent_build_reproducible": "NOT_TESTED"
+  },
+  "native": {
+    "sha256": "35a8b28445e0d7664eb78a821a4e8370be49869827225bd1c67256b6e720f21a",
+    "needed": [
+      "liboctomap.so.1.9",
+      "liboctomath.so.1.9",
+      "libstdc++.so.6",
+      "libm.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6"
+    ],
+    "rpath": null,
+    "resolved_dependencies": {
+      "liboctomap.so.1.9": {
+        "path": "liboctomap.so.1.9.7",
+        "sha256": "ec8bfd6cce31e7fd3dced8d5489109f6bca3d066c8ac3035b032940a8eb9ef50",
+        "package": "liboctomap1.9t64:amd64"
+      },
+      "liboctomath.so.1.9": {
+        "path": "liboctomath.so.1.9.7",
+        "sha256": "efd1dcfc111d271e13173f02153c0a950bbce9ccd53d1319990a5e6ff56c8dca",
+        "package": "liboctomap1.9t64:amd64"
+      },
+      "libstdc++.so.6": {
+        "path": "libstdc++.so.6.0.33",
+        "sha256": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11",
+        "package": "libstdc++6:amd64"
+      },
+      "libm.so.6": {
+        "path": "libm.so.6",
+        "sha256": "fce00b6f25f459cf4ae0b7fae4257909a1a8a86f9149e7c029a5d617baf1ccd0",
+        "package": "libc6:amd64"
+      },
+      "libgcc_s.so.1": {
+        "path": "libgcc_s.so.1",
+        "sha256": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+        "package": "libgcc-s1:amd64"
+      },
+      "libc.so.6": {
+        "path": "libc.so.6",
+        "sha256": "3a15d66867d83762c7f2f1e37359cb8f6c5743edb369c65285cb0b1c4f7498bf",
+        "package": "libc6:amd64"
+      }
+    }
+  },
+  "source_sha256": {
+    "CMakeLists.txt": "6ff68f88bd731f4122ad002b5ef02cd457f8f190d979423f3ea338aeec11f212",
+    "config/t265_rebornConfig.cmake.in": "2d94f50db4ddad2afbf7ab5c1ae479976eed7315e7032372b6f6a29ca76da483",
+    "native/bindings.cpp": "d410c7bcc5bd67033a9dd835f69694f7c0fde5b0580845d56ad0e94b518fc9da",
+    "include/t265_reborn/geometry.hpp": "2b51dd22181f55cbb227a27491a4eea1169227e8349e5add59e5c10cd9a4ef5f",
+    "packaging/clean_consumer.py": "b0f8285777578e3bdbdb5f66682ca1e26a10667ffaf92a0e5847cc702f4de8e9",
+    "scripts/package_platform.py": "d2305d302814918aa3a431438c2b3235e602725402851bda21f7c1e56e69c4d7",
+    "src/t265_reborn/__init__.py": "972b5da035a23cae0738962b9d17222cc083f30debe7f60a86a5db10a6748226",
+    "src/t265_reborn/cuda_depth.py": "f7d0288489233fd81cb76788ec82205dbd947ed048ce046a8347e89730fcb082",
+    "src/t265_reborn/depth.py": "02f301b37854b8a44accda3e77ef94cb0ac4cadb6e9af0a700229bb0679d199b",
+    "src/t265_reborn/geometry.py": "3b5c097652a0d44b7cfc00e4c61d83f05c5d8467742da7193ea44c9fe8e6a81e",
+    "src/t265_reborn/mapping.py": "152a6540c962b8f7984170fe0a1d51ab9cfe3be7a63ef147caebaf5fc74c33fa",
+    "src/t265_reborn/model.py": "1d9493ec5c3ffe1f74f2d54aaca0957472418dad5976b91211c0397f5001bc21",
+    "src/t265_reborn/pipeline.py": "83868437771b543d9486ad1ea3397b08079f3784d85279b359452b386a93a009",
+    "src/t265_reborn/recording.py": "e24b3dac84d5f46d1d07dcc6a597e2afe7057cfe4013e954706bbea21f7bffff",
+    "src/t265_reborn/ros.py": "2ce17e71cfe8451bc8968a3eecdc1c238ddf7d394ffa1f026f6050a45a75902a",
+    "src/t265_reborn/sdk.py": "e0610d89893ee9a4966b11edf270cc4b70e2b80b9b805c7962e1387efadd88a8",
+    "src/t265_reborn/sources.py": "0f0bec7c312362164386520d2e447290ea73df953fff3905d1a0420cbfe9439a",
+    "src/t265_reborn/verification.py": "d7088170327a3c28260e3196230d6109aca8dce1db26ab6a950473b96396aacf",
+    "src/t265_reborn/viewer.py": "e102aaf01f269daea12d7c130f1a9a5f974cea273d94f8f8925e945b294815e6",
+    "src/t265_reborn/wheel.py": "f041cfd0c1554b4f172edb078cb1c88601a6f991f018ebf9a516ffc674add652"
+  },
+  "abi": {
+    "version": [
+      3,
+      12
+    ],
+    "soabi": "cpython-312-x86_64-linux-gnu"
+  },
+  "payload": {
+    "files": 21,
+    "manifest_sha256": "7d401a28ab9c29d2d1b3ca2d6585999324ddfc8b215171df331c21c5f7f1b558",
+    "all_extract_hashes_match": true
+  },
+  "python_consumer": {
+    "status": "PASS_ISOLATED_CONSUMER",
+    "python": "3.12.3",
+    "numpy": "1.26.4",
+    "opencv": "4.10.0",
+    "native_version": "0.1.0",
+    "depth_backend": "opencv-sgbm-cpu/native-depth-cpu",
+    "mapping_backend": "octomap-cpu",
+    "frames": 3,
+    "depth_medians_m": [
+      2.0,
+      2.0,
+      2.0
+    ],
+    "occupied_cells": 44,
+    "sdk_module_loaded": false,
+    "sdk_library_mapped": false,
+    "pth_files_processed": false,
+    "sensor_opened": false
+  },
+  "consumer_module_origin": "All four checked t265_reborn modules, including _native, are in extracted usr/lib/python3/dist-packages",
+  "external_python_dependencies": "Existing read-only main .venv provides NumPy/OpenCV; -I -S ignores its editable .pth",
+  "whole_checkout_independent_dependencies": "NOT_TESTED; t265 source/build independence, not a self-contained dependency environment",
+  "cpp_consumer": "PASS_FIND_PACKAGE_FROM_EXTRACTED_PREFIX",
+  "wall_s": 10.755013226000301,
+  "output_bytes": 3556084,
+  "limits": {
+    "deadline_s": 420,
+    "per_build_s": 240,
+    "memory_bytes": 2147483648,
+    "threads": 2,
+    "output_bytes": 268435456
+  },
+  "limit_scope": "2GiB RLIMIT_AS per child, not aggregate measured RSS; timeout stops process group",
+  "baseline": {
+    "tests": 84,
+    "skips": 0,
+    "unit_exit": 0,
+    "unit_wall_s": 0.9640127530001337,
+    "doctor_exit": 0,
+    "doctor_scope": "Read-only environment hints; no device/SDK initialization"
+  },
+  "install_contract": {
+    "status": "PASS",
+    "cases": [
+      {
+        "case": "absolute",
+        "exit_code": 1,
+        "pass": true
+      },
+      {
+        "case": "traversal",
+        "exit_code": 1,
+        "pass": true
+      },
+      {
+        "case": "empty",
+        "exit_code": 1,
+        "pass": true
+      },
+      {
+        "case": "default",
+        "exit_code": 0,
+        "pass": true
+      }
+    ]
+  },
+  "negative_control": {
+    "existing_prefix_import_exit": 1,
+    "error": "ModuleNotFoundError: t265_reborn.depth"
+  },
+  "preserved_attempts": [
+    {
+      "attempt": "package-attempt-1",
+      "consumer_status": "PASS_PRIVATE_EXTRACTION_AND_CONSUMERS",
+      "candidate_status": "INVALID_DEPENDENCY_METADATA",
+      "cause": "Declared liboctomap1.9, actual liboctomap1.9t64:amd64",
+      "wall_s": 11.226203751997673
+    },
+    {
+      "attempt": "pre-execution calls",
+      "status": "FAIL",
+      "causes": [
+        "JS template interpolation",
+        "PowerShell quoting",
+        "report dictionary syntax"
+      ],
+      "source_or_hardware_mutated": false
+    }
+  ],
+  "coexistence": {
+    "scope": "Filesystem/ELF read only; SDK not loaded",
+    "libraries": [
+      {
+        "path": "build/modern-2.58.4/Release/librealsense2.so.2.58.4",
+        "bytes": 15904304,
+        "sha256": "084903cf31615dc9f8c40497bae2efadc123468eda95c6634f47c8ca5c12edba",
+        "readelf_exit": 0,
+        "soname_lines": [
+          "0x000000000000000e (SONAME)             Library soname: [librealsense2.so.2.58]"
+        ],
+        "opened_as_library": false
+      },
+      {
+        "path": "install/legacy-2.50.0/lib/librealsense2.so.2.50.0",
+        "bytes": 240351920,
+        "sha256": "c38284d7ebd57157388ec7fc86263976f50f7bffa87bdd4f10c6a9d638a096a6",
+        "readelf_exit": 0,
+        "soname_lines": [
+          "0x000000000000000e (SONAME)             Library soname: [librealsense2.so.2.50]"
+        ],
+        "opened_as_library": false
+      }
+    ],
+    "modern_installed_prefix_present": false
+  },
+  "download_bytes": 0,
+  "hardware_opened": false,
+  "system_install": false,
+  "kernel": "6.18.33.2-microsoft-standard-WSL2",
+  "native_ubuntu_hardware": "NOT_TESTED",
+  "ros_live_clock_tf": "NOT_TESTED",
+  "ros_replay_existing": "Prior two-process Jazzy synthetic replay PASS; not rerun",
+  "public_release": "NOT_PERFORMED; license unselected",
+  "debian_install_transaction": "NOT_TESTED",
+  "independent_clean_build_reproducibility": "NOT_TESTED",
+  "wheel_package_native_bundle": "NOT_IMPLEMENTED; setuptools unchanged",
+  "evidence": {
+    "candidate": "private/platform/package-attempt-2/result.json",
+    "negative": "private/platform/baseline-prefix-gap.json",
+    "wrong_metadata": "private/platform/package-attempt-1/dependency-metadata-audit.json",
+    "contract": "private/platform/install-contract-1/result.json",
+    "baseline": "private/platform/baseline/result.json",
+    "pre_execution_failures": "private/platform/invocation-failures.json",
+    "coexistence": "private/platform/coexist-readonly.json"
+  },
+  "next_actions": [
+    "Lead review/cherry-pick and integration verification",
+    "Native Ubuntu device/live ROS clock-TF require separate hardware verification",
+    "Formal redistribution needs owner license choice and dependency obligations"
+  ]
+}

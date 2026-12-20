@@ -1,0 +1,263 @@
+{
+  "schema": 1,
+  "status": "PASS_REAL_RECORDED_CPU",
+  "archive_bytes": 22206603,
+  "archive_sha256": "38c13232c80b9ae28b175fa66c39b3e0b65be07d92078ad29661c901b1ad19e6",
+  "source_manifest_sha256": "0465fce4f2484605be0ebff0e57d6ddb79c83230e3ea51bb1f4cab324e38715f",
+  "input_manifest_sha256": "70aead08ac4ba6018aea1ed3eff5143b0b726cedc70b42350c249f99aa8f58ad",
+  "source_sha256": {
+    "modules/t265_reborn/__init__.py": "972b5da035a23cae0738962b9d17222cc083f30debe7f60a86a5db10a6748226",
+    "modules/t265_reborn/cuda_depth.py": "f7d0288489233fd81cb76788ec82205dbd947ed048ce046a8347e89730fcb082",
+    "modules/t265_reborn/depth.py": "bfb68b1c6f8a29d17121e78f25e90b5d561bc9ce4cac18e3eddd9c9fd1815c26",
+    "modules/t265_reborn/geometry.py": "ff055cc0e7fcf2924736bccf047ac9643b9bf464b94136d749a22b312c72fd70",
+    "modules/t265_reborn/mapping.py": "152a6540c962b8f7984170fe0a1d51ab9cfe3be7a63ef147caebaf5fc74c33fa",
+    "modules/t265_reborn/model.py": "1d9493ec5c3ffe1f74f2d54aaca0957472418dad5976b91211c0397f5001bc21",
+    "modules/t265_reborn/pipeline.py": "cf8ca5481807d76d52681bef7b2a0e49e9b86806dc3097c5a22a535d7bbab8b4",
+    "modules/t265_reborn/recording.py": "4afdc1426a5d347b87cb7421e0dec6b00ec77317d342f71530ab42d2f86fa376",
+    "modules/t265_reborn/ros.py": "2ce17e71cfe8451bc8968a3eecdc1c238ddf7d394ffa1f026f6050a45a75902a",
+    "modules/t265_reborn/sdk.py": "5dc7199c66dbaf77312685d0ba67503db93f59444b2880f374726e801d1cb884",
+    "modules/t265_reborn/sources.py": "0f0bec7c312362164386520d2e447290ea73df953fff3905d1a0420cbfe9439a",
+    "modules/t265_reborn/verification.py": "48840804983c33675c1a51844a01664e176d78c50a56f0339e5cab09b813b302",
+    "modules/t265_reborn/viewer.py": "4645a63c1ec926ba42d8303e3c3c54af49e3c01de36740a3a141b6dfa2b95187",
+    "probe.py": "fa6ad480cb4fda05ce18710e274d3c27b9902022319ca66b89cc64fd9a61e295"
+  },
+  "desktop": {
+    "schema": 1,
+    "machine": "x86_64",
+    "python": "3.12.3",
+    "numpy": "1.26.4",
+    "opencv": "4.10.0",
+    "opencv_threads": 1,
+    "input_manifest_sha256": "70aead08ac4ba6018aea1ed3eff5143b0b726cedc70b42350c249f99aa8f58ad",
+    "repeats": [
+      {
+        "schema": 1,
+        "frames": 30,
+        "profile": "edge",
+        "config": {
+          "disparities": 32,
+          "max_points": 512,
+          "max_nodes": 20000,
+          "resolution": 0.12
+        },
+        "policy": "none",
+        "image_size": [
+          424,
+          400
+        ],
+        "checks": 0,
+        "backend": "opencv-sgbm-cpu/native-depth-cpu + octomap-cpu",
+        "calibration_hash": "5b603e3a8dde8b311d1d8244c6e9fddc7ad4f893a862528f861029f271252a0f",
+        "processing_median_ms": 57.05282800408895,
+        "processing_p95_ms": 78.27301064971832,
+        "mean_valid_fraction": 0.14307213050314468,
+        "integrated_frames": 30,
+        "occupied_cells_exported": 712,
+        "gui_ms": 0.0,
+        "gui_bytes": 0,
+        "sensor_to_output_latency": "NOT_MEASURED; clocks not synchronized",
+        "processing_plus_resize_median_ms": 57.348690501385136,
+        "last_valid_sha256": "c10692489087400dc678b8d3d5c78a6df45b20034a8339e84b65ebd3861e8f6f",
+        "last_depth_sha256": "4af1e91d4540a94b1f07801cdacdbc5b7f5ddd7deee2e306cae399a17368823e",
+        "repeat": 0,
+        "process_high_water_rss_kib": 75572
+      },
+      {
+        "schema": 1,
+        "frames": 30,
+        "profile": "edge",
+        "config": {
+          "disparities": 32,
+          "max_points": 512,
+          "max_nodes": 20000,
+          "resolution": 0.12
+        },
+        "policy": "none",
+        "image_size": [
+          424,
+          400
+        ],
+        "checks": 0,
+        "backend": "opencv-sgbm-cpu/native-depth-cpu + octomap-cpu",
+        "calibration_hash": "5b603e3a8dde8b311d1d8244c6e9fddc7ad4f893a862528f861029f271252a0f",
+        "processing_median_ms": 56.53620650264202,
+        "processing_p95_ms": 85.87549549993123,
+        "mean_valid_fraction": 0.14307213050314468,
+        "integrated_frames": 30,
+        "occupied_cells_exported": 712,
+        "gui_ms": 0.0,
+        "gui_bytes": 0,
+        "sensor_to_output_latency": "NOT_MEASURED; clocks not synchronized",
+        "processing_plus_resize_median_ms": 56.986095500178635,
+        "last_valid_sha256": "c10692489087400dc678b8d3d5c78a6df45b20034a8339e84b65ebd3861e8f6f",
+        "last_depth_sha256": "4af1e91d4540a94b1f07801cdacdbc5b7f5ddd7deee2e306cae399a17368823e",
+        "repeat": 1,
+        "process_high_water_rss_kib": 79856
+      },
+      {
+        "schema": 1,
+        "frames": 30,
+        "profile": "edge",
+        "config": {
+          "disparities": 32,
+          "max_points": 512,
+          "max_nodes": 20000,
+          "resolution": 0.12
+        },
+        "policy": "none",
+        "image_size": [
+          424,
+          400
+        ],
+        "checks": 0,
+        "backend": "opencv-sgbm-cpu/native-depth-cpu + octomap-cpu",
+        "calibration_hash": "5b603e3a8dde8b311d1d8244c6e9fddc7ad4f893a862528f861029f271252a0f",
+        "processing_median_ms": 49.926678995689144,
+        "processing_p95_ms": 60.60419184977943,
+        "mean_valid_fraction": 0.14307213050314468,
+        "integrated_frames": 30,
+        "occupied_cells_exported": 712,
+        "gui_ms": 0.0,
+        "gui_bytes": 0,
+        "sensor_to_output_latency": "NOT_MEASURED; clocks not synchronized",
+        "processing_plus_resize_median_ms": 50.21608099559671,
+        "last_valid_sha256": "c10692489087400dc678b8d3d5c78a6df45b20034a8339e84b65ebd3861e8f6f",
+        "last_depth_sha256": "4af1e91d4540a94b1f07801cdacdbc5b7f5ddd7deee2e306cae399a17368823e",
+        "repeat": 2,
+        "process_high_water_rss_kib": 79948
+      }
+    ],
+    "scope": "Recorded real images; CPU edge processing, no independent accuracy reference",
+    "status": "PASS"
+  },
+  "nano": {
+    "schema": 1,
+    "machine": "aarch64",
+    "python": "3.12.3",
+    "numpy": "1.26.4",
+    "opencv": "4.10.0",
+    "opencv_threads": 1,
+    "input_manifest_sha256": "70aead08ac4ba6018aea1ed3eff5143b0b726cedc70b42350c249f99aa8f58ad",
+    "repeats": [
+      {
+        "schema": 1,
+        "frames": 30,
+        "profile": "edge",
+        "config": {
+          "disparities": 32,
+          "max_points": 512,
+          "max_nodes": 20000,
+          "resolution": 0.12
+        },
+        "policy": "none",
+        "image_size": [
+          424,
+          400
+        ],
+        "checks": 0,
+        "backend": "opencv-sgbm-cpu/native-depth-cpu + octomap-cpu",
+        "calibration_hash": "5b603e3a8dde8b311d1d8244c6e9fddc7ad4f893a862528f861029f271252a0f",
+        "processing_median_ms": 239.62180799571797,
+        "processing_p95_ms": 245.33230760171136,
+        "mean_valid_fraction": 0.14307213050314468,
+        "integrated_frames": 30,
+        "occupied_cells_exported": 712,
+        "gui_ms": 0.0,
+        "gui_bytes": 0,
+        "sensor_to_output_latency": "NOT_MEASURED; clocks not synchronized",
+        "processing_plus_resize_median_ms": 240.8506879946799,
+        "last_valid_sha256": "c10692489087400dc678b8d3d5c78a6df45b20034a8339e84b65ebd3861e8f6f",
+        "last_depth_sha256": "4af1e91d4540a94b1f07801cdacdbc5b7f5ddd7deee2e306cae399a17368823e",
+        "repeat": 0,
+        "process_high_water_rss_kib": 75380
+      },
+      {
+        "schema": 1,
+        "frames": 30,
+        "profile": "edge",
+        "config": {
+          "disparities": 32,
+          "max_points": 512,
+          "max_nodes": 20000,
+          "resolution": 0.12
+        },
+        "policy": "none",
+        "image_size": [
+          424,
+          400
+        ],
+        "checks": 0,
+        "backend": "opencv-sgbm-cpu/native-depth-cpu + octomap-cpu",
+        "calibration_hash": "5b603e3a8dde8b311d1d8244c6e9fddc7ad4f893a862528f861029f271252a0f",
+        "processing_median_ms": 239.60777649699594,
+        "processing_p95_ms": 245.84259884941275,
+        "mean_valid_fraction": 0.14307213050314468,
+        "integrated_frames": 30,
+        "occupied_cells_exported": 712,
+        "gui_ms": 0.0,
+        "gui_bytes": 0,
+        "sensor_to_output_latency": "NOT_MEASURED; clocks not synchronized",
+        "processing_plus_resize_median_ms": 240.82728099892847,
+        "last_valid_sha256": "c10692489087400dc678b8d3d5c78a6df45b20034a8339e84b65ebd3861e8f6f",
+        "last_depth_sha256": "4af1e91d4540a94b1f07801cdacdbc5b7f5ddd7deee2e306cae399a17368823e",
+        "repeat": 1,
+        "process_high_water_rss_kib": 77000
+      },
+      {
+        "schema": 1,
+        "frames": 30,
+        "profile": "edge",
+        "config": {
+          "disparities": 32,
+          "max_points": 512,
+          "max_nodes": 20000,
+          "resolution": 0.12
+        },
+        "policy": "none",
+        "image_size": [
+          424,
+          400
+        ],
+        "checks": 0,
+        "backend": "opencv-sgbm-cpu/native-depth-cpu + octomap-cpu",
+        "calibration_hash": "5b603e3a8dde8b311d1d8244c6e9fddc7ad4f893a862528f861029f271252a0f",
+        "processing_median_ms": 239.59793950416497,
+        "processing_p95_ms": 246.03661884939356,
+        "mean_valid_fraction": 0.14307213050314468,
+        "integrated_frames": 30,
+        "occupied_cells_exported": 712,
+        "gui_ms": 0.0,
+        "gui_bytes": 0,
+        "sensor_to_output_latency": "NOT_MEASURED; clocks not synchronized",
+        "processing_plus_resize_median_ms": 240.85392949928064,
+        "last_valid_sha256": "c10692489087400dc678b8d3d5c78a6df45b20034a8339e84b65ebd3861e8f6f",
+        "last_depth_sha256": "4af1e91d4540a94b1f07801cdacdbc5b7f5ddd7deee2e306cae399a17368823e",
+        "repeat": 2,
+        "process_high_water_rss_kib": 77000
+      }
+    ],
+    "scope": "Recorded real images; CPU edge processing, no independent accuracy reference",
+    "status": "PASS"
+  },
+  "comparison": {
+    "same_input": true,
+    "equal_observed_outputs": true,
+    "checked_output_fields": [
+      "mean_valid_fraction",
+      "integrated_frames",
+      "occupied_cells_exported",
+      "last_valid_sha256",
+      "last_depth_sha256"
+    ]
+  },
+  "private_nano_copy_deleted": true,
+  "limitations": [
+    "Thirty selected pose-aligned pairs from one short real scene; no independent ground truth.",
+    "Only final-frame depth/validity arrays are byte-hash compared; aggregate valid fraction and map cell counts match.",
+    "Both use one OpenCV thread and CPU SGBM/depth/OctoMap; no GPU acceleration claim.",
+    "Process high-water RSS is not per-stage or steady-state memory.",
+    "WSL host also had another project build; latency comparison is indicative, not isolated hardware capacity.",
+    "Recording input is not live T265 operation on Nano."
+  ],
+  "raw_evidence": "private/nano-recorded/wsl-real-30/"
+}

@@ -1,0 +1,25 @@
+T265 Reborn modification to librealsense v2.50.0 (2026-10-02): local viewer settings.
+See patches/README.md for original notices and scope.
+
+--- a/common/rs-config.cpp
++++ b/common/rs-config.cpp
+@@ -5,6 +5,7 @@
+ #include "model-views.h"
+ 
+ #include <fstream>
++#include <cstdlib>
+ 
+ #include "os.h"
+ 
+@@ -85,8 +86,9 @@
+ 
+ config_file& config_file::instance()
+ {
+-    static config_file inst(get_folder_path(rs2::special_folder::app_data) 
+-                            + std::string("realsense-config.json"));
++    const char* configured = std::getenv("T265_REBORN_CONFIG_FILE");
++    static config_file inst(configured && *configured ? std::string(configured)
++        : get_folder_path(rs2::special_folder::app_data) + std::string("realsense-config.json"));
+     return inst;
+ }
+ 

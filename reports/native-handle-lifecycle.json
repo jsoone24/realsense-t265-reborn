@@ -1,0 +1,102 @@
+{
+  "status": "PASS_CONTROLLED_NATIVE_FIX",
+  "date": "2026-10-03",
+  "scope": "Post-cohort native lifetime repair, not another wheel accuracy comparison",
+  "controlled_before": {
+    "status": "REPRODUCED_DEADLOCK",
+    "stage": "final_release_device",
+    "native_main": [
+      "rs2_delete_device",
+      "tm2_device destructor",
+      "tm2_sensor::dispose",
+      "dispatcher::stop"
+    ],
+    "native_callback": [
+      "frame_source::invoke_callback",
+      "PyEval_RestoreThread"
+    ],
+    "resets": 0,
+    "calibration_writes": false
+  },
+  "controlled_after": {
+    "status": "PASS_PENDING_FRAME_OWNED_RELEASE",
+    "pending_frames_completed": 1,
+    "device_release_ms": 72.6018100103829,
+    "stalled": false,
+    "resets": 0,
+    "calibration_writes": false
+  },
+  "recovery": {
+    "status": "PASS",
+    "clean_shutdown": true,
+    "seconds": 5,
+    "counts": {
+      "Accel:0": 320,
+      "Fisheye:1": 149,
+      "Fisheye:2": 149,
+      "Gyro:0": 997,
+      "Pose:0": 899
+    },
+    "sequence_gaps": 0,
+    "reordered": 0,
+    "nonfinite": 0,
+    "independent_factory_calibration_match": true
+  },
+  "implementation": {
+    "patch": "0005-native-handles-release.patch",
+    "owners": [
+      "sensor",
+      "device/tm/playback",
+      "context"
+    ],
+    "behavior": "After stop/close, notification clearing and option restore, explicitly invalidate only owned wrappers with the GIL released; separate aliases remain valid.",
+    "c_cpp_abi_changed": false,
+    "firmware_changed": false,
+    "sdk_cpp_core_sha256": "f181be82de0d2be1d6e210772c9bfa80d6004c7e118298cd079d0f62b4520064",
+    "sdk_cpp_core_unchanged_from_frozen_cohort": true
+  },
+  "synthetic_notification": {
+    "problem": "Python synthetic input const char* setters retained pointers into temporary pybind11 string casters",
+    "fix": "Own std::string fields and construct the C payload during on_notification",
+    "scope": "Python synthetic input; live firmware notification path unchanged",
+    "validation": "Heap churn, delayed exact description, clear/replace and owner regressions pass",
+    "failed_fixtures_preserved": true
+  },
+  "validation": {
+    "wsl_native": "PASS",
+    "actual_nano_sdk": "PASS_REAL_HW",
+    "sdk_archive_sha256": "c7a84a7f53ae5c67c77e7cca9bf56c94fabbbb569554fe2666fb53ebbd8ddec2",
+    "sdk_archive_bytes": 13995273,
+    "unit_tests": 73,
+    "unit_test_skips": 0,
+    "physical_pending_frame": "PASS",
+    "new_wheel_accuracy_trials": 0,
+    "sdk_source_ownership": {
+      "status": "PASS_WSL_AND_ACTUAL_NANO",
+      "before_registration_regression_detected": true,
+      "registered_sensors_released": true,
+      "synthetic_frames": 12,
+      "new_physical_capture": false
+    }
+  },
+  "debugger": {
+    "stock": "GDB8.1 failed AArch64 CFI op45; partial stacks preserved",
+    "replacement": "Existing Noble GDB15.1 privately staged, no OS install",
+    "manual_loader_symbols": "Preserve loader symbols; add-symbol-file Python with offset0 after stopping",
+    "native_threads_unwound": true
+  },
+  "limitations": [
+    "Historical trial28 has no native C++ stalled stack; this controlled same-stage mechanism does not prove every past hang had the same cause.",
+    "No long teardown soak or post-repair wheel A/B was performed.",
+    "Office1-6 invalid trials and frozen cohort metrics/classification stay unchanged."
+  ],
+  "evidence": [
+    "private/diagnostics/native-device-lifecycle-1",
+    "private/diagnostics/native-stack-readiness-{1,2}",
+    "private/diagnostics/native-pending-frame-control-{1,2,3-fixed}",
+    "private/diagnostics/native-handles-release",
+    "private/nano-sdk/20261003T080657Z",
+    "private/diagnostics/native-handles-release/source-registration",
+    "private/nano-sdk/20261003T084705Z"
+  ]
+}

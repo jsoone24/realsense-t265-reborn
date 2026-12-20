@@ -1,0 +1,16 @@
+T265 Reborn modification to librealsense v2.50.0 (2026-10-02): cross python include.
+See patches/README.md for original notices and scope.
+
+--- a/wrappers/python/CMakeLists.txt
++++ b/wrappers/python/CMakeLists.txt
+@@ -44,6 +44,10 @@
+ # (workaround for RS5-10582; see also https://github.com/pybind/pybind11/issues/2898)
+ add_definitions(-DPYBIND11_COMPILER_TYPE="_librs_abi")
+ include_directories(${CMAKE_BINARY_DIR}/third-party/pybind11/include)
++# Debian cross Python headers include an architecture-qualified pyconfig.h.
++if(REBORN_PYTHON_EXTRA_INCLUDE)
++    include_directories("${REBORN_PYTHON_EXTRA_INCLUDE}")
++endif()
+ 
+ set(PYRS_CPP
+     python.cpp

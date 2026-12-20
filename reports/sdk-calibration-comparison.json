@@ -1,0 +1,7 @@
+{
+  "status": "PASS_NUMERICALLY_EQUAL",
+  "difference": "Signed zero in T_pose_left changes exact JSON SHA256; numerical values equal",
+  "nano_hash": "8c829e749824fa25ffc7c200c81bc89766c056657a5c5c217c8236ac3027f8af",
+  "wsl_hash": "7f2496f76cea5771333167a962958881bd4195c77ab7eac23d7be0a6b7f93b74",
+  "scope": "synthetic SDK calibration, not a real-device calibration comparison"
+}

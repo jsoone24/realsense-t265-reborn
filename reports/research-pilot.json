@@ -1,0 +1,45 @@
+{
+  "status": "PASS_SYNTHETIC_PILOT_ONLY",
+  "config_sha256": "f1b9ac8294ab493a881ae94210646e2d97eca126b556879b296737e4541811f4",
+  "fixed_validation_phase": 2,
+  "held_out": {
+    "none": {
+      "bad_integrated": 18,
+      "bad_total": 18,
+      "good_integrated": 162,
+      "good_total": 162,
+      "checks": 0,
+      "check_ms": 0.0
+    },
+    "fixed": {
+      "bad_integrated": 12,
+      "bad_total": 18,
+      "good_integrated": 159,
+      "good_total": 162,
+      "checks": 45,
+      "check_ms": 150.60786797403125
+    },
+    "rule": {
+      "bad_integrated": 0,
+      "bad_total": 18,
+      "good_integrated": 162,
+      "good_total": 162,
+      "checks": 18,
+      "check_ms": 59.00981498416513
+    },
+    "always": {
+      "bad_integrated": 0,
+      "bad_total": 18,
+      "good_integrated": 162,
+      "good_total": 162,
+      "checks": 177,
+      "check_ms": 581.0659680209938
+    }
+  },
+  "challenge": "All policies integrated 54/54 observations with accumulated error >0.1m; per-frame residual remained below threshold",
+  "H1": "supported for injected jumps only",
+  "H2": "INSUFFICIENT: no equal-wall-time additional-depth allocation or real ground truth",
+  "H3": "limited synthetic support; rule fits known jump pattern and fails drift",
+  "H4_RL": "NOT_JUSTIFIED; no training executed",
+  "raw_results_sha256": "9cc80ab26e320c7c1c4353e582f98268f4c0f8f86125758a8150ad9089267f19"
+}

@@ -1,0 +1,48 @@
+{
+  "status": "PASS_REAL_NANO_SYNTHETIC_SDK",
+  "date": "2026-10-02",
+  "sdk": "2.50.0",
+  "python": "3.12.3",
+  "cpp_roundtrip": "synthetic bag roundtrip left=12 right=12 pose=12 gyro=12 accel=12 bad_payloads=0",
+  "python_roundtrip": {
+    "status": "PASS",
+    "frames": 12,
+    "aligned_pose": 12,
+    "calibration": "8c829e749824fa25ffc7c200c81bc89766c056657a5c5c217c8236ac3027f8af",
+    "callback_max_ms": 2.0188519993098453,
+    "dropped": 0,
+    "counts": {
+      "stream.fisheye:1": 12,
+      "stream.fisheye:2": 12,
+      "stream.accel:0": 12,
+      "stream.gyro:0": 12,
+      "stream.pose:0": 12
+    },
+    "errors": []
+  },
+  "enumeration": "No device detected",
+  "archive_sha256": "ff95271e4e0fcebac30d229530e3317933a0283ea8be50fa3413de627a2d62fb",
+  "archive_bytes": 13957551,
+  "sdk_unstripped_bytes": 235970952,
+  "sdk_stripped_bytes": 21042544,
+  "limits": "Actual stock Nano with isolated Noble userspace. Synthetic input, not real camera/SLAM. Strip reduction is disk size, not measured RAM reduction.",
+  "raw_directory": "private/nano-sdk/20261002T025712Z",
+  "latest_replay_regression": {
+    "status": "PASS_REAL_HW",
+    "evidence": "private/nano-sdk/20261002T043333Z/result.json",
+    "archive_sha256": "1c03a015ff1826232f53c1234b62945d643b1371e9b6b0969aa9aa5dffc5b688",
+    "archive_bytes": 13958776,
+    "cycles": 3,
+    "streams_per_cycle": {
+      "left": 12,
+      "right": 12,
+      "pose": 12,
+      "gyro": 12,
+      "accel": 12
+    },
+    "patch": "0006-playback-reopen-deduplicate.patch",
+    "latest_processing_tests": 16,
+    "processing_evidence": "private/nano-final/20261002T043435Z/result.json",
+    "scope": "Actual Nano isolated Noble userspace; synthetic inputs, no live T265"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "name": "integrity-v02-black-box",
+  "written_utc": "2026-10-04T02:38:00Z",
+  "written_before_test_evaluation": true,
+  "prior_negative_results_kept": ["geometric checks and image-only VO missed gradual global drift", "synthetic 3mm VO endpoint FAIL", "integrity NOT_ESTABLISHED", "no RL entry evidence"],
+  "rl": "Not used",
+  "black_box_signals_available_in_cached_data": {
+    "firmware_pose": "position, quaternion, categorical confidence, firmware timestamp from physical T265 raw-only arms (no velocity/acceleration fields saved; mapping/relocalization/pose-jumping disabled, so no natural reloc/epoch events)",
+    "raw_imu": "OpenLORIS T265 gyro ~200Hz / accel ~62Hz source samples (same samples fed to firmware)",
+    "images": "OpenLORIS T265 fisheye Y8 848x800 + exposure metadata",
+    "wheel": "OpenLORIS encoder /odom.twist.linear (independent channel)",
+    "stereo_depth": "Not recomputed here; prior stereo VO/geometric results reused as negative evidence (shares images with firmware VIO)"
+  },
+  "ground_truth": "OpenLORIS OptiTrack mocap only; T265 pose is never GT",
+  "split": {
+    "calibration": "office1-5-45s raw-1 firmware poses + its IMU/wheel/images: fit R_imu_pose, gyro bias, gravity, accel bias, and set thresholds",
+    "test": ["office1-7-35s raw-1", "office1-6-35s raw-1"],
+    "note": "office1-6 raw-1 is a valid raw-only capture; the INVALID label of office1-6 applies to its wheel comparison only. raw-2 arms are near-identical repeats and are not used as extra independent test data."
+  },
+  "grid": "50Hz, confidence>=2 except reset model, 0.75s warmup",
+  "detectors": {
+    "S1_gyro": "||w_pose - (R_ip (w_gyro) - b_g)|| over 0.2s moving average",
+    "S2_accel": "||R_wp^T (a_pose - g_w) - (R_ip f_accel - b_a)||, a_pose from position second difference after 0.2s moving average",
+    "S3_gravity_tilt": "angle between R_wp^T g_w direction and 1s low-passed R_ip f_accel direction",
+    "S4_dv": "||(v_pose(t) - v_pose(t-1s)) - integral(R_wp (R_ip f - b_a) + g_w)dt|| over 1s",
+    "S5_wheel": "||v_base_pose(planar, base frame) - v_encoder|| over 1s moving average (independent channel)",
+    "S6_pose_step": "max(|dp|/dt, |dtheta|/dt) between consecutive firmware poses (self-consistency only)",
+    "S7_confidence": "confidence < 2 or position reset to near origin",
+    "S8_image_lapvar": "variance of Laplacian of left fisheye inside central r=300px circle (low = blur/low texture)",
+    "S9_image_corners": "GFTT corner count in the same mask (low = low texture)"
+  },
+  "thresholds": "Per detector: 99.5th percentile of nominal calibration-split statistic times 1.5 (upper-tail detectors) or 0.5th percentile divided by 1.5 (image lower-tail detectors). Fixed before test evaluation. Alarm = statistic beyond threshold at a grid sample.",
+  "injection_models_on_firmware_pose": {
+    "jump_translation_m": [0.02, 0.05, 0.10],
+    "jump_rotation_deg": [1, 3, 10],
+    "drift_velocity_mps": [0.01, 0.03, 0.10],
+    "drift_yaw_degps": [0.5, 2, 5],
+    "drift_scale": [0.03, 0.10, 0.30],
+    "relocalization": "abrupt 0.10m + 3deg correction; same signature as jump unless an epoch/mapper signal exists (none captured)",
+    "reset": "position and orientation reset to identity at onset, confidence 0 for 0.5s"
+  },
+  "drift_onset": "smoothstep over 1.0s so the injected velocity change has bounded acceleration",
+  "injection_schedule": "Onsets every 2.5s from 5.0s to (end-6s); each onset on a fresh copy; detection horizon 5.0s; random directions seed 20261004",
+  "image_degradations": {
+    "gaussian_blur_sigma_px": [2, 4, 8],
+    "motion_blur_length_px": [9, 21, 41],
+    "low_texture_contrast": [0.3, 0.1],
+    "evaluated_on": "every 5th left image of test runs",
+    "consequence_on_firmware": "NOT_MEASURED: would need new firmware runs with degraded images"
+  },
+  "natural_drift_label": "Per 50Hz start time, raw-1 1s translation RPE vs mocap > 0.025m; also global first-pose-aligned error > 0.10m (prior label)",
+  "metrics": "False alarms per minute on unmodified test data; detection rate and median delay within horizon per injected class/magnitude; natural-drift AUC (threshold-free, exploratory) and TPR/FPR at fixed thresholds",
+  "detectable_rule": "Class/magnitude detectable if detection rate >= 0.9 with test FAR <= 1/min for at least one detector; unobservable if analytic sensitivity * magnitude < threshold for all non-image channels and measured detection < 0.5"
+}

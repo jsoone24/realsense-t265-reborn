@@ -1,0 +1,367 @@
+{
+  "schema": 1,
+  "date_utc": "2026-10-03",
+  "outcome": {
+    "forward_rectification": "CONFIRMED_BUG_FIXED",
+    "sensor_reference": "MEASURED_AGREEMENT",
+    "absolute_depth_map_accuracy": "NOT_ESTABLISHED",
+    "wheel_series": "SCENE-DEPENDENT; unchanged"
+  },
+  "backend": "WSL OpenCV4.10.0 SGBM CPU/native Z/NumPy projection",
+  "source_revision": "cbc03108723d08322b23d0338680bffa9404cce9",
+  "additional_range_download_bytes": 19871674,
+  "whole_archive_downloaded_or_hashed": false,
+  "protocol": {
+    "samples_per_run": 32,
+    "reference_kind": "Independent D435 measurement; not absolute depth/map truth",
+    "scale_m": 0.001,
+    "camera_association_ms": 20,
+    "gt_bracket_ms": 25,
+    "pose_input_to_stereo": false,
+    "motion_correction": "OptiTrack body motion only in offline comparison",
+    "disparities": 32,
+    "block_size": 5,
+    "lr_check": true,
+    "max_depth_m": 8.0,
+    "fisheye_vertical_fov_degrees": 90.0,
+    "fov_basis": "Pinned Intel v2.50.0 stereo example; geometry repair, no fit or sweep",
+    "original_wheel_settings_or_scores_modified": false,
+    "per_run_limit_s": 120,
+    "memory_limit_bytes": 1073741824
+  },
+  "failure_preservation": {
+    "initial_extract": "Native depth frame label d400_color conflicts with CameraInfo d400_depth; all received bytes retained",
+    "source_interpretation": "Shared Header assignment in pinned publisher code; default decoder remains strict; original header/pixels preserved",
+    "dataset_publisher_commit_verified": false,
+    "publisher_code_git_blob": "023b3ca0f893974fa40fe9ddcd0d78a877c7c56c",
+    "publisher_code_sha256": "1a0610f3118f7170253e7f43d624fdea77f15534086af6ff5c115d0b9eb3cbc8",
+    "automatic_rectification": "212x200: no D435 reference; 424x400: about0.27% reference support; exit0 kept as execution only",
+    "original_code_and_measurements_preserved": true,
+    "wrapper_json_suffix_error": "Original wrapper metadata bytes retained; terminal suffix repaired without rerunning measurements"
+  },
+  "runs": {
+    "office1-5": {
+      "result_sha256": "77672b7e844f0aea9126b2d05ce2f700f573a8574794d69e7044dd542c46626e",
+      "profiles": {
+        "212x200": {
+          "static": {
+            "pixels": 529539,
+            "median_abs_m": 0.23623692603370805,
+            "rmse_m": 0.7662770938705532,
+            "p90_abs_m": 1.0265590559869142,
+            "median_signed_m": 0.15999805065392225
+          },
+          "motion_corrected": {
+            "pixels": 529700,
+            "median_abs_m": 0.2368844819651037,
+            "rmse_m": 0.7672590159064198,
+            "p90_abs_m": 1.0264124195403448,
+            "median_signed_m": 0.16090404804601988
+          },
+          "fisheye_vertical_fov_degrees": 90.0,
+          "samples": 32,
+          "mean_valid_fraction": 0.6856530070754717,
+          "mean_reference_fraction": 0.5237013561320755,
+          "processing_with_resize_median_ms": 8.081129999482073
+        },
+        "424x400": {
+          "static": {
+            "pixels": 2220366,
+            "median_abs_m": 0.2095338551406677,
+            "rmse_m": 0.8019309190020465,
+            "p90_abs_m": 1.0486091222110225,
+            "median_signed_m": 0.1416314290031887
+          },
+          "motion_corrected": {
+            "pixels": 2220682,
+            "median_abs_m": 0.2100484410563742,
+            "rmse_m": 0.8029238242587688,
+            "p90_abs_m": 1.0498639904903024,
+            "median_signed_m": 0.14222719074840018
+          },
+          "fisheye_vertical_fov_degrees": 90.0,
+          "samples": 32,
+          "mean_valid_fraction": 0.7004471919221699,
+          "mean_reference_fraction": 0.5149988944575472,
+          "processing_with_resize_median_ms": 31.921229501676862
+        }
+      },
+      "samples": 32,
+      "excluded": 0,
+      "elapsed_s": 10.403703764997772
+    },
+    "office1-7": {
+      "result_sha256": "620963f1174b16302b3d08d5838259484f4aebdc9818b3f558b24553d430c7cc",
+      "profiles": {
+        "212x200": {
+          "static": {
+            "pixels": 541402,
+            "median_abs_m": 0.25993937078009965,
+            "rmse_m": 0.8046938099491431,
+            "p90_abs_m": 1.1541614966424985,
+            "median_signed_m": 0.2007459068277555
+          },
+          "motion_corrected": {
+            "pixels": 541123,
+            "median_abs_m": 0.2596083331334764,
+            "rmse_m": 0.8015448510863793,
+            "p90_abs_m": 1.15096795873186,
+            "median_signed_m": 0.20046991453982566
+          },
+          "fisheye_vertical_fov_degrees": 90.0,
+          "samples": 32,
+          "mean_valid_fraction": 0.6898356426886793,
+          "mean_reference_fraction": 0.5207267099056604,
+          "processing_with_resize_median_ms": 7.70214250042045
+        },
+        "424x400": {
+          "static": {
+            "pixels": 2412181,
+            "median_abs_m": 0.22256831669108368,
+            "rmse_m": 0.7694118537754724,
+            "p90_abs_m": 1.0516649652572734,
+            "median_signed_m": 0.18148729878238945
+          },
+          "motion_corrected": {
+            "pixels": 2411008,
+            "median_abs_m": 0.22247473130131368,
+            "rmse_m": 0.7675667575253184,
+            "p90_abs_m": 1.0503281666015012,
+            "median_signed_m": 0.1812487201960491
+          },
+          "fisheye_vertical_fov_degrees": 90.0,
+          "samples": 32,
+          "mean_valid_fraction": 0.7630549823113207,
+          "mean_reference_fraction": 0.5133002284787735,
+          "processing_with_resize_median_ms": 31.622904500181903
+        }
+      },
+      "samples": 32,
+      "excluded": 0,
+      "elapsed_s": 10.628362551000464
+    }
+  },
+  "descriptive_strata": {
+    "office1-5": {
+      "input_result_sha256": "77672b7e844f0aea9126b2d05ce2f700f573a8574794d69e7044dd542c46626e",
+      "profiles": {
+        "212x200": {
+          "all_pixels": 529700,
+          "fraction_within10percent": 0.40681895412497643,
+          "depth_strata": [
+            {
+              "range_m": [
+                0,
+                1
+              ],
+              "pixels": 41145,
+              "median_abs_m": 0.07851117849349976,
+              "median_signed_m": 0.07572704553604126
+            },
+            {
+              "range_m": [
+                1,
+                2
+              ],
+              "pixels": 241487,
+              "median_abs_m": 0.19363701343536377,
+              "median_signed_m": 0.16613781452178955
+            },
+            {
+              "range_m": [
+                2,
+                4
+              ],
+              "pixels": 231940,
+              "median_abs_m": 0.3600928783416748,
+              "median_signed_m": 0.21424388885498047
+            },
+            {
+              "range_m": [
+                4,
+                8
+              ],
+              "pixels": 15128,
+              "median_abs_m": 1.7024785280227661,
+              "median_signed_m": -1.2512452602386475
+            }
+          ]
+        },
+        "424x400": {
+          "all_pixels": 2220682,
+          "fraction_within10percent": 0.4393438592288315,
+          "depth_strata": [
+            {
+              "range_m": [
+                0,
+                1
+              ],
+              "pixels": 220674,
+              "median_abs_m": 0.044590920209884644,
+              "median_signed_m": 0.04095649719238281
+            },
+            {
+              "range_m": [
+                1,
+                2
+              ],
+              "pixels": 1043655,
+              "median_abs_m": 0.153295636177063,
+              "median_signed_m": 0.12949717044830322
+            },
+            {
+              "range_m": [
+                2,
+                4
+              ],
+              "pixels": 894646,
+              "median_abs_m": 0.4023888111114502,
+              "median_signed_m": 0.2900885343551636
+            },
+            {
+              "range_m": [
+                4,
+                8
+              ],
+              "pixels": 61707,
+              "median_abs_m": 1.6161203384399414,
+              "median_signed_m": -1.3074965476989746
+            }
+          ]
+        }
+      }
+    },
+    "office1-7": {
+      "input_result_sha256": "620963f1174b16302b3d08d5838259484f4aebdc9818b3f558b24553d430c7cc",
+      "profiles": {
+        "212x200": {
+          "all_pixels": 541123,
+          "fraction_within10percent": 0.36731205289740043,
+          "depth_strata": [
+            {
+              "range_m": [
+                0,
+                1
+              ],
+              "pixels": 40621,
+              "median_abs_m": 0.07617354393005371,
+              "median_signed_m": 0.07513552904129028
+            },
+            {
+              "range_m": [
+                1,
+                2
+              ],
+              "pixels": 277294,
+              "median_abs_m": 0.23233801126480103,
+              "median_signed_m": 0.21970754861831665
+            },
+            {
+              "range_m": [
+                2,
+                4
+              ],
+              "pixels": 212404,
+              "median_abs_m": 0.3708432912826538,
+              "median_signed_m": 0.24705350399017334
+            },
+            {
+              "range_m": [
+                4,
+                8
+              ],
+              "pixels": 10804,
+              "median_abs_m": 1.1241581439971924,
+              "median_signed_m": -1.0359928607940674
+            }
+          ]
+        },
+        "424x400": {
+          "all_pixels": 2411008,
+          "fraction_within10percent": 0.40674522855170947,
+          "depth_strata": [
+            {
+              "range_m": [
+                0,
+                1
+              ],
+              "pixels": 264607,
+              "median_abs_m": 0.05176454782485962,
+              "median_signed_m": 0.05107748508453369
+            },
+            {
+              "range_m": [
+                1,
+                2
+              ],
+              "pixels": 1202750,
+              "median_abs_m": 0.18152302503585815,
+              "median_signed_m": 0.17019522190093994
+            },
+            {
+              "range_m": [
+                2,
+                4
+              ],
+              "pixels": 897876,
+              "median_abs_m": 0.392398476600647,
+              "median_signed_m": 0.3254448175430298
+            },
+            {
+              "range_m": [
+                4,
+                8
+              ],
+              "pixels": 45775,
+              "median_abs_m": 1.0975146293640137,
+              "median_signed_m": -0.9861986637115479
+            }
+          ]
+        }
+      }
+    }
+  },
+  "resources": {
+    "office1-5": {
+      "wall_s": 10.97983437700168,
+      "max_rss_kib": 208236
+    },
+    "office1-7": {
+      "wall_s": 11.101106704001722,
+      "max_rss_kib": 238136
+    }
+  },
+  "regressions": {
+    "wsl": {
+      "tests": 80,
+      "skipped": 0,
+      "status": "PASS",
+      "elapsed_s": 0.861
+    },
+    "nano": {
+      "tests": 35,
+      "skipped": 0,
+      "status": "PASS_REAL_HW",
+      "elapsed_s": 1.978,
+      "sdk_synthetic_frames_per_stream": 12,
+      "camera_used": false,
+      "reset_or_calibration_writes": false,
+      "os_or_bsp_changes": false,
+      "own_ssh_closed": true
+    }
+  },
+  "source_sha256": {
+    "src/t265_reborn/depth.py": "02f301b37854b8a44accda3e77ef94cb0ac4cadb6e9af0a700229bb0679d199b",
+    "src/t265_reborn/geometry.py": "3b5c097652a0d44b7cfc00e4c61d83f05c5d8467742da7193ea44c9fe8e6a81e",
+    "tools/openloris_depth_reference.py": "78819f3e46ae5719c16267802bfdf87a9e383d1a4e36dbbaba3565682e69ca9f",
+    "experiments/openloris_depth_reference.py": "9980052e62558e2193572d78dcda6a868147bfb87d1970c4d88091a4cf90ce13",
+    "tests/test_pipeline.py": "e5c48ebe6a4ef4e4ce5a1aa37e4879f0d44fca7bc3fba1c69d1f80e884e659f5",
+    "tests/test_depth_reference.py": "5b60dabb980ce158cb4c4a1696d1baadb9d9f9aa64aedbf5ccb1ffe6445627d6"
+  },
+  "limits": [
+    "Two runs in one Office environment, no cross-scene generalization",
+    "Sensor agreement includes D435 error, occlusion, sparse z-buffer, temporal and calibration uncertainty",
+    "No fitted calibration, metric masking, wheel retuning, quality threshold or RL experiment",
+    "Earlier default-fisheye depth/compute reports retain their historical geometry and are not the current90degree profile"
+  ]
+}

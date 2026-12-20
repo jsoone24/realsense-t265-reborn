@@ -1,0 +1,27 @@
+T265 Reborn modification to librealsense v2.50.0 (2026-10-02): local pybind11.
+See patches/README.md for original notices and scope.
+
+--- a/wrappers/python/CMakeLists.txt
++++ b/wrappers/python/CMakeLists.txt
+@@ -8,6 +8,12 @@
+ endif()
+ 
+ set(DEPENDENCIES realsense2)
++# Explicit local pybind11 enables Python 3.12 without configure-time downloads.
++if(REBORN_PYBIND11_SOURCE)
++    find_package(Python 3.8 REQUIRED COMPONENTS Interpreter Development)
++    set(PYBIND11_FINDPYTHON ON)
++    add_subdirectory("${REBORN_PYBIND11_SOURCE}" "${CMAKE_BINARY_DIR}/third-party/pybind11" EXCLUDE_FROM_ALL)
++else()
+ # In order for the external project clone to occur during cmake configure step(rather than during compilation, as would normally happen),
+ # we copy the external project declaration to the build folder and then execute it
+ configure_file(${CMAKE_SOURCE_DIR}/third-party/pybind11/CMakeLists.txt ${CMAKE_BINARY_DIR}/external-projects/pybind11/CMakeLists.txt)
+@@ -23,6 +29,8 @@
+                  "${CMAKE_BINARY_DIR}/third-party/pybind11"
+                  EXCLUDE_FROM_ALL
+ )
++
++endif()
+ 
+ set(PYBIND11_CPP_STANDARD -std=c++11)
+ # Force Pybind11 not to share pyrealsense2 resources with other pybind modules.

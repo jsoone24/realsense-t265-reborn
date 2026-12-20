@@ -1,0 +1,391 @@
+{
+  "status": "PASS_SAME_HOST_INDEPENDENT_CURRENT_BUILD",
+  "checks": {
+    "head_equal": true,
+    "source_hashes_equal": true,
+    "configure_flags_equal": true,
+    "abi_equal": true,
+    "architecture_equal": true,
+    "fixed_epoch_equal": true,
+    "native_equal": true,
+    "resolved_dependencies_equal": true,
+    "control_bytes_equal": true,
+    "payload_21_equal": true,
+    "deb_equal": true
+  },
+  "source_head": "private-revision-52",
+  "packaging_source_sha256": {
+    "CMakeLists.txt": "6ff68f88bd731f4122ad002b5ef02cd457f8f190d979423f3ea338aeec11f212",
+    "config/t265_rebornConfig.cmake.in": "2d94f50db4ddad2afbf7ab5c1ae479976eed7315e7032372b6f6a29ca76da483",
+    "native/bindings.cpp": "d410c7bcc5bd67033a9dd835f69694f7c0fde5b0580845d56ad0e94b518fc9da",
+    "include/t265_reborn/geometry.hpp": "2b51dd22181f55cbb227a27491a4eea1169227e8349e5add59e5c10cd9a4ef5f",
+    "packaging/clean_consumer.py": "b0f8285777578e3bdbdb5f66682ca1e26a10667ffaf92a0e5847cc702f4de8e9",
+    "scripts/package_platform.py": "d2305d302814918aa3a431438c2b3235e602725402851bda21f7c1e56e69c4d7",
+    "src/t265_reborn/__init__.py": "972b5da035a23cae0738962b9d17222cc083f30debe7f60a86a5db10a6748226",
+    "src/t265_reborn/cuda_depth.py": "f7d0288489233fd81cb76788ec82205dbd947ed048ce046a8347e89730fcb082",
+    "src/t265_reborn/depth.py": "02f301b37854b8a44accda3e77ef94cb0ac4cadb6e9af0a700229bb0679d199b",
+    "src/t265_reborn/geometry.py": "3b5c097652a0d44b7cfc00e4c61d83f05c5d8467742da7193ea44c9fe8e6a81e",
+    "src/t265_reborn/mapping.py": "152a6540c962b8f7984170fe0a1d51ab9cfe3be7a63ef147caebaf5fc74c33fa",
+    "src/t265_reborn/model.py": "1d9493ec5c3ffe1f74f2d54aaca0957472418dad5976b91211c0397f5001bc21",
+    "src/t265_reborn/pipeline.py": "83868437771b543d9486ad1ea3397b08079f3784d85279b359452b386a93a009",
+    "src/t265_reborn/recording.py": "e24b3dac84d5f46d1d07dcc6a597e2afe7057cfe4013e954706bbea21f7bffff",
+    "src/t265_reborn/ros.py": "740e3e905b22a922ef3f031d5e75e0482266409ce7ad294e02ec7f77d0236f43",
+    "src/t265_reborn/sdk.py": "72f5fd49849efc66775188b022d0d1390251128c505f7e14fe278ca8a8f37ac0",
+    "src/t265_reborn/sources.py": "0f0bec7c312362164386520d2e447290ea73df953fff3905d1a0420cbfe9439a",
+    "src/t265_reborn/verification.py": "d7088170327a3c28260e3196230d6109aca8dce1db26ab6a950473b96396aacf",
+    "src/t265_reborn/viewer.py": "e102aaf01f269daea12d7c130f1a9a5f974cea273d94f8f8925e945b294815e6",
+    "src/t265_reborn/wheel.py": "f041cfd0c1554b4f172edb078cb1c88601a6f991f018ebf9a516ffc674add652"
+  },
+  "configure_flags": [
+    "-DCMAKE_BUILD_TYPE=Release",
+    "-DCMAKE_INSTALL_PREFIX=/usr",
+    "-DREBORN_BUILD_PYTHON=ON",
+    "-DREBORN_INSTALL_PYTHON_PACKAGE=ON",
+    "-DREBORN_PYTHON_INSTALL_DIR=lib/python3/dist-packages",
+    "-DREBORN_BUILD_LEGACY_TOOLS=OFF",
+    "-DPython_EXECUTABLE=<project>/.venv/bin/python",
+    "-Dpybind11_DIR=<project>/.deps/src/pybind11-2.13.6/tools",
+    "generator:Ninja"
+  ],
+  "python_abi": {
+    "version": [
+      3,
+      12
+    ],
+    "soabi": "cpython-312-x86_64-linux-gnu"
+  },
+  "dependency_records": {
+    "liboctomap.so.1.9": {
+      "path": "liboctomap.so.1.9.7",
+      "sha256": "ec8bfd6cce31e7fd3dced8d5489109f6bca3d066c8ac3035b032940a8eb9ef50",
+      "package": "liboctomap1.9t64:amd64"
+    },
+    "liboctomath.so.1.9": {
+      "path": "liboctomath.so.1.9.7",
+      "sha256": "efd1dcfc111d271e13173f02153c0a950bbce9ccd53d1319990a5e6ff56c8dca",
+      "package": "liboctomap1.9t64:amd64"
+    },
+    "libstdc++.so.6": {
+      "path": "libstdc++.so.6.0.33",
+      "sha256": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11",
+      "package": "libstdc++6:amd64"
+    },
+    "libm.so.6": {
+      "path": "libm.so.6",
+      "sha256": "fce00b6f25f459cf4ae0b7fae4257909a1a8a86f9149e7c029a5d617baf1ccd0",
+      "package": "libc6:amd64"
+    },
+    "libgcc_s.so.1": {
+      "path": "libgcc_s.so.1",
+      "sha256": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+      "package": "libgcc-s1:amd64"
+    },
+    "libc.so.6": {
+      "path": "libc.so.6",
+      "sha256": "3a15d66867d83762c7f2f1e37359cb8f6c5743edb369c65285cb0b1c4f7498bf",
+      "package": "libc6:amd64"
+    }
+  },
+  "package_sha256": "354154ed750f4737d59fc6667df116021fca0ecf2ca20c2672df9c06d8f543de",
+  "package_bytes": 123732,
+  "native_sha256": "35a8b28445e0d7664eb78a821a4e8370be49869827225bd1c67256b6e720f21a",
+  "payload_manifest_sha256": "39d615de79253b4d7ba9a8ca13d0da91c35a7db05498474ccedef8539fb86196",
+  "worker_payload_manifest_sha256": "39d615de79253b4d7ba9a8ca13d0da91c35a7db05498474ccedef8539fb86196",
+  "lead_payload_manifest_sha256": "39d615de79253b4d7ba9a8ca13d0da91c35a7db05498474ccedef8539fb86196",
+  "payload_files": [
+    {
+      "path": "usr/include/t265_reborn/geometry.hpp",
+      "worker_sha256": "2b51dd22181f55cbb227a27491a4eea1169227e8349e5add59e5c10cd9a4ef5f",
+      "lead_sha256": "2b51dd22181f55cbb227a27491a4eea1169227e8349e5add59e5c10cd9a4ef5f",
+      "worker_extract_sha256": "2b51dd22181f55cbb227a27491a4eea1169227e8349e5add59e5c10cd9a4ef5f",
+      "lead_extract_sha256": "2b51dd22181f55cbb227a27491a4eea1169227e8349e5add59e5c10cd9a4ef5f",
+      "match": true
+    },
+    {
+      "path": "usr/lib/cmake/t265_reborn/rebornTargets.cmake",
+      "worker_sha256": "2054d2309cb5478b4f71f01fe183db59fa3e7f6826b91fc3ee271b646920d4ca",
+      "lead_sha256": "2054d2309cb5478b4f71f01fe183db59fa3e7f6826b91fc3ee271b646920d4ca",
+      "worker_extract_sha256": "2054d2309cb5478b4f71f01fe183db59fa3e7f6826b91fc3ee271b646920d4ca",
+      "lead_extract_sha256": "2054d2309cb5478b4f71f01fe183db59fa3e7f6826b91fc3ee271b646920d4ca",
+      "match": true
+    },
+    {
+      "path": "usr/lib/cmake/t265_reborn/t265_rebornConfig.cmake",
+      "worker_sha256": "d38765af6c6485e22f980cb44f683bf8a498d933b907235279d81f53ebca16b7",
+      "lead_sha256": "d38765af6c6485e22f980cb44f683bf8a498d933b907235279d81f53ebca16b7",
+      "worker_extract_sha256": "d38765af6c6485e22f980cb44f683bf8a498d933b907235279d81f53ebca16b7",
+      "lead_extract_sha256": "d38765af6c6485e22f980cb44f683bf8a498d933b907235279d81f53ebca16b7",
+      "match": true
+    },
+    {
+      "path": "usr/lib/cmake/t265_reborn/t265_rebornConfigVersion.cmake",
+      "worker_sha256": "6cecb804c170b7d5262a13684a8949f8d1c01a5d72898b1cd64f9e3ebfe448dd",
+      "lead_sha256": "6cecb804c170b7d5262a13684a8949f8d1c01a5d72898b1cd64f9e3ebfe448dd",
+      "worker_extract_sha256": "6cecb804c170b7d5262a13684a8949f8d1c01a5d72898b1cd64f9e3ebfe448dd",
+      "lead_extract_sha256": "6cecb804c170b7d5262a13684a8949f8d1c01a5d72898b1cd64f9e3ebfe448dd",
+      "match": true
+    },
+    {
+      "path": "usr/lib/python3/dist-packages/t265_reborn/__init__.py",
+      "worker_sha256": "972b5da035a23cae0738962b9d17222cc083f30debe7f60a86a5db10a6748226",
+      "lead_sha256": "972b5da035a23cae0738962b9d17222cc083f30debe7f60a86a5db10a6748226",
+      "worker_extract_sha256": "972b5da035a23cae0738962b9d17222cc083f30debe7f60a86a5db10a6748226",
+      "lead_extract_sha256": "972b5da035a23cae0738962b9d17222cc083f30debe7f60a86a5db10a6748226",
+      "match": true
+    },
+    {
+      "path": "usr/lib/python3/dist-packages/t265_reborn/_native.cpython-312-x86_64-linux-gnu.so",
+      "worker_sha256": "35a8b28445e0d7664eb78a821a4e8370be49869827225bd1c67256b6e720f21a",
+      "lead_sha256": "35a8b28445e0d7664eb78a821a4e8370be49869827225bd1c67256b6e720f21a",
+      "worker_extract_sha256": "35a8b28445e0d7664eb78a821a4e8370be49869827225bd1c67256b6e720f21a",
+      "lead_extract_sha256": "35a8b28445e0d7664eb78a821a4e8370be49869827225bd1c67256b6e720f21a",
+      "match": true
+    },
+    {
+      "path": "usr/lib/python3/dist-packages/t265_reborn/cuda_depth.py",
+      "worker_sha256": "f7d0288489233fd81cb76788ec82205dbd947ed048ce046a8347e89730fcb082",
+      "lead_sha256": "f7d0288489233fd81cb76788ec82205dbd947ed048ce046a8347e89730fcb082",
+      "worker_extract_sha256": "f7d0288489233fd81cb76788ec82205dbd947ed048ce046a8347e89730fcb082",
+      "lead_extract_sha256": "f7d0288489233fd81cb76788ec82205dbd947ed048ce046a8347e89730fcb082",
+      "match": true
+    },
+    {
+      "path": "usr/lib/python3/dist-packages/t265_reborn/depth.py",
+      "worker_sha256": "02f301b37854b8a44accda3e77ef94cb0ac4cadb6e9af0a700229bb0679d199b",
+      "lead_sha256": "02f301b37854b8a44accda3e77ef94cb0ac4cadb6e9af0a700229bb0679d199b",
+      "worker_extract_sha256": "02f301b37854b8a44accda3e77ef94cb0ac4cadb6e9af0a700229bb0679d199b",
+      "lead_extract_sha256": "02f301b37854b8a44accda3e77ef94cb0ac4cadb6e9af0a700229bb0679d199b",
+      "match": true
+    },
+    {
+      "path": "usr/lib/python3/dist-packages/t265_reborn/geometry.py",
+      "worker_sha256": "3b5c097652a0d44b7cfc00e4c61d83f05c5d8467742da7193ea44c9fe8e6a81e",
+      "lead_sha256": "3b5c097652a0d44b7cfc00e4c61d83f05c5d8467742da7193ea44c9fe8e6a81e",
+      "worker_extract_sha256": "3b5c097652a0d44b7cfc00e4c61d83f05c5d8467742da7193ea44c9fe8e6a81e",
+      "lead_extract_sha256": "3b5c097652a0d44b7cfc00e4c61d83f05c5d8467742da7193ea44c9fe8e6a81e",
+      "match": true
+    },
+    {
+      "path": "usr/lib/python3/dist-packages/t265_reborn/mapping.py",
+      "worker_sha256": "152a6540c962b8f7984170fe0a1d51ab9cfe3be7a63ef147caebaf5fc74c33fa",
+      "lead_sha256": "152a6540c962b8f7984170fe0a1d51ab9cfe3be7a63ef147caebaf5fc74c33fa",
+      "worker_extract_sha256": "152a6540c962b8f7984170fe0a1d51ab9cfe3be7a63ef147caebaf5fc74c33fa",
+      "lead_extract_sha256": "152a6540c962b8f7984170fe0a1d51ab9cfe3be7a63ef147caebaf5fc74c33fa",
+      "match": true
+    },
+    {
+      "path": "usr/lib/python3/dist-packages/t265_reborn/model.py",
+      "worker_sha256": "1d9493ec5c3ffe1f74f2d54aaca0957472418dad5976b91211c0397f5001bc21",
+      "lead_sha256": "1d9493ec5c3ffe1f74f2d54aaca0957472418dad5976b91211c0397f5001bc21",
+      "worker_extract_sha256": "1d9493ec5c3ffe1f74f2d54aaca0957472418dad5976b91211c0397f5001bc21",
+      "lead_extract_sha256": "1d9493ec5c3ffe1f74f2d54aaca0957472418dad5976b91211c0397f5001bc21",
+      "match": true
+    },
+    {
+      "path": "usr/lib/python3/dist-packages/t265_reborn/pipeline.py",
+      "worker_sha256": "83868437771b543d9486ad1ea3397b08079f3784d85279b359452b386a93a009",
+      "lead_sha256": "83868437771b543d9486ad1ea3397b08079f3784d85279b359452b386a93a009",
+      "worker_extract_sha256": "83868437771b543d9486ad1ea3397b08079f3784d85279b359452b386a93a009",
+      "lead_extract_sha256": "83868437771b543d9486ad1ea3397b08079f3784d85279b359452b386a93a009",
+      "match": true
+    },
+    {
+      "path": "usr/lib/python3/dist-packages/t265_reborn/recording.py",
+      "worker_sha256": "e24b3dac84d5f46d1d07dcc6a597e2afe7057cfe4013e954706bbea21f7bffff",
+      "lead_sha256": "e24b3dac84d5f46d1d07dcc6a597e2afe7057cfe4013e954706bbea21f7bffff",
+      "worker_extract_sha256": "e24b3dac84d5f46d1d07dcc6a597e2afe7057cfe4013e954706bbea21f7bffff",
+      "lead_extract_sha256": "e24b3dac84d5f46d1d07dcc6a597e2afe7057cfe4013e954706bbea21f7bffff",
+      "match": true
+    },
+    {
+      "path": "usr/lib/python3/dist-packages/t265_reborn/ros.py",
+      "worker_sha256": "740e3e905b22a922ef3f031d5e75e0482266409ce7ad294e02ec7f77d0236f43",
+      "lead_sha256": "740e3e905b22a922ef3f031d5e75e0482266409ce7ad294e02ec7f77d0236f43",
+      "worker_extract_sha256": "740e3e905b22a922ef3f031d5e75e0482266409ce7ad294e02ec7f77d0236f43",
+      "lead_extract_sha256": "740e3e905b22a922ef3f031d5e75e0482266409ce7ad294e02ec7f77d0236f43",
+      "match": true
+    },
+    {
+      "path": "usr/lib/python3/dist-packages/t265_reborn/sdk.py",
+      "worker_sha256": "72f5fd49849efc66775188b022d0d1390251128c505f7e14fe278ca8a8f37ac0",
+      "lead_sha256": "72f5fd49849efc66775188b022d0d1390251128c505f7e14fe278ca8a8f37ac0",
+      "worker_extract_sha256": "72f5fd49849efc66775188b022d0d1390251128c505f7e14fe278ca8a8f37ac0",
+      "lead_extract_sha256": "72f5fd49849efc66775188b022d0d1390251128c505f7e14fe278ca8a8f37ac0",
+      "match": true
+    },
+    {
+      "path": "usr/lib/python3/dist-packages/t265_reborn/sources.py",
+      "worker_sha256": "0f0bec7c312362164386520d2e447290ea73df953fff3905d1a0420cbfe9439a",
+      "lead_sha256": "0f0bec7c312362164386520d2e447290ea73df953fff3905d1a0420cbfe9439a",
+      "worker_extract_sha256": "0f0bec7c312362164386520d2e447290ea73df953fff3905d1a0420cbfe9439a",
+      "lead_extract_sha256": "0f0bec7c312362164386520d2e447290ea73df953fff3905d1a0420cbfe9439a",
+      "match": true
+    },
+    {
+      "path": "usr/lib/python3/dist-packages/t265_reborn/verification.py",
+      "worker_sha256": "d7088170327a3c28260e3196230d6109aca8dce1db26ab6a950473b96396aacf",
+      "lead_sha256": "d7088170327a3c28260e3196230d6109aca8dce1db26ab6a950473b96396aacf",
+      "worker_extract_sha256": "d7088170327a3c28260e3196230d6109aca8dce1db26ab6a950473b96396aacf",
+      "lead_extract_sha256": "d7088170327a3c28260e3196230d6109aca8dce1db26ab6a950473b96396aacf",
+      "match": true
+    },
+    {
+      "path": "usr/lib/python3/dist-packages/t265_reborn/viewer.py",
+      "worker_sha256": "e102aaf01f269daea12d7c130f1a9a5f974cea273d94f8f8925e945b294815e6",
+      "lead_sha256": "e102aaf01f269daea12d7c130f1a9a5f974cea273d94f8f8925e945b294815e6",
+      "worker_extract_sha256": "e102aaf01f269daea12d7c130f1a9a5f974cea273d94f8f8925e945b294815e6",
+      "lead_extract_sha256": "e102aaf01f269daea12d7c130f1a9a5f974cea273d94f8f8925e945b294815e6",
+      "match": true
+    },
+    {
+      "path": "usr/lib/python3/dist-packages/t265_reborn/wheel.py",
+      "worker_sha256": "f041cfd0c1554b4f172edb078cb1c88601a6f991f018ebf9a516ffc674add652",
+      "lead_sha256": "f041cfd0c1554b4f172edb078cb1c88601a6f991f018ebf9a516ffc674add652",
+      "worker_extract_sha256": "f041cfd0c1554b4f172edb078cb1c88601a6f991f018ebf9a516ffc674add652",
+      "lead_extract_sha256": "f041cfd0c1554b4f172edb078cb1c88601a6f991f018ebf9a516ffc674add652",
+      "match": true
+    },
+    {
+      "path": "usr/share/doc/t265-reborn-local/README.local",
+      "worker_sha256": "2637416b6f8a7098aff383d18d50f5b71b614150cd439b02a6918b77fc40906b",
+      "lead_sha256": "2637416b6f8a7098aff383d18d50f5b71b614150cd439b02a6918b77fc40906b",
+      "worker_extract_sha256": "2637416b6f8a7098aff383d18d50f5b71b614150cd439b02a6918b77fc40906b",
+      "lead_extract_sha256": "2637416b6f8a7098aff383d18d50f5b71b614150cd439b02a6918b77fc40906b",
+      "match": true
+    },
+    {
+      "path": "usr/share/doc/t265-reborn-local/provenance.json",
+      "worker_sha256": "64ddeecfdbdff2baf811be6a2a41063b484285bec2ace63da0f11c8514de223a",
+      "lead_sha256": "64ddeecfdbdff2baf811be6a2a41063b484285bec2ace63da0f11c8514de223a",
+      "worker_extract_sha256": "64ddeecfdbdff2baf811be6a2a41063b484285bec2ace63da0f11c8514de223a",
+      "lead_extract_sha256": "64ddeecfdbdff2baf811be6a2a41063b484285bec2ace63da0f11c8514de223a",
+      "match": true
+    }
+  ],
+  "worker_result_sha256": "89622d386dfc3b599f2f263224c40e5dc09a3cc21bd4c15ad3cfa59cf5f5ad66",
+  "lead_result_sha256": "c5de283f017cc6dddfb285cee32619e29e12b2e95d2cd9c98ebe24b42daa80f4",
+  "worker_wall_s": 11.749861854994379,
+  "lead_wall_s": 11.378601561002142,
+  "worker_output_bytes": 3563386,
+  "lead_output_bytes": 3559746,
+  "fresh_directories_distinct": true,
+  "comparison_to": "<project>/private/integration/current-package-repro-20261004/package-lead",
+  "fresh_worker": "private/package-current-2",
+  "retry_count": 0,
+  "task_started_utc": "2026-10-03T15:12:26+00:00",
+  "report_prepared_utc": "2026-10-03T15:21:34.687497+00:00",
+  "elapsed_to_report_s": 548.687497,
+  "task_deadline_s": 600,
+  "qualification_scope": "Two distinct fresh build/stage/extract directories, same host/dependencies/explicit commit and epoch; not just same-stage repacking",
+  "command": "python3 -B scripts/package_platform.py --run --output private/package-current-2 --python <project>/.venv/bin/python --pybind11-dir <project>/.deps/src/pybind11-2.13.6/tools --dependency-site <project>/.venv/lib/python3.12/site-packages --source-date-epoch 1791030039",
+  "build_limits": {
+    "deadline_s": 420,
+    "per_build_s": 240,
+    "memory_bytes": 2147483648,
+    "threads": 2,
+    "output_bytes": 268435456
+  },
+  "limit_scope": "2GiB RLIMIT_AS per subprocess,2buildworkers,256MiB output; not aggregate measured RSS",
+  "step_exit_codes": {
+    "architecture": 0,
+    "python-abi": 0,
+    "source-head": 0,
+    "kernel": 0,
+    "configure": 0,
+    "build": 0,
+    "ctest": 0,
+    "stage": 0,
+    "elf": 0,
+    "ldd": 0,
+    "owner-liboctomap.so.1.9": 0,
+    "owner-liboctomath.so.1.9": 0,
+    "owner-libstdc++.so.6": 0,
+    "owner-libm.so.6": 0,
+    "owner-libgcc_s.so.1": 0,
+    "owner-libc.so.6": 0,
+    "deb-build": 0,
+    "deb-repack": 0,
+    "deb-info": 0,
+    "deb-contents": 0,
+    "deb-extract": 0,
+    "python-consumer": 0,
+    "cpp-configure": 0,
+    "cpp-build": 0,
+    "cpp-consumer": 0
+  },
+  "python_consumer": {
+    "status": "PASS_ISOLATED_CONSUMER",
+    "python": "3.12.3",
+    "numpy": "1.26.4",
+    "opencv": "4.10.0",
+    "native_version": "0.1.0",
+    "depth_backend": "opencv-sgbm-cpu/native-depth-cpu",
+    "mapping_backend": "octomap-cpu",
+    "frames": 3,
+    "depth_medians_m": [
+      2.0,
+      2.0,
+      2.0
+    ],
+    "occupied_cells": 44,
+    "sdk_module_loaded": false,
+    "sdk_library_mapped": false,
+    "pth_files_processed": false,
+    "sensor_opened": false
+  },
+  "consumer_module_origin": "All checked t265 modules/native imported from fresh extracted prefix; -I -S ignores editable .pth",
+  "cpp_consumer": "PASS_FIND_PACKAGE_FROM_EXTRACTED_PREFIX",
+  "historical_comparison": {
+    "class": "DIFFERENT_PROVENANCE_INPUT",
+    "prior_head": "private-revision-57",
+    "current_head": "private-revision-52",
+    "prior_deb_sha256": "cc81fdae2b8318f759c3bfcae78e0afa1cca9fea478fb800bf324f39414db4bc",
+    "current_deb_sha256": "354154ed750f4737d59fc6667df116021fca0ecf2ca20c2672df9c06d8f543de",
+    "raw_strict_byte_equality": false,
+    "packaging_source_snapshot_equal": true,
+    "native_equal": true,
+    "payload_hash_matches": 20,
+    "payload_files": 21,
+    "only_mismatch": "usr/share/doc/t265-reborn-local/provenance.json",
+    "only_provenance_field_difference": "source_head",
+    "git_revision_vs_measured_source": {
+      "src/t265_reborn/sdk.py": {
+        "prior_git_blob_sha256": "e0610d89893ee9a4966b11edf270cc4b70e2b80b9b805c7962e1387efadd88a8",
+        "prior_measured_packaged_sha256": "72f5fd49849efc66775188b022d0d1390251128c505f7e14fe278ca8a8f37ac0",
+        "current_measured_sha256": "72f5fd49849efc66775188b022d0d1390251128c505f7e14fe278ca8a8f37ac0",
+        "prior_git_blob_equals_prior_measurement": false
+      },
+      "src/t265_reborn/ros.py": {
+        "prior_git_blob_sha256": "2ce17e71cfe8451bc8968a3eecdc1c238ddf7d394ffa1f026f6050a45a75902a",
+        "prior_measured_packaged_sha256": "740e3e905b22a922ef3f031d5e75e0482266409ce7ad294e02ec7f77d0236f43",
+        "current_measured_sha256": "740e3e905b22a922ef3f031d5e75e0482266409ce7ad294e02ec7f77d0236f43",
+        "prior_git_blob_equals_prior_measurement": false
+      }
+    },
+    "interpretation": "Historical source_head is not a complete measured-working-tree identity; actual source hashes already matched current SDK/ROS. Different embedded revision is not same-input reproducibility failure.",
+    "raw_comparison_preserved": "private/package-current-2/independent-comparison.json"
+  },
+  "current_required_sources": {
+    "SDKSource": "72f5fd49849efc66775188b022d0d1390251128c505f7e14fe278ca8a8f37ac0",
+    "ROS": "740e3e905b22a922ef3f031d5e75e0482266409ce7ad294e02ec7f77d0236f43"
+  },
+  "downloads": 0,
+  "source_edits": false,
+  "hardware_or_sdk_opened": false,
+  "shared_cache_modified": false,
+  "system_install": false,
+  "cross_host_build": "NOT_TESTED",
+  "standalone_dependency_environment": "NOT_TESTED; existing main venv NumPy/OpenCV provider read-only",
+  "arm64_package": "NOT_TESTED",
+  "native_ubuntu_camera": "NOT_TESTED",
+  "public_license_clearance": "UNRESOLVED; no public release",
+  "evidence": {
+    "worker_result": "private/package-current-2/result.json",
+    "worker_payload_manifest": "private/package-current-2/payload-manifest.json",
+    "current_comparison": "private/package-current-2/current-same-input-comparison.json",
+    "historical_raw_comparison": "private/package-current-2/independent-comparison.json",
+    "historical_interpretation": "private/package-current-2/historical-input-interpretation.json",
+    "lead_result": "private/integration/current-package-repro-20261004/package-lead/result.json",
+    "prior_result": "private/integration/parallel-followup-20261003/package-1/result.json"
+  }
+}

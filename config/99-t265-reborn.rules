@@ -1,0 +1,3 @@
+# Template only. Render with scripts/install_t265_rules.sh --print USER.
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="03e7", ATTR{idProduct}=="2150", OWNER="@T265_UID@", MODE="0600"
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="8087", ATTR{idProduct}=="0b37", OWNER="@T265_UID@", MODE="0600"

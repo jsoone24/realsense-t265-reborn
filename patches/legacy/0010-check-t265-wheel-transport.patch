@@ -1,0 +1,54 @@
+T265 Reborn modification to librealsense v2.50.0 (2026-10-02): check t265 wheel transport.
+See patches/README.md for original notices and scope.
+
+--- a/src/tm2/tm-device.cpp
++++ b/src/tm2/tm-device.cpp
+@@ -1839,25 +1839,27 @@
+ 
+     bool tm2_sensor::load_wheel_odometery_config(const std::vector<uint8_t>& odometry_config_buf) const
+     {
+-        std::vector<uint8_t> buf;
+-        buf.resize(odometry_config_buf.size() + sizeof(bulk_message_request_header));
+-
+-        LOG_INFO("Sending wheel odometry with " << buf.size());
++        if (odometry_config_buf.empty() || odometry_config_buf.size() >= MAX_SLAM_CALIBRATION_SIZE
++            || std::find(odometry_config_buf.begin(), odometry_config_buf.end(), uint8_t(0)) != odometry_config_buf.end())
++            throw invalid_value_exception("Invalid wheel calibration payload size or embedded NUL");
++
++        LOG_INFO("Sending wheel odometry with " << odometry_config_buf.size());
+ 
+         bulk_message_request_slam_append_calibration request = {{ sizeof(request), SLAM_APPEND_CALIBRATION }};
+-        size_t bytes = std::min(odometry_config_buf.size(), size_t(MAX_SLAM_CALIBRATION_SIZE-1));
++        size_t bytes = odometry_config_buf.size();
+         strncpy((char *)request.calibration_append_string, (char *)odometry_config_buf.data(), bytes);
+         request.header.dwLength = uint32_t(offsetof(bulk_message_request_slam_append_calibration, calibration_append_string) + bytes);
+ 
+-        //TODO: There is no way on the firmware to know if this succeeds.
+-
+-        _device->stream_write(&request.header);
+-
+-        return true;
++        // Firmware sends no configuration acknowledgment. True establishes USB
++        // transport only; a tracking experiment must establish actual fusion.
++        return _device->stream_write(&request.header) == platform::RS2_USB_STATUS_SUCCESS;
+     }
+ 
+     bool tm2_sensor::send_wheel_odometry(uint8_t wo_sensor_id, uint32_t frame_num, const float3& translational_velocity) const
+     {
++        if (wo_sensor_id > 1 || !std::isfinite(translational_velocity.x)
++            || !std::isfinite(translational_velocity.y) || !std::isfinite(translational_velocity.z))
++            throw invalid_value_exception("Invalid wheel sensor or non-finite velocity");
+         bulk_message_velocimeter_stream request = {{ sizeof(request), DEV_SAMPLE }};
+         request.rawStreamHeader.bSensorID = SET_SENSOR_ID(SensorType::Velocimeter, wo_sensor_id);
+         // These two timestamps get set by the firmware when it is received
+@@ -1872,9 +1874,7 @@
+         request.metadata.flVy = translational_velocity.y;
+         request.metadata.flVz = translational_velocity.z;
+ 
+-        _device->stream_write(&request.rawStreamHeader.header);
+-
+-        return true;
++        return _device->stream_write(&request.rawStreamHeader.header) == platform::RS2_USB_STATUS_SUCCESS;
+     }
+ 
+     sensor_temperature tm2_sensor::get_temperature(int sensor_id)

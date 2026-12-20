@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-02",
+  "status": "PASS_REAL_HW",
+  "target": "original Jetson Nano",
+  "backend": "librealsense2.50.0 compatibility, physical T265 firmware",
+  "input_bytes": 203160331,
+  "input_sha256": "a5774ccdcf84c610691fbffede4228b6b7b77cece9c507ed3b396b55a042cec9",
+  "sdk_archive_sha256": "c15fb7e89ec2253dfb15fce10d09796bd09ae370482708e22f1c0d6187f785c9",
+  "cpu_archive_sha256": "16ebde2b425fc27ce89aaf2dd31678605efd78b427b3f7cca33baf8bfef16bae",
+  "raw_result_sha256": "60b10a18a3b5ac4884864df276392c2506161bb56b65b1a1494f6307be748c23",
+  "execution_sha256": "4bc8d8a7482407c9dfc8b9d3cefa44db7430a2a17c7d519421cd413a592e9ca4",
+  "source_sha256": {
+    "patches/legacy/0008-restore-t265-loopback.patch": "7d87420e7dc794bd637a34984a72306635f054c2d99a20cbd087edce785b449a",
+    "scripts/nano_loopback_probe.py": "1834a2084e5bb74f2d47d4ede921449069c4a2b8ffd1480d9ef005f52c941801",
+    "tools/t265_smoke.cpp": "4f7c7b6312b0a613032818163227cba557855648cb08dd33dc58fc19dce97eeb",
+    "tests/t265_loopback_packets.cpp": "fa513d345e8cafbbae080446caf5bd12e2ef904e9eddd4131f27f53c104f226b",
+    "tests/test_nano_runners.py": "eb8af6b7d24475c4795b2ec73ec68fc2ae5d066dbab6b00188ebfd293c49accb",
+    "CMakeLists.txt": "9623ff4a4b245483c7557556001a2e38fa8815ebd47181e86b2e741bfc4580ff"
+  },
+  "remote_exit_code": 0,
+  "exit_codes": {
+    "loopback": 0,
+    "recovery": 0
+  },
+  "raw_image_echo_matches": {
+    "Fisheye:1": true,
+    "Fisheye:2": true
+  },
+  "raw_imu_counts_match": {
+    "Gyro:0": true,
+    "Accel:0": true
+  },
+  "firmware_pose_frames": 891,
+  "stages": {
+    "capture": {
+      "status": "PASS",
+      "mode": "device",
+      "clean_shutdown": true,
+      "hardware_error_count": 0,
+      "host_elapsed_s": 5.525087916,
+      "streams": {
+        "Accel:0": {
+          "count": 320,
+          "sequence_gaps": 0,
+          "reordered": 0,
+          "nonfinite": 0,
+          "image_bytes": 0,
+          "image_fnv1a64": "NOT_APPLICABLE"
+        },
+        "Fisheye:1": {
+          "count": 148,
+          "sequence_gaps": 0,
+          "reordered": 0,
+          "nonfinite": 0,
+          "image_bytes": 0,
+          "image_fnv1a64": "NOT_APPLICABLE"
+        },
+        "Fisheye:2": {
+          "count": 148,
+          "sequence_gaps": 0,
+          "reordered": 0,
+          "nonfinite": 0,
+          "image_bytes": 0,
+          "image_fnv1a64": "NOT_APPLICABLE"
+        },
+        "Gyro:0": {
+          "count": 997,
+          "sequence_gaps": 0,
+          "reordered": 0,
+          "nonfinite": 0,
+          "image_bytes": 0,
+          "image_fnv1a64": "NOT_APPLICABLE"
+        },
+        "Pose:0": {
+          "count": 892,
+          "sequence_gaps": 0,
+          "reordered": 0,
+          "nonfinite": 0,
+          "image_bytes": 0,
+          "image_fnv1a64": "NOT_APPLICABLE"
+        }
+      }
+    },
+    "reference": {
+      "status": "PASS",
+      "mode": "sdk-playback",
+      "clean_shutdown": true,
+      "hardware_error_count": 0,
+      "host_elapsed_s": 1.427575151,
+      "streams": {
+        "Accel:0": {
+          "count": 320,
+          "sequence_gaps": 0,
+          "reordered": 0,
+          "nonfinite": 0,
+          "image_bytes": 0,
+          "image_fnv1a64": "NOT_APPLICABLE"
+        },
+        "Fisheye:1": {
+          "count": 148,
+          "sequence_gaps": 0,
+          "reordered": 0,
+          "nonfinite": 0,
+          "image_bytes": 100403200,
+          "image_fnv1a64": "11831124193431206451"
+        },
+        "Fisheye:2": {
+          "count": 148,
+          "sequence_gaps": 0,
+          "reordered": 0,
+          "nonfinite": 0,
+          "image_bytes": 100403200,
+          "image_fnv1a64": "12339806589336386375"
+        },
+        "Gyro:0": {
+          "count": 997,
+          "sequence_gaps": 0,
+          "reordered": 0,
+          "nonfinite": 0,
+          "image_bytes": 0,
+          "image_fnv1a64": "NOT_APPLICABLE"
+        },
+        "Pose:0": {
+          "count": 892,
+          "sequence_gaps": 0,
+          "reordered": 0,
+          "nonfinite": 0,
+          "image_bytes": 0,
+          "image_fnv1a64": "NOT_APPLICABLE"
+        }
+      }
+    },
+    "loopback": {
+      "status": "PASS",
+      "mode": "firmware-loopback",
+      "clean_shutdown": true,
+      "hardware_error_count": 0,
+      "host_elapsed_s": 8.062835784,
+      "streams": {
+        "Accel:0": {
+          "count": 320,
+          "sequence_gaps": 0,
+          "reordered": 0,
+          "nonfinite": 0,
+          "image_bytes": 0,
+          "image_fnv1a64": "NOT_APPLICABLE"
+        },
+        "Fisheye:1": {
+          "count": 148,
+          "sequence_gaps": 0,
+          "reordered": 0,
+          "nonfinite": 0,
+          "image_bytes": 100403200,
+          "image_fnv1a64": "11831124193431206451"
+        },
+        "Fisheye:2": {
+          "count": 148,
+          "sequence_gaps": 0,
+          "reordered": 0,
+          "nonfinite": 0,
+          "image_bytes": 100403200,
+          "image_fnv1a64": "12339806589336386375"
+        },
+        "Gyro:0": {
+          "count": 997,
+          "sequence_gaps": 0,
+          "reordered": 0,
+          "nonfinite": 0,
+          "image_bytes": 0,
+          "image_fnv1a64": "NOT_APPLICABLE"
+        },
+        "Pose:0": {
+          "count": 891,
+          "sequence_gaps": 0,
+          "reordered": 0,
+          "nonfinite": 0,
+          "image_bytes": 0,
+          "image_fnv1a64": "NOT_APPLICABLE"
+        }
+      }
+    },
+    "recovery": {
+      "status": "PASS",
+      "mode": "device",
+      "clean_shutdown": true,
+      "hardware_error_count": 0,
+      "host_elapsed_s": 5.490726232,
+      "streams": {
+        "Accel:0": {
+          "count": 320,
+          "sequence_gaps": 0,
+          "reordered": 0,
+          "nonfinite": 0,
+          "image_bytes": 0,
+          "image_fnv1a64": "NOT_APPLICABLE"
+        },
+        "Fisheye:1": {
+          "count": 149,
+          "sequence_gaps": 0,
+          "reordered": 0,
+          "nonfinite": 0,
+          "image_bytes": 0,
+          "image_fnv1a64": "NOT_APPLICABLE"
+        },
+        "Fisheye:2": {
+          "count": 149,
+          "sequence_gaps": 0,
+          "reordered": 0,
+          "nonfinite": 0,
+          "image_bytes": 0,
+          "image_fnv1a64": "NOT_APPLICABLE"
+        },
+        "Gyro:0": {
+          "count": 997,
+          "sequence_gaps": 0,
+          "reordered": 0,
+          "nonfinite": 0,
+          "image_bytes": 0,
+          "image_fnv1a64": "NOT_APPLICABLE"
+        },
+        "Pose:0": {
+          "count": 906,
+          "sequence_gaps": 0,
+          "reordered": 0,
+          "nonfinite": 0,
+          "image_bytes": 0,
+          "image_fnv1a64": "NOT_APPLICABLE"
+        }
+      }
+    }
+  },
+  "regressions": {
+    "wsl_ctest": {
+      "passed": 5,
+      "failed": 0
+    },
+    "wsl_python": {
+      "passed": 38,
+      "skipped": 0
+    },
+    "packet_asan_ubsan": "PASS; leak detection excluded",
+    "wsl_real_bag_replay_cycles": 3,
+    "wsl_sdk_python_samples_per_stream": 12,
+    "actual_nano_packet_and_cpp_python_sdk": "PASS",
+    "modern_2_58_4_real_bag_replay_cycles": 3,
+    "legacy_only_compile_gate": "PASS host2.50/modern2.58.4; physical Nano runtime archive predates equivalent CLI compile gate"
+  },
+  "scope": "Functional sample forwarding, image checksum agreement, new firmware pose and live recovery; no pose accuracy claim",
+  "limits": [
+    "One short full-five-stream same-camera bag",
+    "FNV1a64 agreement is not a cryptographic proof",
+    "WSL physical firmware loopback NOT_TESTED",
+    "Arbitrary bags and long playback NOT_TESTED",
+    "Stock BSP with isolated Noble userspace; not a full Noble OS upgrade"
+  ],
+  "failed_attempts": [
+    {
+      "run": "local-record-1",
+      "status": "FAIL",
+      "reasons": [
+        "host epoch passed to firmware doubled returned timestamp",
+        "subsequent live pose absent",
+        "SSH expired; remote metadata recovered under identity/hash checks",
+        "generated REPORT Python SyntaxError"
+      ]
+    },
+    {
+      "run": "local-record-2",
+      "status": "FAIL",
+      "reasons": [
+        "initial capture had no pose after previous bad timeline; later steps not run"
+      ]
+    }
+  ],
+  "correction": "Shared raw-input device clock from DEV_GET_TIME, monotonic arrival, generated-script syntax preflight; one approved normal volatile runtime reset before corrected trial",
+  "upstream_sources": [
+    {
+      "tag": "v2.50.0",
+      "commit": "c94410a420b74e5fb6a414bd12215c05ddd82b69",
+      "url": "https://raw.githubusercontent.com/realsenseai/librealsense/v2.50.0/src/tm2/tm-device.cpp",
+      "access_date": "2026-10-02"
+    },
+    {
+      "tag": "v2.25.0",
+      "url": "https://raw.githubusercontent.com/realsenseai/librealsense/v2.25.0/src/tm2/tm-device.cpp",
+      "access_date": "2026-10-02"
+    },
+    {
+      "tag": "v2.25.0",
+      "url": "https://raw.githubusercontent.com/realsenseai/librealsense/v2.25.0/third-party/libtm/libtm/src/Device.cpp",
+      "access_date": "2026-10-02",
+      "license_header": "Apache 2.0; Copyright(c) 2017 Intel Corporation"
+    }
+  ]
+}

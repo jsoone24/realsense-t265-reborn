@@ -1,0 +1,393 @@
+T265 Reborn modification to librealsense v2.50.0 (2026-10-03): restore t265 loopback.
+See patches/README.md for original notices and scope.
+
+--- a/src/tm2/tm-device.cpp
++++ b/src/tm2/tm-device.cpp
+@@ -37,6 +37,7 @@
+ }
+ 
+ #include "t265-messages.h"
++#include "t265-loopback.h"
+ using namespace t265;
+ 
+ #include "message-print.h"
+@@ -583,8 +584,31 @@
+         if (_loopback)
+         {
+             auto& loopback_sensor = _loopback->get_sensor(0);
+-            //TODO: Future work: filter out raw streams according to requested output.
+-            loopback_sensor.open(loopback_sensor.get_stream_profiles());
++            stream_profiles raw_inputs;
++            unsigned present = 0;
++            for (const auto& input : loopback_sensor.get_stream_profiles())
++            {
++                if (input->get_stream_type() == RS2_STREAM_POSE) continue;
++                const auto sp = to_profile(input.get());
++                const auto type = tm2_sensor_type(sp.stream);
++                const auto index = tm2_sensor_id(sp.stream, sp.index);
++                bool supported = false;
++                for (const auto& raw : _supported_raw_streams)
++                    supported |= GET_SENSOR_TYPE(raw.bSensorID) == type
++                        && GET_SENSOR_INDEX(raw.bSensorID) == index
++                        && raw.wFramesPerSecond == sp.fps
++                        && (type != SensorType::Fisheye || (sp.width == raw.wWidth
++                            && sp.height == raw.wHeight && sp.format == RS2_FORMAT_Y8));
++                if (!supported)
++                    throw invalid_value_exception("Loopback input profile does not match this T265");
++                if (type == SensorType::Fisheye) present |= 1u << index;
++                else if (type == SensorType::Gyro) present |= 4;
++                else if (type == SensorType::Accelerometer) present |= 8;
++                raw_inputs.push_back(input);
++            }
++            if (present != 15)
++                throw invalid_value_exception("Loopback requires both fisheye, gyro and accel inputs");
++            loopback_sensor.open(raw_inputs);
+         }
+ 
+         _active_raw_streams.clear();
+@@ -710,98 +734,75 @@
+ 
+     void tm2_sensor::pass_frames_to_fw(frame_holder fref)
+     {
+-        //TODO
+-        /*
+-        auto to_nanos = [](rs2_time_t t) { return std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::duration<rs2_time_t, std::milli>(t)).count(); };
+-        auto frame_ptr = fref.frame;
+-        auto get_md_or_default = [frame_ptr](rs2_frame_metadata_value md) {
+-            rs2_metadata_type v = 0;
+-            if (frame_ptr->supports_frame_metadata(md))
+-                v = frame_ptr->get_frame_metadata(md);
+-            return v;
+-        };
+-
+-
+-        int stream_index = fref.frame->get_stream()->get_stream_index() - 1;
+-        auto lrs_stream = fref.frame->get_stream()->get_stream_type();
+-        SensorType tm_stream;
+-        if (!try_convert(lrs_stream, tm_stream))
+-        {
+-            LOG_ERROR("Failed to convert lrs stream " << lrs_stream << " to tm stream");
+-            return;
+-        }
+-
+-        //Pass frames to firmware
+-        if (auto vframe = As<video_frame>(fref.frame))
+-        {
+-            TrackingData::VideoFrame f = {};
+-            f.sensorIndex = stream_index;
+-            //TODO: Librealsense frame numbers are 64 bit. This is a potentional interface gap
+-            f.frameId = vframe->additional_data.frame_number;
+-            f.profile.set(vframe->get_width(), vframe->get_height(), vframe->get_stride(), convertToTm2PixelFormat(vframe->get_stream()->get_format()));
+-            f.exposuretime = get_md_or_default(RS2_FRAME_METADATA_ACTUAL_EXPOSURE);
+-            f.frameLength = vframe->get_height()*vframe->get_stride()* (vframe->get_bpp() / 8);
+-            f.data = vframe->data.data();
+-            f.timestamp = to_nanos(vframe->additional_data.timestamp);
+-            f.systemTimestamp = to_nanos(vframe->additional_data.backend_timestamp);
+-            f.arrivalTimeStamp = to_nanos(vframe->additional_data.system_time);
+-            auto sts = _tm_dev->SendFrame(f);
+-            if (sts != Status::SUCCESS)
++        try
++        {
++            const auto frame = fref.frame;
++            const auto profile = frame->get_stream();
++            const auto type = profile->get_stream_type();
++            // Recorded pose is output, never a raw SLAM input.
++            if (type == RS2_STREAM_POSE) return;
++            double timestamp_ms, arrival_ms;
+             {
+-                LOG_ERROR("Failed to send video frame to TM");
+-            }
+-        }
+-        else if (auto mframe = As<motion_frame>(fref.frame))
+-        {
+-            auto st = mframe->get_stream()->get_stream_type();
+-            if (st == RS2_STREAM_ACCEL)
++                std::lock_guard<std::mutex> guard(_loopback_time_mutex);
++                arrival_ms = _loopback_device_start_ms + duration<double, std::milli>(
++                    std::chrono::steady_clock::now() - _loopback_started).count();
++                const bool first_input = !_loopback_timeline.has_origin();
++                timestamp_ms = _loopback_timeline.timestamp(int(frame->get_frame_timestamp_domain()),
++                                                          frame->get_frame_timestamp(), arrival_ms);
++                if (first_input)
++                    LOG_INFO("T265 loopback first-forward setup_ms="
++                             << (arrival_ms - _loopback_device_start_ms)
++                             << "; raw origin anchored at first forward");
++            }
++            // Lossless playback has backpressure instead of dropping queued
++            // frames. Pace source intervals here before submitting USB packets.
++            const auto due = _loopback_started + duration_cast<steady_clock::duration>(
++                duration<double, std::milli>(timestamp_ms - _loopback_device_start_ms));
++            std::this_thread::sleep_until(due);
++            arrival_ms = _loopback_device_start_ms + duration<double, std::milli>(
++                steady_clock::now() - _loopback_started).count();
++            auto metadata = [frame](rs2_frame_metadata_value key, rs2_metadata_type fallback) {
++                return frame->supports_frame_metadata(key) ? frame->get_frame_metadata(key) : fallback;
++            };
++            std::vector<uint8_t> packet;
++            if (auto video = As<video_frame>(frame))
+             {
+-                TrackingData::AccelerometerFrame f{};
+-                auto mdata = reinterpret_cast<float*>(mframe->data.data());
+-                f.acceleration.set(mdata[0], mdata[1], mdata[2]);
+-                f.frameId = mframe->additional_data.frame_number;
+-                f.sensorIndex = stream_index;
+-                f.temperature = get_md_or_default(RS2_FRAME_METADATA_TEMPERATURE);
+-                f.timestamp = to_nanos(mframe->additional_data.timestamp);
+-                f.systemTimestamp = to_nanos(mframe->additional_data.backend_timestamp);
+-                f.arrivalTimeStamp = to_nanos(mframe->additional_data.system_time);
+-                auto sts = _tm_dev->SendFrame(f);
+-                if (sts != Status::SUCCESS)
+-                {
+-                    LOG_ERROR("Failed to send video frame to TM");
+-                }
+-            }
+-            else if(st == RS2_STREAM_GYRO)
++                if (type != RS2_STREAM_FISHEYE || profile->get_format() != RS2_FORMAT_Y8
++                    || profile->get_stream_index() < 1 || profile->get_stream_index() > 2
++                    || video->get_stride() != video->get_width() || video->get_height() <= 0
++                    || video->data.size() != size_t(video->get_stride()) * video->get_height())
++                    throw std::invalid_argument("Loopback requires tightly packed T265 Y8 frames");
++                const auto exposure = metadata(RS2_FRAME_METADATA_ACTUAL_EXPOSURE, 0);
++                if (exposure < 0 || uint64_t(exposure) > std::numeric_limits<uint32_t>::max())
++                    throw std::invalid_argument("Invalid loopback exposure");
++                packet = loopback::video(unsigned(profile->get_stream_index() - 1),
++                    video->additional_data.frame_number, timestamp_ms,
++                    arrival_ms, uint32_t(exposure),
++                    float(metadata(RS2_FRAME_METADATA_GAIN_LEVEL, 1)),
++                    video->data.data(), video->data.size());
++            }
++            else if (auto motion = As<motion_frame>(frame))
+             {
+-                TrackingData::GyroFrame f{};
+-                auto mdata = reinterpret_cast<float*>(mframe->data.data());
+-                f.angularVelocity.set(mdata[0], mdata[1], mdata[2]);
+-                f.frameId = mframe->additional_data.frame_number;
+-                f.sensorIndex = stream_index;
+-                f.temperature = get_md_or_default(RS2_FRAME_METADATA_TEMPERATURE);
+-                f.timestamp = to_nanos(mframe->additional_data.timestamp);
+-                f.systemTimestamp = to_nanos(mframe->additional_data.backend_timestamp);
+-                f.arrivalTimeStamp = to_nanos(mframe->additional_data.system_time);
+-                auto sts = _tm_dev->SendFrame(f);
+-                if (sts != Status::SUCCESS)
+-                {
+-                    LOG_ERROR("Failed to send video frame to TM");
+-                }
+-            }
+-            else if (auto mframe = As<pose_frame>(fref.frame))
+-            {
+-                //Ignore
+-            }
+-            else
+-            {
+-                LOG_ERROR("Unhandled motion frame type");
+-            }
+-        }
+-        else
+-        {
+-            LOG_ERROR("Unhandled frame type");
+-        }
+-        */
++                if (motion->data.size() != 3 * sizeof(float))
++                    throw std::invalid_argument("Invalid loopback motion payload");
++                float xyz[3];
++                std::memcpy(xyz, motion->data.data(), sizeof(xyz));
++                packet = loopback::motion(SensorType(tm2_sensor_type(type)),
++                    unsigned(profile->get_stream_index()), motion->additional_data.frame_number,
++                    timestamp_ms, arrival_ms,
++                    float(metadata(RS2_FRAME_METADATA_TEMPERATURE, 0)), xyz);
++            }
++            else throw std::invalid_argument("Unsupported loopback frame");
++            const auto result = _device->stream_write(
++                reinterpret_cast<const bulk_message_request_header*>(packet.data()));
++            if (result != platform::RS2_USB_STATUS_SUCCESS)
++                throw io_exception("Failed to send recorded raw frame to T265");
++        }
++        catch (const std::exception& error)
++        {
++            LOG_ERROR("T265 loopback: " << error.what());
++            raise_error_notification(to_string() << "T265 loopback: " << error.what());
++        }
+     }
+ 
+     void tm2_sensor::start(frame_callback_ptr callback)
+@@ -812,6 +813,18 @@
+             throw wrong_api_call_sequence_exception("start_streaming(...) failed. T265 device is already streaming!");
+         else if (!_is_opened)
+             throw wrong_api_call_sequence_exception("start_streaming(...) failed. T265 device was not opened!");
++
++        if (_loopback) {
++            bulk_message_request_get_time clock_request = {{ sizeof(clock_request), DEV_GET_TIME }};
++            bulk_message_response_get_time clock_response = {};
++            const auto status = _device->bulk_request_response(clock_request, clock_response);
++            if (status != platform::RS2_USB_STATUS_SUCCESS || clock_response.header.wStatus != SUCCESS)
++                throw io_exception("Unable to anchor loopback to the T265 device clock");
++            std::lock_guard<std::mutex> guard(_loopback_time_mutex);
++            _loopback_device_start_ms = double(clock_response.llNanoseconds) * 1e-6;
++            _loopback_started = std::chrono::steady_clock::now();
++            _loopback_timeline.reset(_loopback_device_start_ms);
++        }
+ 
+         start_interrupt();
+         start_stream();
+@@ -1527,6 +1540,10 @@
+         std::lock_guard<std::mutex> lock(_tm_op_lock);
+         if (_is_streaming || _is_opened)
+             throw wrong_api_call_sequence_exception("T2xx: Cannot enter loopback mode while device is open or streaming");
++        // Real-time playback has per-stream queue size1 and may discard raw
++        // samples when file I/O or USB forwarding falls behind. Firmware input
++        // must preserve every sample; pass_frames_to_fw supplies source pacing.
++        input->set_real_time(false);
+         _loopback = input;
+     }
+ 
+--- a/src/tm2/tm-device.h
++++ b/src/tm2/tm-device.h
+@@ -14,6 +14,7 @@
+ #include "../usb/usb-messenger.h"
+ 
+ #include "t265-messages.h"
++#include "t265-loopback.h"
+ 
+ namespace librealsense
+ {
+@@ -156,6 +157,10 @@
+ 
+         mutable std::mutex              _tm_op_lock;
+         std::shared_ptr<playback_device>_loopback;
++        t265::loopback::Timeline _loopback_timeline;
++        std::mutex _loopback_time_mutex;
++        double _loopback_device_start_ms = 0;
++        std::chrono::steady_clock::time_point _loopback_started;
+         mutable std::condition_variable _async_op;
+         mutable async_op_state          _async_op_status;
+         mutable std::vector<uint8_t>    _async_op_res_buffer;
+--- a/src/tm2/t265-loopback.h
++++ b/src/tm2/t265-loopback.h
+@@ -0,0 +1,127 @@
++#pragma once
++
++// Reborn host implementation of the original libtm DEV_SAMPLE wire format.
++// No calibration, firmware update or EEPROM command is emitted here.
++#include <type_traits>
++#include "t265-messages.h"
++#include <cmath>
++#include <cstring>
++#include <limits>
++#include <stdexcept>
++#include <vector>
++
++namespace t265 { namespace loopback {
++    class Timeline {
++        bool initialized = false;
++        int domain = -1;
++        double device_start_ms = 0, input_start_ms = 0;
++    public:
++        void reset(double device_ms) {
++            if (!std::isfinite(device_ms) || device_ms < 0)
++                throw std::invalid_argument("Invalid loopback device clock");
++            device_start_ms = device_ms;
++            initialized = false;
++            domain = -1;
++        }
++        bool has_origin() const { return initialized; }
++        double timestamp(int input_domain, double input_ms, double device_now_ms) {
++            if (!std::isfinite(device_now_ms) || device_now_ms < 0)
++                throw std::invalid_argument("Invalid loopback forward clock");
++            if (!initialized) {
++                // DEV_GET_TIME precedes DEV_START and playback preparation.
++                // Anchor the first raw sample when it is forwarded; preserve
++                // all later source intervals rather than retimestamping them.
++                device_start_ms = device_now_ms;
++            }
++            return timestamp(input_domain, input_ms);
++        }
++        double timestamp(int input_domain, double input_ms) {
++            if (!std::isfinite(input_ms) || input_ms < 0)
++                throw std::invalid_argument("Invalid loopback input clock");
++            if (!initialized) { input_start_ms = input_ms; domain = input_domain; initialized = true; }
++            if (input_domain != domain)
++                throw std::invalid_argument("Mixed timestamp domains in loopback input");
++            const double result = device_start_ms + (input_ms - input_start_ms);
++            if (!std::isfinite(result) || result < 0)
++                throw std::invalid_argument("Loopback timestamp predates device initialization");
++            return result;
++        }
++    };
++
++    inline void put32(std::vector<uint8_t>& out, size_t offset, uint32_t value)
++    {
++        for (size_t i = 0; i != 4; ++i) out.at(offset + i) = uint8_t(value >> (8 * i));
++    }
++
++    inline void put64(std::vector<uint8_t>& out, size_t offset, uint64_t value)
++    {
++        for (size_t i = 0; i != 8; ++i) out.at(offset + i) = uint8_t(value >> (8 * i));
++    }
++
++    inline void put_float(std::vector<uint8_t>& out, size_t offset, float value)
++    {
++        static_assert(sizeof(float) == 4 && std::numeric_limits<float>::is_iec559,
++                      "TM2 wire format requires IEEE754 float32");
++        if (!std::isfinite(value)) throw std::invalid_argument("Nonfinite loopback sample");
++        uint32_t bits;
++        std::memcpy(&bits, &value, sizeof(bits));
++        put32(out, offset, bits);
++    }
++
++    inline uint64_t nanoseconds(double milliseconds)
++    {
++        const long double value = static_cast<long double>(milliseconds) * 1000000.L;
++        if (!std::isfinite(milliseconds) || value < 0
++            || value > std::numeric_limits<uint64_t>::max())
++            throw std::invalid_argument("Invalid loopback timestamp");
++        return static_cast<uint64_t>(value);
++    }
++
++    inline void header(std::vector<uint8_t>& out, uint8_t sensor, uint64_t sequence,
++                       double timestamp_ms, double arrival_ms)
++    {
++        if (sequence > std::numeric_limits<uint32_t>::max())
++            throw std::invalid_argument("Loopback frame counter exceeds firmware uint32");
++        put32(out, 0, static_cast<uint32_t>(out.size()));
++        out.at(4) = uint8_t(DEV_SAMPLE);
++        out.at(5) = uint8_t(DEV_SAMPLE >> 8);
++        out.at(6) = sensor;
++        put64(out, 8, nanoseconds(timestamp_ms));
++        put64(out, 16, nanoseconds(arrival_ms));
++        put32(out, 24, static_cast<uint32_t>(sequence));
++    }
++
++    inline std::vector<uint8_t> video(unsigned index, uint64_t sequence,
++        double timestamp_ms, double arrival_ms, uint32_t exposure_us, float gain,
++        const uint8_t* pixels, size_t bytes)
++    {
++        if (index > 1 || !pixels || bytes == 0 || bytes > 848u * 800u)
++            throw std::invalid_argument("Invalid T265 Y8 loopback payload");
++        std::vector<uint8_t> out(sizeof(bulk_message_video_stream) + bytes, 0);
++        header(out, uint8_t(SensorType::Fisheye | (index << 5)), sequence, timestamp_ms, arrival_ms);
++        // Original libtm SendFrame uses total video metadata+pixels here, despite
++        // the protocol comment saying 8. Preserve that original wire behavior.
++        put32(out, 28, static_cast<uint32_t>(sizeof(bulk_message_video_stream_metadata) + bytes));
++        put32(out, 32, exposure_us);
++        put_float(out, 36, gain);
++        put32(out, 40, static_cast<uint32_t>(bytes));
++        std::memcpy(out.data() + sizeof(bulk_message_video_stream), pixels, bytes);
++        return out;
++    }
++
++    inline std::vector<uint8_t> motion(SensorType type, unsigned index, uint64_t sequence,
++        double timestamp_ms, double arrival_ms, float temperature, const float* xyz)
++    {
++        if ((type != SensorType::Gyro && type != SensorType::Accelerometer) || index != 0 || !xyz)
++            throw std::invalid_argument("Invalid T265 motion loopback stream");
++        static_assert(sizeof(bulk_message_gyro_stream) == 52
++                      && sizeof(bulk_message_accelerometer_stream) == 52, "TM2 IMU layout changed");
++        std::vector<uint8_t> out(52, 0);
++        header(out, uint8_t(type), sequence, timestamp_ms, arrival_ms);
++        put32(out, 28, 4);
++        put_float(out, 32, temperature);
++        put32(out, 36, 12);
++        for (size_t i = 0; i != 3; ++i) put_float(out, 40 + i * 4, xyz[i]);
++        return out;
++    }
++}}

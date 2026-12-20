@@ -1,0 +1,222 @@
+{
+  "schema": 1,
+  "date": "2026-10-02",
+  "scope": "Windows sensor reference and WSL recording processing; NOT WSL live USB support or position accuracy",
+  "windows_live_10s": {
+    "status": "PASS_WINDOWS_REFERENCE",
+    "seconds": 10.01600000000326,
+    "streams": {
+      "stream.accel:0": {
+        "count": 644,
+        "observed_sensor_hz": 64.19727495617242,
+        "nonfinite": 0,
+        "reordered": 0
+      },
+      "stream.gyro:0": {
+        "count": 2005,
+        "observed_sensor_hz": 200.23965672605084,
+        "nonfinite": 0,
+        "reordered": 0
+      },
+      "stream.fisheye:1": {
+        "count": 299,
+        "observed_sensor_hz": 29.969518748811485,
+        "nonfinite": 0,
+        "reordered": 0
+      },
+      "stream.fisheye:2": {
+        "count": 299,
+        "observed_sensor_hz": 29.969518748811485,
+        "nonfinite": 0,
+        "reordered": 0
+      },
+      "stream.pose:0": {
+        "count": 1900,
+        "observed_sensor_hz": 200.23075319139076,
+        "nonfinite": 0,
+        "reordered": 0
+      }
+    }
+  },
+  "windows_sdk_bag": {
+    "status": "STREAM_PRESENCE_PASS_WITH_POSE_IMU_GAPS",
+    "bytes": 206362359,
+    "sha256": "d535b16f273decd2c46c92cafcdcfa2a9eacd4fe7c0ae9133321d5c9680319ec",
+    "first_replay_counts_and_gaps": {
+      "Accel:0": {
+        "count": 156,
+        "sequence_gaps": 161,
+        "reordered": 0,
+        "nonfinite": 0
+      },
+      "Fisheye:1": {
+        "count": 151,
+        "sequence_gaps": 0,
+        "reordered": 0,
+        "nonfinite": 0
+      },
+      "Fisheye:2": {
+        "count": 151,
+        "sequence_gaps": 0,
+        "reordered": 0,
+        "nonfinite": 0
+      },
+      "Gyro:0": {
+        "count": 559,
+        "sequence_gaps": 449,
+        "reordered": 0,
+        "nonfinite": 0
+      },
+      "Pose:0": {
+        "count": 513,
+        "sequence_gaps": 397,
+        "reordered": 0,
+        "nonfinite": 0
+      }
+    },
+    "comparison": "Three SDK-bag runs retained pose/IMU gaps. Queue already256; warning-level logging did not remove them. No further unchanged recorder retry."
+  },
+  "buffered_record": {
+    "status": "PASS_WINDOWS_REFERENCE",
+    "gap_free_observation": true,
+    "bytes": 203520000,
+    "streams": {
+      "stream.accel:0": {
+        "count": 322,
+        "observed_sensor_hz": 64.20437329593496,
+        "nonfinite": 0,
+        "reordered": 0,
+        "sequence_gaps": 0
+      },
+      "stream.gyro:0": {
+        "count": 1002,
+        "observed_sensor_hz": 200.22400146111264,
+        "nonfinite": 0,
+        "reordered": 0,
+        "sequence_gaps": 0
+      },
+      "stream.fisheye:1": {
+        "count": 150,
+        "observed_sensor_hz": 29.938490369243702,
+        "nonfinite": 0,
+        "reordered": 0,
+        "sequence_gaps": 0
+      },
+      "stream.fisheye:2": {
+        "count": 150,
+        "observed_sensor_hz": 29.938490369243702,
+        "nonfinite": 0,
+        "reordered": 0,
+        "sequence_gaps": 0
+      },
+      "stream.pose:0": {
+        "count": 904,
+        "observed_sensor_hz": 200.22781015070106,
+        "nonfinite": 0,
+        "reordered": 0,
+        "sequence_gaps": 0
+      }
+    },
+    "raw_manifest_sha256": "e06c47d63bc0e402b402fd65a1771c2cb0cbb7957414d5bc8b36356f4eb1b741",
+    "neutral_manifest_sha256": "62c3acb7c52bea845e2e3acf04e2fc4e78f18b6c63ca3f6eb5cb8c4becc95ce5",
+    "stereo_pairs": 150,
+    "aligned_poses": 135,
+    "limits": "At most5seconds/256MiB in RAM, then private disk writes. Initial pose warmup has no aligned pose. No spatial ground truth.",
+    "wsl_processing": {
+      "schema": 1,
+      "frames": 150,
+      "profile": "edge",
+      "config": {
+        "disparities": 32,
+        "max_points": 512,
+        "max_nodes": 20000,
+        "resolution": 0.12
+      },
+      "policy": "none",
+      "image_size": [
+        424,
+        400
+      ],
+      "checks": 0,
+      "backend": "opencv-sgbm-cpu/native-depth-cpu + octomap-cpu",
+      "calibration_hash": "5b603e3a8dde8b311d1d8244c6e9fddc7ad4f893a862528f861029f271252a0f",
+      "processing_median_ms": 37.49469249669346,
+      "processing_p95_ms": 43.21055835025618,
+      "mean_valid_fraction": 0.1282109669811321,
+      "integrated_frames": 135,
+      "occupied_cells_exported": 914,
+      "gui_ms": 0.0,
+      "gui_bytes": 0,
+      "sensor_to_output_latency": "NOT_MEASURED; clocks not synchronized",
+      "processing_plus_resize_median_ms": 37.714305999543285
+    },
+    "calibration_serialization_agreement": {
+      "status": "PASS",
+      "max_abs_difference": 5.960464477539063e-08,
+      "meaning": "SDK bag vs buffered API values; not calibration accuracy"
+    }
+  },
+  "legacy_wsl_replay": {
+    "status": "PASS",
+    "cycles": 3,
+    "fix": "0006-playback-reopen-deduplicate.patch; prior counts grew1x,2x,3x"
+  },
+  "modern_wsl_replay": {
+    "status": "PASS",
+    "sdk": "2.58.4",
+    "cycles": 1,
+    "limit": "Unmodified2.58.4 recorded input only; no direct T265 backend"
+  },
+  "processing": {
+    "desktop": {
+      "frames": 151,
+      "profile": "desktop",
+      "backend": "opencv-sgbm-cpu/native-depth-cpu + octomap-cpu",
+      "processing_median_ms": 157.94776099937735,
+      "processing_p95_ms": 188.3428590008407,
+      "mean_valid_fraction": 0.13985249671998,
+      "occupied_cells_exported": 2489,
+      "integrated_frames": 134,
+      "gui_ms": 972.4641279972275,
+      "gui_bytes": 13250660,
+      "image_size": [
+        848,
+        800
+      ],
+      "processing_plus_resize_median_ms": 157.94776099937735
+    },
+    "edge-half": {
+      "frames": 151,
+      "profile": "edge",
+      "backend": "opencv-sgbm-cpu/native-depth-cpu + octomap-cpu",
+      "processing_median_ms": 37.28208700340474,
+      "processing_p95_ms": 42.55263700179057,
+      "mean_valid_fraction": 0.13644574690740968,
+      "occupied_cells_exported": 889,
+      "integrated_frames": 134,
+      "gui_ms": 340.20072400016943,
+      "gui_bytes": 6729034,
+      "image_size": [
+        424,
+        400
+      ],
+      "processing_plus_resize_median_ms": 37.48764299234608
+    }
+  },
+  "viewer": {
+    "window_created": true,
+    "clean_exit": true,
+    "human_visual_confirmation": "PASS_LEFT_RIGHT_POSE_TRAJECTORY",
+    "warning": "Upstream fixed-filename udev check does not recognize installed T265-only rule; live node access remains unverified"
+  },
+  "processing_limits": "Single sequential whole-recording run, decode/export excluded. Resolution and map budgets both changed; no equal-quality or real-time sensor latency claim.",
+  "post_stream_WSL_attach": {
+    "status": "BLOCKED",
+    "error": "Device in error state",
+    "runtime_after_windows_capture": "present",
+    "after_attach": "boot present/runtime absent",
+    "comparison_count": 1,
+    "changes": "Normal previously approved attach after verified Windows streaming; no force/driver/reboot changes",
+    "evidence": "private/diagnostics/attach-after-windows-stream.txt"
+  }
+}

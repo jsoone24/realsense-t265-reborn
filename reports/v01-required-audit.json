@@ -1,0 +1,513 @@
+{
+  "schema": 2,
+  "created_utc": "2026-10-03T14:56:50.545811+00:00",
+  "base_commit": "private-revision-50",
+  "status": "PASS_V01_DEFINED_REQUIRED_GATES",
+  "full_v01_complete": true,
+  "goal_status": "required_validation_complete_publication_pending",
+  "original_goal_unmodified": true,
+  "coordination": {
+    "lead": "Hardware/Nano/SDK lifecycle, integration/regression/final docs and existing private GitHub publication only",
+    "research": "Two completed independent cached-data rounds; no hardware or new download; fixed negative result retained",
+    "platform": "Own worktree; packaging/ROS/DDS reviewed; new fixed-current two-independent-build qualification completed without source or hardware changes"
+  },
+  "gates": {
+    "M0": "PASS_SCOPED_ENVIRONMENT_PROVENANCE",
+    "M1": "PASS_BOUNDED_WSL_LIVE_VIEWER_RECORDING",
+    "M2": "PASS_SELECTED_MODERN_HOST_BACKEND_ORIGINAL_FUNCTIONS_MATRIX_AND_DEFINED_PROTOCOLS",
+    "M3": "PASS_NEUTRAL_API_GEOMETRY_DEPTH_RECORDING",
+    "M4": "PASS_RECORDED_HEADLESS_MAP_GUI_EXPORT",
+    "M5": "PASS_ACTUAL_NANO_LIVE_AND_CURRENT_SAME_RECORDING_FUNCTION_COVERAGE_LATENCY_RSS",
+    "R0-R3": "COMPLETE_INITIAL_NEGATIVE_OR_CONDITIONAL_STUDIES",
+    "H0": "COMPLETE_FEASIBILITY_UNSUITABLE_ON_CURRENT_EVIDENCE"
+  },
+  "latest_checks": {
+    "wsl_product_tests": {
+      "count": 90,
+      "skips": 0,
+      "source_scope": "private-revision-54 source, unchanged in closeout",
+      "status": "PASS_PREVIOUSLY_VALIDATED_NO_DUPLICATE_RUN"
+    },
+    "nano": {
+      "count": 37,
+      "skips": 0,
+      "status": "PASS_ACTUAL_ARM64_SOFTWARE_INPUT",
+      "new_camera_trial": false
+    },
+    "ros_calibrated_dds": {
+      "counts": {
+        "depth": 3,
+        "camera_info": 3,
+        "metadata": 3,
+        "clock": 3
+      },
+      "status": "PASS_LOCALHOST_CALIBRATED_DDS",
+      "new_live_clock_tf": "NOT_TESTED"
+    },
+    "latest_changed_package_payload": {
+      "status": "PASS_SAME_HOST_INDEPENDENT_CURRENT_BUILD",
+      "qualified_source_commit": "private-revision-52",
+      "source_input_count": 20,
+      "payload_file_count": 21,
+      "deb_bytes": 123732,
+      "deb_sha256": "354154ed750f4737d59fc6667df116021fca0ecf2ca20c2672df9c06d8f543de",
+      "native_sha256": "35a8b28445e0d7664eb78a821a4e8370be49869827225bd1c67256b6e720f21a",
+      "worker_seconds": 11.749861854994379,
+      "lead_seconds": 11.378601561002142,
+      "both_ctest_and_extracted_consumers": "PASS",
+      "scope": "Distinct fresh build/stage/extract paths; same host/toolchain/dependencies/fixed commit and epoch",
+      "historical_literal_byte_mismatch": "PRESERVED_DIFFERENT_PROVENANCE_INPUT",
+      "no_head_chasing": "Qualified artifact remains pinned to private-revision-52 after report-only commits"
+    },
+    "current_full_nano_pipeline": {
+      "report": "reports/current-pipeline-desktop-nano.json",
+      "status": "PASS",
+      "same_input_pairs": 32,
+      "profiles": 2,
+      "repeats_each": 3,
+      "matched_checks": 118,
+      "whole_neutral_rss_kib": {
+        "wsl": 212448,
+        "nano": 210144
+      },
+      "new_camera_trial": false
+    }
+  },
+  "remaining_required_claim": {
+    "state": "NONE_IDENTIFIED_AFTER_EXPLICIT_REQUIREMENT_AND_RAW_EVIDENCE_AUDIT",
+    "unimplemented_named_mandatory_function": null,
+    "stronger_unqualified_all_scene_kernel_parity": "NOT_ESTABLISHED",
+    "direct_live_encoder_robot": "NOT_TESTED; unavailable user equipment, public actual-encoder physical-firmware protocol complete",
+    "frozen_public_wheel": "SCENE-DEPENDENT; not universally improved",
+    "automatic_coldboot_physical_cable_test": "NOT_TESTED; existing tested virtual reattach/SDK reset fresh-enumeration/live recovery are the supported bounded reconnect evidence",
+    "original_objective_or_plan_changed": false
+  },
+  "not_new_required_gates": [
+    "Broad absolute depth/map accuracy",
+    "Whole long soak",
+    "Native desktop camera without available hardware",
+    "Nano local GUI",
+    "Full Noble Nano boot",
+    "Robot-specific live ROS clock/TF",
+    "RL",
+    "Public release/license selection"
+  ],
+  "research_outcome": {
+    "initial_r0_r3": "Completed; negative natural GT labels and compute-budget results retained",
+    "vo": "Exploratory pose-free visual estimate is a correlated same-image witness; integrity NOT_ESTABLISHED.",
+    "synthetic_gate": "Original3mm FAIL; oracle controls diagnose fractional-render/LK candidate only, not real accuracy."
+  },
+  "worker_budgets": {
+    "research_initial": "Reported20min→approximately22min OVERRUN retained",
+    "research_followup": "493.99s/600s within deadline",
+    "platform_dds": {
+      "seconds_limit": 300,
+      "reported_elapsed_seconds": 335,
+      "state": "OVERRUN_REPORTED",
+      "started_utc": "2026-10-03T14:36:20Z",
+      "committed_utc": "2026-10-03T14:41:55Z"
+    },
+    "platform_current_repro": {
+      "seconds_limit": 600,
+      "elapsed_to_report_seconds": 548.687497,
+      "reported_commit_utc": "2026-10-04T00:21:34+09:00",
+      "state": "WITHIN_DEADLINE",
+      "source_or_hardware_changes": false,
+      "worker_commit": "private-revision-51"
+    },
+    "latest_audit_pair": {
+      "seconds_limit_each": 600,
+      "state": "OVERRUN_INTERRUPTED_NOT_SUCCESS",
+      "platform_commit": null,
+      "research_commit": null,
+      "platform_uncommitted_report": "Reviewed by Lead against21 original artifact hashes and32 selected raw checks; imported report-only",
+      "research_report": "Not returned; partial messages are not final evidence"
+    }
+  },
+  "failure_provenance": [
+    "Original1GiB full ROS-suite allocation failure retained;2GiB90test pass separate",
+    "Original3mm synthetic quality FAIL unchanged",
+    "Wheel original/replacement INVALID/timeout captures unchanged",
+    "Nano cleanup wrapper KeyError before action retained; actual control close/socket absence verified",
+    "Owned SSH master shell exit1 retained",
+    "Historical literal deb mismatch retained: measured sources match, embedded source_head differs; no normalization or retry changes that result"
+  ],
+  "next_actions": [
+    "Lead finish diff/provenance review and commit/push to the existing private repository; then mark defined goal complete.",
+    "Future optional work must have a new concrete hypothesis/protocol: held-out natural failures/independent truth/long soak/direct robot encoder/live ROS TF/native desktop hardware/public licensing.",
+    "Do not rerun frozen wheel pilots, chase documentation HEAD builds, tune thresholds to pass or start unsupported RL."
+  ],
+  "evidence": {
+    "M0": [
+      {
+        "path": "docs/environment.md",
+        "sha256": "c4088e6d9794517160a32f0f1efa7edda69c30ce72d7814bc58c4a74866804cb",
+        "revision_scope": "Unchanged local artifact"
+      },
+      {
+        "path": "docs/compatibility.md",
+        "sha256": "082be8caa35a00c0a815d48abbb5709932d7c23e721feb54cddfa590ab73d7d6",
+        "revision_scope": "Unchanged local artifact"
+      }
+    ],
+    "M1": [
+      {
+        "path": "reports/wsl-live-recording.json",
+        "sha256": "0b8bfebc4d5fcef55f805fd06cfd607dd0873029140e5cdb98bfd81acac398c1",
+        "revision_scope": "Unchanged local artifact"
+      },
+      {
+        "path": "reports/wsl-winusb-transport.json",
+        "sha256": "768fcd7ce6fc7c9572d7c8168389a84faa65036e9f4c50e8542c4eeb972fd607",
+        "revision_scope": "Unchanged local artifact"
+      },
+      {
+        "path": "reports/windows-reference.json",
+        "sha256": "0473e32ad9bd2a6a1d76b738d7ec61234cc8b511ba6c7b506f126270542304d0",
+        "revision_scope": "Unchanged local artifact"
+      }
+    ],
+    "M2": [
+      {
+        "path": "docs/feature-matrix.md",
+        "sha256": "912636e6591ee298e07372fa9f2d0dc216e2f9c025be539af502aff208c502cb",
+        "git_revision": "private-revision-50"
+      },
+      {
+        "path": "reports/openloris-wheel-series.json",
+        "sha256": "e56ecf9ca06e8c0d15c2fcd4719c249ad4aeb1adf39b80cd1c49a779ef2823bb",
+        "revision_scope": "Unchanged local artifact"
+      },
+      {
+        "path": "reports/native-handle-lifecycle.json",
+        "sha256": "dad88e3db4dc9cedf34aa89cbad5fbb0c0ded55e6fc1891d3000ce0c015c92dd",
+        "revision_scope": "Unchanged local artifact"
+      },
+      {
+        "path": "reports/nano-relocalization.json",
+        "sha256": "b1a03619d9d37bea2b5adedaa9e2c1f9e771262255198021a154c171a536601d",
+        "revision_scope": "Unchanged local artifact"
+      },
+      {
+        "path": "reports/sdk-source-session.json",
+        "sha256": "9525c521fff700229b3d6bc2f8edaa90ffc9c24d76fbec8ce4bfd49825d1f387",
+        "revision_scope": "Unchanged local artifact"
+      },
+      {
+        "path": "reports/nano-sdk-session-entry.json",
+        "sha256": "17932db5e50b948d031cbb27d728f5c56c6af04297285e88bd0cfb81e4d53aa4",
+        "revision_scope": "Unchanged local artifact"
+      }
+    ],
+    "M3": [
+      {
+        "path": "reports/openloris-depth-reference.json",
+        "sha256": "a2cf81d8d8753baadc1b6103764a272c11ac080e36fa74301c91bfa4c8053ee2",
+        "revision_scope": "Unchanged local artifact"
+      },
+      {
+        "path": "reports/forward-view-desktop-nano.json",
+        "sha256": "8a160ebbc19dba1713885d56f7d103b28e40bc9a9702750587c65bf9972f391b",
+        "revision_scope": "Unchanged local artifact"
+      }
+    ],
+    "M4": [
+      {
+        "path": "reports/trajectory-epochs.md",
+        "sha256": "702ad036f87bf67516921a6cec7f660bbdccc7b1fb81d26036d23107cd940d23",
+        "revision_scope": "Unchanged local artifact"
+      },
+      {
+        "path": "docs/api.md",
+        "sha256": "b987f6c60a21d56f3056cd4c7013c496de58ae7388fb3b5399ed14152d060fa9",
+        "revision_scope": "Unchanged local artifact"
+      }
+    ],
+    "M5": [
+      {
+        "path": "reports/desktop-nano-real-recording.md",
+        "sha256": "2498cf13c4ca5839eee721b0510893c070ab19961a8fc16a3eb9f1ab74506a87",
+        "revision_scope": "Unchanged local artifact"
+      },
+      {
+        "path": "reports/nano-live.md",
+        "sha256": "015fa47475b7a004a75d16b0deedad3c375e8f6eda56e9d17f4658ddb03be341",
+        "revision_scope": "Unchanged local artifact"
+      },
+      {
+        "path": "reports/forward-view-desktop-nano.json",
+        "sha256": "8a160ebbc19dba1713885d56f7d103b28e40bc9a9702750587c65bf9972f391b",
+        "revision_scope": "Unchanged local artifact"
+      },
+      {
+        "path": "reports/nano-sdk-session-entry.json",
+        "sha256": "17932db5e50b948d031cbb27d728f5c56c6af04297285e88bd0cfb81e4d53aa4",
+        "revision_scope": "Unchanged local artifact"
+      }
+    ],
+    "R0-R3": [
+      {
+        "path": "reports/openloris-long-compute-budget.json",
+        "sha256": "f413aebb6d0043bd8916dfbe2724a10b69eb6e0b3518a3896e479df3a6959389",
+        "revision_scope": "Unchanged local artifact"
+      },
+      {
+        "path": "reports/research-integrity.json",
+        "sha256": "069c8a683511440edd0425f4173d8b36901d46b5d0eb36333796c94a3e9b3760",
+        "revision_scope": "Unchanged local artifact"
+      },
+      {
+        "path": "reports/research-synthetic-diagnosis.json",
+        "sha256": "b5711364010fca47b1edafb5668f54a31cdb0eef01de78b663b49be2ddfca718",
+        "revision_scope": "Unchanged local artifact"
+      }
+    ],
+    "H0": [
+      {
+        "path": "docs/windows-hello-feasibility.md",
+        "sha256": "8fd018aa7b208b8971637136fe41827d5ad1e852912e046a54e8a83bca56be29",
+        "revision_scope": "Unchanged local artifact"
+      }
+    ],
+    "platform": [
+      {
+        "path": "reports/parallel-integration.json",
+        "sha256": "d073e06df55b7c1020a38ffeef4d1b0c2acf4dd512317cb93bae24a04238dcf4",
+        "revision_scope": "Unchanged local artifact"
+      },
+      {
+        "path": "reports/parallel-followup.json",
+        "sha256": "439bb0cf4463cdd87185f3267d8230132c95384407a2b33ac24f820aeb50e310",
+        "revision_scope": "Unchanged local artifact"
+      },
+      {
+        "path": "reports/ros-calibrated-dds.json",
+        "sha256": "029c0944025a4b639f787810f697ec750e625908cc64cd80524471b9fa2ca4b8",
+        "revision_scope": "Unchanged local artifact"
+      },
+      {
+        "path": "reports/platform-current-repro.json",
+        "sha256": "199ff37dd898db341e3885c0f630fc8df82b0887a104b132cb2a1fda6db97b63",
+        "revision_scope": "Unchanged local artifact"
+      }
+    ],
+    "current_pipeline": [
+      {
+        "path": "reports/current-pipeline-desktop-nano.json",
+        "sha256": "1c766b5ef267c3b3b97d6f795e5ab56c9aaf5b3e8aec744040ea241daeff52e8",
+        "revision_scope": "Unchanged local artifact"
+      }
+    ],
+    "latest_lead_audit": [
+      {
+        "path": "private/core-audit/current-pipeline-20261004/lead-raw-audit.json",
+        "sha256": "3f0111e2619f9d221752ff129b252c377c225e4394ce802f798a4299f8a68eae",
+        "revision_scope": "Unchanged local artifact"
+      },
+      {
+        "path": "private/core-audit/current-pipeline-20261004/lead-research-audit.json",
+        "sha256": "d53fd0b8afe4ac1d1eb50c7926fa48aea568880b4d35b2eed8c6b330cfce7e9a",
+        "revision_scope": "Unchanged local artifact"
+      },
+      {
+        "path": "private/core-audit/current-pipeline-20261004/worker-budget-interruption.json",
+        "sha256": "bb9320b8cafdc087d6e0bf72eff1db533a2d14864efe7caca469e165b1d6d63d",
+        "revision_scope": "Unchanged local artifact"
+      }
+    ]
+  },
+  "updated_utc": "2026-10-03T17:30:59.646117+00:00",
+  "goal_turn_classification": {
+    "current_turn": "PROGRESS_TO_DEFINED_REQUIRED_VALIDATION_COMPLETE: current full Nano/RSS gap measured and clause audit reconciled",
+    "completion_pending": "Review final diff and publish authorized commit; update goal only after successful reconciliation",
+    "blocked_threshold_applied": false
+  },
+  "historical_audit": {
+    "revision": "private-revision-50",
+    "path": "private/core-audit/current-pipeline-20261004/prior-v01-audit-45445.json",
+    "sha256": "9c491a6d7310eea5bb383d0308cdbb9617f627d94699792af4637f8005bcd9ab",
+    "status": "REQUIRED_SCOPE_AUDITED_NOT_FULL_V01_COMPLETE",
+    "correction": "Prior broad full-parity residual named Office5 inconclusive/Office6 invalid, absent robot and optional soak; it identified no missing mandatory API. Those trials/limits stay unchanged. Current corrected full Nano pipeline/RSS gap was separately measured, not inferred from old geometry."
+  },
+  "lead_required_clause_audit": [
+    {
+      "id": "M0",
+      "clause": "PLAN M0: actual environment/source commands, pinned candidate and access limits",
+      "status": "PASS",
+      "evidence": [
+        "docs/environment.md",
+        "docs/compatibility.md",
+        "reports/m0-m1-build.md",
+        "dependencies.lock.json"
+      ]
+    },
+    {
+      "id": "M1-build-live-repeat-viewer-record",
+      "clause": "PLAN M1: five real streams, short statistics, repeated start/stop, actual Viewer display and replay",
+      "status": "PASS",
+      "evidence": [
+        "reports/wsl-winusb-transport.json",
+        "reports/wsl-live-recording.json"
+      ],
+      "scope": "WSLg human live and recorded image/pose confirmation; three short cycles, exact204.5MB SDK recording/replay; not long soak"
+    },
+    {
+      "id": "M2-original-function-preservation",
+      "clause": "SPEC4 and PLAN M2: named original APIs and per-feature hardware level",
+      "status": "PASS",
+      "evidence": [
+        "docs/feature-matrix.md",
+        "reports/platform-required-audit.json",
+        "reports/nano-relocalization.json",
+        "reports/nano-firmware-loopback.json",
+        "reports/openloris-wheel-series.json",
+        "private/core-audit/current-pipeline-20261004/lead-raw-audit.json"
+      ],
+      "scope": "Map/static APIs, pose/motion/cal/time/loopback, relocalization epochs, actual wheel send/new pose influence and recovery. Absent robot and negative/invalid scenes remain explicit."
+    },
+    {
+      "id": "M2-modern-host-implementation",
+      "clause": "SPEC5: compare forward-port and maintained independent backend, implement selected modern-host path",
+      "status": "PASS",
+      "evidence": [
+        "docs/adr-002-modern-host-backend.md",
+        "docs/compatibility.md",
+        "reports/wsl-live-recording.json"
+      ],
+      "scope": "Maintained2.50/GCC13/Python3.12 backend plus isolated2.58.4 exact recording replay; not unmodified2.58 live T265 discovery"
+    },
+    {
+      "id": "M2-cpp-python-abi-pins-packaging",
+      "clause": "PLAN M2: C++/Python examples, ABI conflict prevention, pinned reproducible install, patch/adapter",
+      "status": "PASS",
+      "evidence": [
+        "docs/api.md",
+        "docs/platform-packaging.md",
+        "reports/platform-current-repro.json"
+      ],
+      "scope": "Qualified fixedprivate-revision-52,20 sources/21 payloads, two genuinely independent same-host fresh builds and extracted consumers; external dependencies explicit"
+    },
+    {
+      "id": "M2-selected-ros-jazzy",
+      "clause": "SPEC4: selected ROS2/Jazzy adapter",
+      "status": "PASS",
+      "evidence": [
+        "docs/ros2-jazzy.md",
+        "reports/ros-calibrated-dds.json",
+        "private/diagnostics/ros-roundtrip.json"
+      ],
+      "scope": "Two-process replay pose/depth/clock/meta plus calibrated Image/CameraInfo; no live clock/robot TF/Nano ROS claim"
+    },
+    {
+      "id": "M3-input-api-geometry-depth-invalid",
+      "clause": "PLAN M3: device/recording/synthetic same API, geometry/time/rectification/depth baseline and invalid tests, nonblocking pose intake",
+      "status": "PASS",
+      "evidence": [
+        "docs/api.md",
+        "reports/openloris-depth-reference.json",
+        "reports/parallel-followup.json",
+        "reports/nano-sdk-session-entry.json",
+        "reports/current-pipeline-desktop-nano.json"
+      ],
+      "scope": "Public shared processing implementation, centered90degree repair,90WSL/37Nano software tests, owned session fixtures, invalid depth/clock contracts; D435 is a sensor reference not depth truth"
+    },
+    {
+      "id": "M4-reproducible-map-gui-api",
+      "clause": "PLAN M4: recorded trajectory/depth/map, replacement example, exports/headless, GUI cost separate",
+      "status": "PASS",
+      "evidence": [
+        "examples/replay.py",
+        "examples/custom_depth.py",
+        "reports/trajectory-epochs.md",
+        "private/diagnostics/gui-final-summary.json",
+        "private/gui-verified/summary.json",
+        "private/core-audit/current-pipeline-20261004/lead-research-audit.json"
+      ],
+      "scope": "30-frame recorded synthetic basic GUI/exports111mapcells, browser-render proof and epoch repair; current full public-input map/exports separately tested"
+    },
+    {
+      "id": "M5-actual-nano-edge-comparison-live",
+      "clause": "PLAN M5: actual same recording function/quality/latency/memory, live T265, on-device versus remote distinction",
+      "status": "PASS",
+      "evidence": [
+        "docs/nano-integration.md",
+        "reports/nano-live.json",
+        "reports/nano-gpu-geometry.json",
+        "reports/desktop-nano-real-recording.json",
+        "reports/forward-view-desktop-nano.json",
+        "reports/current-pipeline-desktop-nano.json"
+      ],
+      "scope": "Original Tegra210/Noble userspace on stock BSP; local live60pair record/map/limited checking, CPU and optional GPU Z conversion; current32pair full CPU comparison with measured RSS. GUI off-device; no full Noble boot, whole stereo GPU, power or30fps claim"
+    },
+    {
+      "id": "R0",
+      "clause": "PLAN R0: prior research, hypothesis, fixed evaluation protocol and data/truth conditions",
+      "status": "COMPLETE",
+      "evidence": [
+        "docs/research.md",
+        "experiments/openloris_long_budget_config.json",
+        "reports/openloris-long-compute-budget.json"
+      ]
+    },
+    {
+      "id": "R1",
+      "clause": "PLAN R1: minimum geometry residual implementation and synthetic/recorded tests, explicit truth availability",
+      "status": "COMPLETE_NEGATIVE_AND_CONDITIONAL",
+      "evidence": [
+        "reports/research-pilot.md",
+        "reports/openloris-geometric-pilot.json",
+        "reports/openloris-depth-reference.json"
+      ],
+      "scope": "Injected jump detection versus missed drift; independent OptiTrack labels; no global depth/map truth claim"
+    },
+    {
+      "id": "R2",
+      "clause": "PLAN R2: none/fixed/rule/always baselines and fair cost comparison",
+      "status": "COMPLETE_NEGATIVE",
+      "evidence": [
+        "reports/openloris-long-compute-budget.json",
+        "private/core-audit/current-pipeline-20261004/lead-research-audit.json"
+      ],
+      "scope": "Two long runs40 inclusive-budget comparisons,1770 checks; one overrun invalid and three GT gaps unlabelled; failure retained"
+    },
+    {
+      "id": "R3",
+      "clause": "PLAN R3: H1-H3 support/refutation/insufficiency, failures and continued-research decision",
+      "status": "COMPLETE_NEGATIVE_OR_INSUFFICIENT",
+      "evidence": [
+        "reports/openloris-long-compute-budget.json",
+        "reports/research-integrity.json",
+        "reports/research-synthetic-diagnosis.json"
+      ],
+      "scope": "No repeatable natural-error detection/selection advantage. Correlated stereo VO not validated integrity. Fixed3mm FAIL remains; RL not justified"
+    },
+    {
+      "id": "H0",
+      "clause": "SPEC9 and PLAN H0: official Windows Hello feasibility verdict and sources only",
+      "status": "COMPLETE_UNSUITABLE_ON_CURRENT_EVIDENCE",
+      "evidence": [
+        "docs/windows-hello-feasibility.md"
+      ],
+      "scope": "No unlock/security modification"
+    },
+    {
+      "id": "common-provenance-issues-clean-exit",
+      "clause": "SPEC9: reproduction/tests/pins/provenance-license inventory/known issues/clean shutdown and recovery",
+      "status": "PASS_DEFINED_PATHS",
+      "evidence": [
+        "docs/reproduce.md",
+        "THIRD_PARTY_NOTICES.md",
+        "dependencies.lock.json",
+        "dependencies-ros.lock.json",
+        "docs/known-issues.md",
+        "reports/native-handle-lifecycle.json",
+        "reports/sdk-source-session.json",
+        "reports/nano-sdk-session-entry.json",
+        "reports/current-pipeline-desktop-nano.json"
+      ],
+      "scope": "Controlled native pending-frame/GIL repair plus independent5s physical recovery; SourceSession ownership. Historical INVALID/137 and wrapper1 retained; long reliability and public-license decision are optional/unqualified"
+    }
+  ],
+  "remaining_required_work": [],
+  "evidence_revision_rule": "Earlier evidence entry hashes refer to their immutable base revision if a status document is updated; raw measurements are unchanged. Worker audit snapshot isprivate-revision-50, not the new status commit."
+}

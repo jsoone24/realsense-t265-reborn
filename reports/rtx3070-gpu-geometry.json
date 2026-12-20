@@ -1,0 +1,77 @@
+{
+  "status": "PASS_GPU_GEOMETRY_ONLY",
+  "runtime": {
+    "backend": "cuda-driver-depth",
+    "device": "NVIDIA GeForce RTX 3070",
+    "driver_api": 13040,
+    "compute_capability": [
+      8,
+      6
+    ],
+    "device_buffer_bytes": 5427200,
+    "cubin_sha256": "85d8cf55d24f7fa0b0144b68130bb8a7cc6ac3277983f4f2754adcabe624c3ff",
+    "initialization_ms": 326.2981040024897
+  },
+  "cases": [
+    {
+      "shape": [
+        128,
+        192
+      ],
+      "measured_repeats": 30,
+      "cpu_median_ms": 0.05950400009169243,
+      "gpu_copy_inclusive_median_ms": 0.22121450092527084,
+      "gpu_p95_ms": 0.47534855220874295,
+      "stage_medians_ms": {
+        "prepare_h2d": 0.02032099655480124,
+        "launch_sync": 0.12640750355785713,
+        "d2h": 0.07116700362530537,
+        "total": 0.22121450092527084
+      },
+      "max_abs_z_error_m": 0.0
+    },
+    {
+      "shape": [
+        800,
+        848
+      ],
+      "measured_repeats": 30,
+      "cpu_median_ms": 1.707303999864962,
+      "gpu_copy_inclusive_median_ms": 1.3143629985279404,
+      "gpu_p95_ms": 2.6215544054139173,
+      "stage_medians_ms": {
+        "prepare_h2d": 0.3717145009431988,
+        "launch_sync": 0.3267745014454704,
+        "d2h": 0.4953485040459782,
+        "total": 1.3143629985279404
+      },
+      "max_abs_z_error_m": 0.0
+    }
+  ],
+  "pipeline": {
+    "schema": 1,
+    "frames": 30,
+    "profile": "edge",
+    "config": {
+      "disparities": 32,
+      "max_points": 512,
+      "max_nodes": 20000,
+      "resolution": 0.12
+    },
+    "policy": "none",
+    "checks": 0,
+    "backend": "opencv-sgbm-cpu/cuda-driver-depth + octomap-cpu",
+    "calibration_hash": "62690f122f75e68700769f31dcdb9ce676e79f078ed188e3563909c9ec4dd89c",
+    "processing_median_ms": 5.222043502726592,
+    "processing_p95_ms": 6.361398698936681,
+    "mean_valid_fraction": 0.7135416666666669,
+    "integrated_frames": 30,
+    "occupied_cells_exported": 111,
+    "gui_ms": 0.0,
+    "gui_bytes": 0,
+    "sensor_to_output_latency": "NOT_MEASURED; clocks not synchronized"
+  },
+  "limits": "Stereo, validation masks and OctoMap stay on CPU. No CUDA runtime upgrade or power saving claim.",
+  "evidence_class": "WSL_RTX3070",
+  "raw_directory": "private/cuda-rtx3070"
+}

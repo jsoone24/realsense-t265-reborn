@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "status": "PASS_SOURCE_SESSION_OWNERSHIP",
+  "base_commit": "private-revision-57",
+  "scope": "WSL actual SDK software bag; no physical camera/Nano/reset/calibration",
+  "before": {
+    "scope": "SDK synthetic software bag only; no live camera or calibration/reset",
+    "bag_sha256": "cc5e6664c6dae89b0a892465c60735d87c0b81627f090879f5bf648fb301fe38",
+    "sdk_source_sha256": "e0610d89893ee9a4966b11edf270cc4b70e2b80b9b805c7962e1387efadd88a8",
+    "first_frames": 12,
+    "reuse_frames": 0,
+    "reuse_rejected": false,
+    "native_owners_released": true,
+    "status": "FAIL_SILENT_EMPTY_REUSE"
+  },
+  "after": {
+    "status": "PASS_SOFTWARE_BAG_ENTRY_OWNERSHIP",
+    "first_frames": 12,
+    "fresh_sessions_frames": [
+      12,
+      12
+    ],
+    "active_nested_entry_rejected_before_owner_replacement": true,
+    "closed_entry_rejected": true,
+    "native_owners_released": true,
+    "bag_sha256": "cc5e6664c6dae89b0a892465c60735d87c0b81627f090879f5bf648fb301fe38",
+    "camera_opened": false,
+    "calibration_write": false,
+    "sdk_reset": false
+  },
+  "source_sha256": "72f5fd49849efc66775188b022d0d1390251128c505f7e14fe278ca8a8f37ac0",
+  "unit_before": "2FAIL preserved",
+  "validation": {
+    "status": "PASS_SOURCE_SESSION_OWNERSHIP",
+    "cases": [
+      {
+        "name": "unit-after",
+        "command": [
+          "prlimit",
+          "--as=1073741824",
+          "--",
+          "timeout",
+          "--kill-after=2s",
+          "30s",
+          "bash",
+          "scripts/python_legacy.sh",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-p",
+          "test_sdk_entry.py",
+          "-v"
+        ],
+        "exit": 0,
+        "wall_s": 0.1313146470056381
+      },
+      {
+        "name": "native-software-after",
+        "command": [
+          "prlimit",
+          "--as=1073741824",
+          "--",
+          "timeout",
+          "--kill-after=2s",
+          "30s",
+          "bash",
+          "scripts/python_legacy.sh",
+          "-B",
+          "tests/check_sdk_source_entry.py",
+          "build/tools/synthetic.bag",
+          "<project>/private/core-audit/source-entry-20261003/native-after-result.json"
+        ],
+        "exit": 0,
+        "wall_s": 0.48253379100060556
+      },
+      {
+        "name": "product-unit-after",
+        "command": [
+          "prlimit",
+          "--as=1073741824",
+          "--",
+          "timeout",
+          "--kill-after=2s",
+          "30s",
+          "bash",
+          "scripts/python_legacy.sh",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-v"
+        ],
+        "exit": 0,
+        "wall_s": 0.849523044002126
+      }
+    ],
+    "sdk_source_sha256": "72f5fd49849efc66775188b022d0d1390251128c505f7e14fe278ca8a8f37ac0",
+    "camera_opened": false,
+    "sdk_reset": false,
+    "calibration_write": false
+  },
+  "core_tests": 86,
+  "core_skips": 0,
+  "cleanup_order_unchanged": true,
+  "contract": "One entry attempt per instance; fresh source for next session, close idempotent",
+  "private_evidence_root": "private/core-audit/source-entry-20261003",
+  "limitations": [
+    "No new physical/Nano claim",
+    "Native SDK/TM2 code unchanged",
+    "Direct native sensor start/stop unchanged"
+  ]
+}

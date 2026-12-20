@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "date_kst": "2026-10-04",
+  "status": "PASS_EXISTING_REAL_RECORDING_LOCAL_GUI",
+  "source_revision": "private-revision-49",
+  "scope": "Visual replay only; v0.1 code and verdicts unchanged",
+  "existing_recording": "private/openloris-geometric/long-total-budget/office1-7-neutral",
+  "existing_manifest_sha256": "3b216d15bff9c12064700a9ceadca133cf762cfa2a4dd50ef77f786b654511a6",
+  "existing_physical_pose_case": "Office1-7 raw-1; actual T265 firmware loopback capture",
+  "firmware_capture_result_sha256": "0c90bda828688cfeceaee070882968d71fef9b653b60aba70001df504b84396d",
+  "firmware_pose_case_sha256": "a4963175aaf995db5db63cc418f0cf726de26e73967358423377a3d9a8b02853",
+  "new_hardware_access": false,
+  "new_dataset_download_bytes": 0,
+  "new_recording_conversion": false,
+  "host_slam": false,
+  "pose_estimation": "Previously captured physical T265 firmware pose",
+  "processing": "Current corrected forward 90-degree SGBM/native depth + OctoMap, unchanged",
+  "actual_stereo_pairs": 169,
+  "actual_images": 338,
+  "sensor_time_range_s": [
+    0.8026251790000001,
+    34.401153087000004
+  ],
+  "sensor_time_span_s": 33.598527908,
+  "source_sampling": "Existing neutral recording, every sixth original raw fisheye pair (~5 Hz)",
+  "input_image_size": [
+    848,
+    800
+  ],
+  "processing_image_size": [
+    424,
+    400
+  ],
+  "profile": "desktop",
+  "config": {
+    "disparities": 32,
+    "max_points": 2048,
+    "max_nodes": 100000,
+    "resolution": 0.08
+  },
+  "backend": "opencv-sgbm-cpu/native-depth-cpu + octomap-cpu",
+  "policy": "none",
+  "mean_depth_valid_fraction": 0.7632042676119236,
+  "last_depth_valid_fraction": 0.7455365566037736,
+  "map_integrated_frames": 163,
+  "occupied_cells_exported": 7395,
+  "capacity_resets": 6,
+  "final_retained_submap_integrated_frames": 10,
+  "final_retained_submap_time_range_s": [
+    32.601325988,
+    34.401153087000004
+  ],
+  "pose_epochs": {
+    "0": 169
+  },
+  "cloud_points_displayed": 31629,
+  "cloud_stride": 2,
+  "html": "private/openloris-visual/office1-7-20261004/424x400/replay.html",
+  "html_bytes": 11130738,
+  "html_sha256": "03ec5f24f391bb54c97d27e725c67da235c6025051d36056a30ed60758cb5575",
+  "source_sha256": {
+    "src/t265_reborn/depth.py": "02f301b37854b8a44accda3e77ef94cb0ac4cadb6e9af0a700229bb0679d199b",
+    "src/t265_reborn/geometry.py": "3b5c097652a0d44b7cfc00e4c61d83f05c5d8467742da7193ea44c9fe8e6a81e",
+    "src/t265_reborn/mapping.py": "152a6540c962b8f7984170fe0a1d51ab9cfe3be7a63ef147caebaf5fc74c33fa",
+    "src/t265_reborn/pipeline.py": "83868437771b543d9486ad1ea3397b08079f3784d85279b359452b386a93a009",
+    "src/t265_reborn/recording.py": "e24b3dac84d5f46d1d07dcc6a597e2afe7057cfe4013e954706bbea21f7bffff",
+    "src/t265_reborn/sources.py": "0f0bec7c312362164386520d2e447290ea73df953fff3905d1a0420cbfe9439a",
+    "src/t265_reborn/viewer.py": "e102aaf01f269daea12d7c130f1a9a5f974cea273d94f8f8925e945b294815e6"
+  },
+  "processing_elapsed_s": 10.974349394993624,
+  "processing_max_rss_kib": 203376,
+  "processing_timeout_s": 240,
+  "address_space_limit_bytes": 2147483648,
+  "browser": {
+    "status": "PASS_LOCAL_BROWSER_RENDER",
+    "engine": "Existing Windows Edge headless; separate local profile",
+    "version": "154.0.4258.53",
+    "js_errors": [],
+    "external_resource_requests": [],
+    "heatmaps_rendered": 4,
+    "live_3d_canvases": 2,
+    "map_points": 7395,
+    "trajectory_points": 169,
+    "cloud_points": 31629,
+    "numerical_pixel_checks": [
+      {
+        "css_rect": [
+          48,
+          861,
+          799,
+          433
+        ],
+        "crop_shape": [
+          433,
+          799,
+          3
+        ],
+        "colored_pixels": 20768,
+        "pixel_stddev": 32.29093705513841
+      },
+      {
+        "css_rect": [
+          932,
+          861,
+          358,
+          433
+        ],
+        "crop_shape": [
+          433,
+          358,
+          3
+        ],
+        "colored_pixels": 19116,
+        "pixel_stddev": 47.84830000475446
+      }
+    ],
+    "elapsed_s": 3.7173674,
+    "screenshot_sha256": "c53de8b6019c59779214147b9365f9d34bbfdbce57e808d99f94503aa0982221",
+    "human_visual_confirmation": "NOT_CLAIMED"
+  },
+  "private_evidence_root": "private/openloris-visual/office1-7-20261004",
+  "limits": [
+    "Map capacity reset semantics are unchanged; final cells belong to the last retained submap, not all 169 frames.",
+    "Full same-epoch trajectory is retained; invalid depths remain NaN; no pose epoch transition in this input.",
+    "Images/cloud are the final actual frame; this static offline GUI is not time-indexed video playback.",
+    "D435 known sensor agreement is not absolute depth, mapping or SLAM truth.",
+    "No new depth accuracy evaluation or hardware trial; GUI display is distinct from accuracy."
+  ],
+  "preserved_browser_setup_failures": [
+    "Initial writing wrapper had a nested here-string parse error.",
+    "Running the generated PS1 directly from UNC was denied by current RemoteSigned policy; no browser launched.",
+    "Same locally authored script copied to the allowed Windows workspace ran under the unchanged policy. No policy or Zone checks disabled."
+  ]
+}

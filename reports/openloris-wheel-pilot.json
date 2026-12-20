@@ -1,0 +1,2099 @@
+{
+  "schema_version": 1,
+  "evidence_utc_date": "2026-10-02",
+  "report_kst_date": "2026-10-03",
+  "scope": "One public6s Office1-1 window through actual Nano/T265 firmware; aggregate metrics only",
+  "target": {
+    "actual_original_nano": true,
+    "sdk": "2.50.0 compatibility patches0001-0010",
+    "python": "3.12.3",
+    "userspace": "isolated Ubuntu24.04",
+    "kernel": "4.9.337 stock L4T32.7.6",
+    "backend": "physical T265 vendor firmware; host paced raw/wheel on Nano CPU",
+    "physical_encoder_rig": "NOT_TESTED; unavailable"
+  },
+  "data": {
+    "dataset": "OpenLORIS-Scene Office1-1 first6s",
+    "mirror_revision": "cbc03108723d08322b23d0338680bffa9404cce9",
+    "selected_chunks": 333,
+    "download_bytes": 141223677,
+    "raw_eye_frames_each": 180,
+    "gyro_samples": 1197,
+    "accel_samples": 375,
+    "encoder_samples": 120,
+    "independent_mocap_samples": 1440,
+    "raw_bag_bytes": 245891052,
+    "raw_bag_sha256": "017054d07f40ff685e593d93465cbe7839c125a51e9aebcd6c470dae475b83a7",
+    "public_input_archive_sha256": "b0ed30b13ecaaae7ea172fb785c2e0bba5b92cebb573b2f1d2fc318f0ee62590",
+    "recorded_pose_input": false,
+    "whole_upstream_lfs_hash_verified": false,
+    "groundtruth": "Official Office OptiTrack; not T265 pose",
+    "wheel_covariance": "All-zero source values unknown; weights are declared, not measured"
+  },
+  "status": {
+    "data_suitability": "PASS",
+    "host_raw_integrity": "PASS",
+    "volatile_calibration_and_final_recovery": "PASS in completed trials; timeout8 main cleanup unconfirmed, independent recovery/readback PASS",
+    "actual_encoder_firmware_comparison": "PASS_CAPTURE_AND_GT_METRICS",
+    "predeclared_actual_encoder_effect_gate": "FAIL_NOT_ESTABLISHED",
+    "general_accuracy_gain": "NOT_ESTABLISHED",
+    "synthetic_control": "Large response observed; NOT_ESTABLISHED by same conservative repeat gate",
+    "intermittent_raw_capture_reliability": "FAIL evidence preserved; no demonstrated root cause or long-run fix"
+  },
+  "limits": {
+    "remote_seconds": 120,
+    "memory_bytes": 1073741824,
+    "normal_runtime_resets_per_complete_isolated_trial": 4,
+    "eeprom_flash_os_root_changes": false
+  },
+  "wheel_velocity_gt_audit": {
+    "associated_samples": 119,
+    "input_samples": 120,
+    "differentiation_half_window_s": 0.025,
+    "clock_association": "Original ROS header timestamps; GT interpolation gap<=25ms",
+    "velocity_frame": "base_link; independent GT rotations map body into gt_map",
+    "residual_mean_xyz_mps": [
+      -0.008723836504585462,
+      -0.0034975619792648447,
+      0.0016233240966418668
+    ],
+    "residual_rmse_xyz_mps": [
+      0.034304523808400184,
+      0.00662376093494907,
+      0.003700870277823847
+    ],
+    "residual_vector_rmse_mps": 0.03513361643010484,
+    "residual_vector_max_mps": 0.11185486066548479,
+    "forward_pearson_correlation": 0.9787133043846505,
+    "wheel_max_abs_forward_mps": 0.339861124754,
+    "gt_max_abs_forward_mps": 0.349168484684395,
+    "gt_lateral_vertical_rmse_mps": [
+      0.00662376093494907,
+      0.003700870277823847
+    ],
+    "pure_wheel_covariance": "NOT_ESTIMATED: residual also contains mocap/differentiation/calibration/clock errors",
+    "groundtruth_sent_to_firmware": false,
+    "status": "PASS_OFFLINE_AUDIT",
+    "source_artifact_sha256": {
+      "wheel": "93408faf345cc55c6fccbd1e5cc3ca25186b569365855f2b3220c87fa00a5c46",
+      "groundtruth": "6c2211646a700b5b1899be1e21fee8bf85ae52700835d0f9d32854f5dea76a1e",
+      "events": "9b086268173a24be9eacd6b2553c8c579ac5acd84267a2c204e29e785cae2474"
+    }
+  },
+  "trials": [
+    {
+      "trial": "trial-1",
+      "controller_status": "FAIL_REAL_FW",
+      "comparison_kind": "actual_encoder",
+      "wheel_variance": 0.004445126050420168,
+      "reset_between_arms": false,
+      "remote_exit_code": 1,
+      "source_sha256": {
+        "src/t265_reborn/__init__.py": "972b5da035a23cae0738962b9d17222cc083f30debe7f60a86a5db10a6748226",
+        "src/t265_reborn/cuda_depth.py": "f7d0288489233fd81cb76788ec82205dbd947ed048ce046a8347e89730fcb082",
+        "src/t265_reborn/depth.py": "bfb68b1c6f8a29d17121e78f25e90b5d561bc9ce4cac18e3eddd9c9fd1815c26",
+        "src/t265_reborn/geometry.py": "ff055cc0e7fcf2924736bccf047ac9643b9bf464b94136d749a22b312c72fd70",
+        "src/t265_reborn/mapping.py": "152a6540c962b8f7984170fe0a1d51ab9cfe3be7a63ef147caebaf5fc74c33fa",
+        "src/t265_reborn/model.py": "1d9493ec5c3ffe1f74f2d54aaca0957472418dad5976b91211c0397f5001bc21",
+        "src/t265_reborn/pipeline.py": "c42cec0c355fd5bfa8f325b8a24c7e06e197d31ad39f94bced2533f79616e5c6",
+        "src/t265_reborn/recording.py": "4afdc1426a5d347b87cb7421e0dec6b00ec77317d342f71530ab42d2f86fa376",
+        "src/t265_reborn/ros.py": "2ce17e71cfe8451bc8968a3eecdc1c238ddf7d394ffa1f026f6050a45a75902a",
+        "src/t265_reborn/sdk.py": "d74888b615d2d3c74a95209fb2bb33e5869fb05620da765595b7ff29b7012675",
+        "src/t265_reborn/sources.py": "0f0bec7c312362164386520d2e447290ea73df953fff3905d1a0420cbfe9439a",
+        "src/t265_reborn/verification.py": "da6eb059d2210bff67b6e594adabb450dd514c70326246eb1a02afbb162a1715",
+        "src/t265_reborn/viewer.py": "e102aaf01f269daea12d7c130f1a9a5f974cea273d94f8f8925e945b294815e6",
+        "src/t265_reborn/wheel.py": "f041cfd0c1554b4f172edb078cb1c88601a6f991f018ebf9a516ffc674add652",
+        "tools/openloris_sdk_bag.py": "c9c17400236e6e5918472b9be31bc5aa7393b9c43346937a0e5f0f8343af70fc",
+        "tools/wheel_fusion_metrics.py": "a08f7bf4e94082795e28f56ffdf8894d11a18fb918f5dd0dcc3fdb8981eb2d4e",
+        "tools/t265_wheel_loopback.py": "44f1fa0eacdb61bc7eae93d4c08c1c3f70e2fe2d1ad6518c800cd197dee4cdab"
+      },
+      "runtime_reset_count": null,
+      "calibration_restored_in_main_report": true,
+      "options_restored_in_main_report": true,
+      "independent_factory_calibration_readback": true,
+      "main_result_present": true,
+      "main_status": "FAIL_RESTORE",
+      "source_calibration_readback": "PASS",
+      "case_summaries": [],
+      "evaluation": null,
+      "interpretation": "Option parent disabled before dependent setter; no capture. Main cleanup reported an option error; physical calibration and independent readback passed."
+    },
+    {
+      "trial": "trial-2",
+      "controller_status": "FAIL_REAL_FW",
+      "comparison_kind": "actual_encoder",
+      "wheel_variance": 0.004445126050420168,
+      "reset_between_arms": false,
+      "remote_exit_code": 1,
+      "source_sha256": {
+        "src/t265_reborn/__init__.py": "972b5da035a23cae0738962b9d17222cc083f30debe7f60a86a5db10a6748226",
+        "src/t265_reborn/cuda_depth.py": "f7d0288489233fd81cb76788ec82205dbd947ed048ce046a8347e89730fcb082",
+        "src/t265_reborn/depth.py": "bfb68b1c6f8a29d17121e78f25e90b5d561bc9ce4cac18e3eddd9c9fd1815c26",
+        "src/t265_reborn/geometry.py": "ff055cc0e7fcf2924736bccf047ac9643b9bf464b94136d749a22b312c72fd70",
+        "src/t265_reborn/mapping.py": "152a6540c962b8f7984170fe0a1d51ab9cfe3be7a63ef147caebaf5fc74c33fa",
+        "src/t265_reborn/model.py": "1d9493ec5c3ffe1f74f2d54aaca0957472418dad5976b91211c0397f5001bc21",
+        "src/t265_reborn/pipeline.py": "c42cec0c355fd5bfa8f325b8a24c7e06e197d31ad39f94bced2533f79616e5c6",
+        "src/t265_reborn/recording.py": "4afdc1426a5d347b87cb7421e0dec6b00ec77317d342f71530ab42d2f86fa376",
+        "src/t265_reborn/ros.py": "2ce17e71cfe8451bc8968a3eecdc1c238ddf7d394ffa1f026f6050a45a75902a",
+        "src/t265_reborn/sdk.py": "7cb0ecb4300568771b7736b0782186e11eb9d92fc2ac32b84607453ddc4be445",
+        "src/t265_reborn/sources.py": "0f0bec7c312362164386520d2e447290ea73df953fff3905d1a0420cbfe9439a",
+        "src/t265_reborn/verification.py": "da6eb059d2210bff67b6e594adabb450dd514c70326246eb1a02afbb162a1715",
+        "src/t265_reborn/viewer.py": "e102aaf01f269daea12d7c130f1a9a5f974cea273d94f8f8925e945b294815e6",
+        "src/t265_reborn/wheel.py": "f041cfd0c1554b4f172edb078cb1c88601a6f991f018ebf9a516ffc674add652",
+        "tools/openloris_sdk_bag.py": "c9c17400236e6e5918472b9be31bc5aa7393b9c43346937a0e5f0f8343af70fc",
+        "tools/wheel_fusion_metrics.py": "a08f7bf4e94082795e28f56ffdf8894d11a18fb918f5dd0dcc3fdb8981eb2d4e",
+        "tools/t265_wheel_loopback.py": "1a0205c4565bdffd39406e546037fa788cc337a97d3987e0a148a544b0cc56be"
+      },
+      "runtime_reset_count": null,
+      "calibration_restored_in_main_report": true,
+      "options_restored_in_main_report": true,
+      "independent_factory_calibration_readback": true,
+      "main_result_present": true,
+      "main_status": "FAIL",
+      "source_calibration_readback": "PASS",
+      "case_summaries": [],
+      "evaluation": null,
+      "interpretation": "Dependent getter unavailable after mapping disabled; no capture; calibration/options restored."
+    },
+    {
+      "trial": "trial-3",
+      "controller_status": "MEASURED_REAL_FW",
+      "comparison_kind": "actual_encoder",
+      "wheel_variance": 0.004445126050420168,
+      "reset_between_arms": false,
+      "remote_exit_code": 0,
+      "source_sha256": {
+        "src/t265_reborn/__init__.py": "972b5da035a23cae0738962b9d17222cc083f30debe7f60a86a5db10a6748226",
+        "src/t265_reborn/cuda_depth.py": "f7d0288489233fd81cb76788ec82205dbd947ed048ce046a8347e89730fcb082",
+        "src/t265_reborn/depth.py": "bfb68b1c6f8a29d17121e78f25e90b5d561bc9ce4cac18e3eddd9c9fd1815c26",
+        "src/t265_reborn/geometry.py": "ff055cc0e7fcf2924736bccf047ac9643b9bf464b94136d749a22b312c72fd70",
+        "src/t265_reborn/mapping.py": "152a6540c962b8f7984170fe0a1d51ab9cfe3be7a63ef147caebaf5fc74c33fa",
+        "src/t265_reborn/model.py": "1d9493ec5c3ffe1f74f2d54aaca0957472418dad5976b91211c0397f5001bc21",
+        "src/t265_reborn/pipeline.py": "c42cec0c355fd5bfa8f325b8a24c7e06e197d31ad39f94bced2533f79616e5c6",
+        "src/t265_reborn/recording.py": "4afdc1426a5d347b87cb7421e0dec6b00ec77317d342f71530ab42d2f86fa376",
+        "src/t265_reborn/ros.py": "2ce17e71cfe8451bc8968a3eecdc1c238ddf7d394ffa1f026f6050a45a75902a",
+        "src/t265_reborn/sdk.py": "7cb0ecb4300568771b7736b0782186e11eb9d92fc2ac32b84607453ddc4be445",
+        "src/t265_reborn/sources.py": "0f0bec7c312362164386520d2e447290ea73df953fff3905d1a0420cbfe9439a",
+        "src/t265_reborn/verification.py": "da6eb059d2210bff67b6e594adabb450dd514c70326246eb1a02afbb162a1715",
+        "src/t265_reborn/viewer.py": "e102aaf01f269daea12d7c130f1a9a5f974cea273d94f8f8925e945b294815e6",
+        "src/t265_reborn/wheel.py": "f041cfd0c1554b4f172edb078cb1c88601a6f991f018ebf9a516ffc674add652",
+        "tools/openloris_sdk_bag.py": "c9c17400236e6e5918472b9be31bc5aa7393b9c43346937a0e5f0f8343af70fc",
+        "tools/wheel_fusion_metrics.py": "a08f7bf4e94082795e28f56ffdf8894d11a18fb918f5dd0dcc3fdb8981eb2d4e",
+        "tools/t265_wheel_loopback.py": "e705ca104b81b95d52393f16076b32fe6db0d2b43594968d8f1138d1a33032d2"
+      },
+      "runtime_reset_count": null,
+      "calibration_restored_in_main_report": true,
+      "options_restored_in_main_report": true,
+      "independent_factory_calibration_readback": true,
+      "main_result_present": true,
+      "main_status": "CAPTURED_COMPARISON",
+      "source_calibration_readback": "PASS",
+      "case_summaries": [
+        {
+          "label": "raw-1",
+          "status": "PASS_CAPTURE",
+          "counts": {
+            "accel:0": 375,
+            "gyro:0": 1197,
+            "fisheye:1": 180,
+            "fisheye:2": 180,
+            "pose:0": 1103
+          },
+          "raw_echo_matches": true,
+          "raw_echo_sha256": {
+            "fisheye:1": "e0984bc3b1e75855430f30749e5592a4156c545b4d13264a79fe2d474ae62b4d",
+            "fisheye:2": "c6729ea79c0060c6a34d0f3ab3783c53a4ef09d642246396bf2132d88a7a548e",
+            "gyro:0": "83287199f3afcc44774fde6626a5524c28eeb84accca279f2de24f66e402ffb8",
+            "accel:0": "3e5c23ec2ee85841c50dd915a44e23eeecac217bc43f89cfe2fc2e0e212fa366"
+          },
+          "raw_clock_origin_spread_ms": 0.150634765625,
+          "wheel_samples_expected": 0,
+          "wheel_lateness_p95_ms": null,
+          "wheel_lateness_max_ms": null,
+          "wheel_usb_completion_lateness_p95_ms": null,
+          "wheel_usb_completion_lateness_max_ms": null,
+          "wheel_usb_call_p95_ms": null,
+          "wheel_usb_call_max_ms": null
+        },
+        {
+          "label": "wheel-1",
+          "status": "PASS_CAPTURE",
+          "counts": {
+            "accel:0": 375,
+            "gyro:0": 1197,
+            "fisheye:1": 180,
+            "fisheye:2": 180,
+            "pose:0": 1103
+          },
+          "raw_echo_matches": true,
+          "raw_echo_sha256": {
+            "fisheye:1": "e0984bc3b1e75855430f30749e5592a4156c545b4d13264a79fe2d474ae62b4d",
+            "fisheye:2": "c6729ea79c0060c6a34d0f3ab3783c53a4ef09d642246396bf2132d88a7a548e",
+            "gyro:0": "83287199f3afcc44774fde6626a5524c28eeb84accca279f2de24f66e402ffb8",
+            "accel:0": "3e5c23ec2ee85841c50dd915a44e23eeecac217bc43f89cfe2fc2e0e212fa366"
+          },
+          "raw_clock_origin_spread_ms": 0.19189453125,
+          "wheel_samples_expected": 120,
+          "wheel_lateness_p95_ms": 0.5789046037534717,
+          "wheel_lateness_max_ms": 0.7359340015682392,
+          "wheel_usb_completion_lateness_p95_ms": null,
+          "wheel_usb_completion_lateness_max_ms": null,
+          "wheel_usb_call_p95_ms": null,
+          "wheel_usb_call_max_ms": null
+        },
+        {
+          "label": "raw-2",
+          "status": "PASS_CAPTURE",
+          "counts": {
+            "accel:0": 375,
+            "gyro:0": 1197,
+            "fisheye:1": 180,
+            "fisheye:2": 180,
+            "pose:0": 1103
+          },
+          "raw_echo_matches": true,
+          "raw_echo_sha256": {
+            "fisheye:1": "e0984bc3b1e75855430f30749e5592a4156c545b4d13264a79fe2d474ae62b4d",
+            "fisheye:2": "c6729ea79c0060c6a34d0f3ab3783c53a4ef09d642246396bf2132d88a7a548e",
+            "gyro:0": "83287199f3afcc44774fde6626a5524c28eeb84accca279f2de24f66e402ffb8",
+            "accel:0": "3e5c23ec2ee85841c50dd915a44e23eeecac217bc43f89cfe2fc2e0e212fa366"
+          },
+          "raw_clock_origin_spread_ms": 0.22021484375,
+          "wheel_samples_expected": 0,
+          "wheel_lateness_p95_ms": null,
+          "wheel_lateness_max_ms": null,
+          "wheel_usb_completion_lateness_p95_ms": null,
+          "wheel_usb_completion_lateness_max_ms": null,
+          "wheel_usb_call_p95_ms": null,
+          "wheel_usb_call_max_ms": null
+        },
+        {
+          "label": "wheel-2",
+          "status": "PASS_CAPTURE",
+          "counts": {
+            "accel:0": 375,
+            "gyro:0": 1197,
+            "fisheye:1": 180,
+            "fisheye:2": 180,
+            "pose:0": 1102
+          },
+          "raw_echo_matches": true,
+          "raw_echo_sha256": {
+            "fisheye:1": "e0984bc3b1e75855430f30749e5592a4156c545b4d13264a79fe2d474ae62b4d",
+            "fisheye:2": "c6729ea79c0060c6a34d0f3ab3783c53a4ef09d642246396bf2132d88a7a548e",
+            "gyro:0": "83287199f3afcc44774fde6626a5524c28eeb84accca279f2de24f66e402ffb8",
+            "accel:0": "3e5c23ec2ee85841c50dd915a44e23eeecac217bc43f89cfe2fc2e0e212fa366"
+          },
+          "raw_clock_origin_spread_ms": 0.186279296875,
+          "wheel_samples_expected": 120,
+          "wheel_lateness_p95_ms": 0.4750044510728912,
+          "wheel_lateness_max_ms": 0.8111450006254017,
+          "wheel_usb_completion_lateness_p95_ms": null,
+          "wheel_usb_completion_lateness_max_ms": null,
+          "wheel_usb_call_p95_ms": null,
+          "wheel_usb_call_max_ms": null
+        }
+      ],
+      "evaluation": {
+        "groundtruth": "Official Office OptiTrack mocap; gt_map -> base_link transformed to the chosen pose gauge",
+        "common_grid_hz": 50,
+        "common_poses": 263,
+        "common_interval_s": [
+          0.75106494140625,
+          5.991064941406255
+        ],
+        "confidence_filter": "Vendor category>=2; not calibrated uncertainty",
+        "warmup_excluded_s": 0.75,
+        "gt_metrics": {
+          "raw-1": {
+            "associated_poses": 263,
+            "span_s": 5.240000000000005,
+            "ate_rmse_m": 0.017776593498961712,
+            "ate_max_m": 0.03505117562145894,
+            "alignment": "SE3 translation/rotation; no scale fit",
+            "first_pose_alignment_ate_rmse_m": 0.02898266878896348,
+            "alignment_singular_values": [
+              28.11095039748884,
+              0.15086654214545914,
+              1.696639779244729e-05
+            ],
+            "rpe_delta_s": 1.0,
+            "rpe_pairs": 213,
+            "rpe_translation_rmse_m": 0.014552486021876561,
+            "rpe_rotation_rmse_deg": 0.36002287102326286,
+            "maximum_association_gap_s": 0.025
+          },
+          "wheel-1": {
+            "associated_poses": 263,
+            "span_s": 5.240000000000005,
+            "ate_rmse_m": 0.3008578524444073,
+            "ate_max_m": 0.5366151543247613,
+            "alignment": "SE3 translation/rotation; no scale fit",
+            "first_pose_alignment_ate_rmse_m": 0.45390142893185814,
+            "alignment_singular_values": [
+              1.527244401886151,
+              0.00798149451476498,
+              2.0845158248902342e-07
+            ],
+            "rpe_delta_s": 1.0,
+            "rpe_pairs": 213,
+            "rpe_translation_rmse_m": 0.20435665196380562,
+            "rpe_rotation_rmse_deg": 0.4893135007644683,
+            "maximum_association_gap_s": 0.025
+          },
+          "raw-2": {
+            "associated_poses": 263,
+            "span_s": 5.240000000000005,
+            "ate_rmse_m": 0.29894895695261325,
+            "ate_max_m": 0.5332760619435415,
+            "alignment": "SE3 translation/rotation; no scale fit",
+            "first_pose_alignment_ate_rmse_m": 0.4510844875456221,
+            "alignment_singular_values": [
+              1.6866981783074624,
+              0.008754556736084383,
+              1.718771192805691e-07
+            ],
+            "rpe_delta_s": 1.0,
+            "rpe_pairs": 213,
+            "rpe_translation_rmse_m": 0.20307481573069266,
+            "rpe_rotation_rmse_deg": 0.49369479397827454,
+            "maximum_association_gap_s": 0.025
+          },
+          "wheel-2": {
+            "associated_poses": 263,
+            "span_s": 5.240000000000005,
+            "ate_rmse_m": 0.2991917891085829,
+            "ate_max_m": 0.533724843105224,
+            "alignment": "SE3 translation/rotation; no scale fit",
+            "first_pose_alignment_ate_rmse_m": 0.45141778347234807,
+            "alignment_singular_values": [
+              1.666096021265239,
+              0.008955889967706118,
+              7.509974144298702e-07
+            ],
+            "rpe_delta_s": 1.0,
+            "rpe_pairs": 213,
+            "rpe_translation_rmse_m": 0.20324096073050912,
+            "rpe_rotation_rmse_deg": 0.5042141360632122,
+            "maximum_association_gap_s": 0.025
+          }
+        },
+        "raw_wheel_differences": {
+          "raw_vs_wheel_1": {
+            "associated_poses": 263,
+            "span_s": 5.240000000000005,
+            "ate_rmse_m": 0.3184268388849439,
+            "ate_max_m": 0.5712058519195917,
+            "alignment": "SE3 translation/rotation; no scale fit",
+            "first_pose_alignment_ate_rmse_m": 0.4808858523648729,
+            "alignment_singular_values": [
+              1.6119052758172308,
+              0.008551227476696566,
+              9.73094312467795e-07
+            ],
+            "rpe_delta_s": 1.0,
+            "rpe_pairs": 213,
+            "rpe_translation_rmse_m": 0.2165431421001515,
+            "rpe_rotation_rmse_deg": 0.40945984291331095,
+            "maximum_association_gap_s": 0.025
+          },
+          "raw_vs_wheel_2": {
+            "associated_poses": 263,
+            "span_s": 5.240000000000005,
+            "ate_rmse_m": 0.000279203081601112,
+            "ate_max_m": 0.0007840868738940613,
+            "alignment": "SE3 translation/rotation; no scale fit",
+            "first_pose_alignment_ate_rmse_m": 0.0003656916345205801,
+            "alignment_singular_values": [
+              0.10605209964674533,
+              0.0005628602465260785,
+              3.8928099980824784e-06
+            ],
+            "rpe_delta_s": 1.0,
+            "rpe_pairs": 213,
+            "rpe_translation_rmse_m": 0.0002545974197208579,
+            "rpe_rotation_rmse_deg": 0.06901338934168247,
+            "maximum_association_gap_s": 0.025
+          }
+        },
+        "raw_repeat_difference": {
+          "associated_poses": 263,
+          "span_s": 5.240000000000005,
+          "ate_rmse_m": 0.31651739439928867,
+          "ate_max_m": 0.5678672953410294,
+          "alignment": "SE3 translation/rotation; no scale fit",
+          "first_pose_alignment_ate_rmse_m": 0.47806859604418567,
+          "alignment_singular_values": [
+            1.7801719421985367,
+            0.009378392547772391,
+            1.903383884234501e-06
+          ],
+          "rpe_delta_s": 1.0,
+          "rpe_pairs": 213,
+          "rpe_translation_rmse_m": 0.21525776527773577,
+          "rpe_rotation_rmse_deg": 0.4315753355894571,
+          "maximum_association_gap_s": 0.025
+        },
+        "wheel_repeat_difference": {
+          "associated_poses": 263,
+          "span_s": 5.240000000000005,
+          "ate_rmse_m": 0.0016780810823305188,
+          "ate_max_m": 0.003012213803047883,
+          "alignment": "SE3 translation/rotation; no scale fit",
+          "first_pose_alignment_ate_rmse_m": 0.0024954117502346725,
+          "alignment_singular_values": [
+            0.09607896560295502,
+            0.0005126327208920066,
+            3.691575444277553e-06
+          ],
+          "rpe_delta_s": 1.0,
+          "rpe_pairs": 213,
+          "rpe_translation_rmse_m": 0.0011677561634920132,
+          "rpe_rotation_rmse_deg": 0.08982438925963498,
+          "maximum_association_gap_s": 0.025
+        },
+        "firmware_wheel_effect": "NOT_ESTABLISHED",
+        "effect_threshold_m": 1.434205788132557,
+        "effect_rule": "Before trial: each paired first-pose-aligned difference>max(1mm,3x maximum repeat difference); pilot heuristic, not a significance test",
+        "wheel_minus_raw_median_ate_rmse_m": 0.14166204555070763,
+        "wheel_minus_raw_median_rpe_translation_rmse_m": 0.09498515547087275,
+        "limitations": [
+          "One6s sequence and two repeats per arm do not establish general accuracy improvement",
+          "Wheel timestamp is paced against raw echo; SDK firmware timestamps wheel packets on receipt",
+          "Dataset extrinsic calibration uncertainty and temperature samples are not fully characterized"
+        ]
+      },
+      "interpretation": "Full captures/GT metrics without inter-arm resets; raw-after-wheel trajectory change leaves carryover/history confounded.",
+      "tracking_options_during_capture": {
+        "requested": {
+          "enable_map_preservation": false,
+          "enable_mapping": false,
+          "enable_relocalization": false,
+          "enable_pose_jumping": false,
+          "enable_dynamic_calibration": false
+        },
+        "readable": {
+          "enable_mapping": 0.0,
+          "enable_dynamic_calibration": 0.0
+        },
+        "unavailable_after_parent_change": [
+          "enable_map_preservation",
+          "enable_relocalization",
+          "enable_pose_jumping"
+        ]
+      },
+      "fresh_live_recovery": {
+        "status": "PASS",
+        "streams": {
+          "Accel:0": {
+            "count": 320,
+            "sequence_gaps": 0,
+            "reordered": 0,
+            "nonfinite": 0
+          },
+          "Fisheye:1": {
+            "count": 148,
+            "sequence_gaps": 0,
+            "reordered": 0,
+            "nonfinite": 0
+          },
+          "Fisheye:2": {
+            "count": 148,
+            "sequence_gaps": 0,
+            "reordered": 0,
+            "nonfinite": 0
+          },
+          "Gyro:0": {
+            "count": 997,
+            "sequence_gaps": 0,
+            "reordered": 0,
+            "nonfinite": 0
+          },
+          "Pose:0": {
+            "count": 892,
+            "sequence_gaps": 0,
+            "reordered": 0,
+            "nonfinite": 0
+          }
+        }
+      }
+    },
+    {
+      "trial": "trial-4",
+      "controller_status": "MEASURED_REAL_FW",
+      "comparison_kind": "actual_encoder",
+      "wheel_variance": 0.004445126050420168,
+      "reset_between_arms": true,
+      "remote_exit_code": 0,
+      "source_sha256": {
+        "src/t265_reborn/__init__.py": "972b5da035a23cae0738962b9d17222cc083f30debe7f60a86a5db10a6748226",
+        "src/t265_reborn/cuda_depth.py": "f7d0288489233fd81cb76788ec82205dbd947ed048ce046a8347e89730fcb082",
+        "src/t265_reborn/depth.py": "bfb68b1c6f8a29d17121e78f25e90b5d561bc9ce4cac18e3eddd9c9fd1815c26",
+        "src/t265_reborn/geometry.py": "ff055cc0e7fcf2924736bccf047ac9643b9bf464b94136d749a22b312c72fd70",
+        "src/t265_reborn/mapping.py": "152a6540c962b8f7984170fe0a1d51ab9cfe3be7a63ef147caebaf5fc74c33fa",
+        "src/t265_reborn/model.py": "1d9493ec5c3ffe1f74f2d54aaca0957472418dad5976b91211c0397f5001bc21",
+        "src/t265_reborn/pipeline.py": "c42cec0c355fd5bfa8f325b8a24c7e06e197d31ad39f94bced2533f79616e5c6",
+        "src/t265_reborn/recording.py": "4afdc1426a5d347b87cb7421e0dec6b00ec77317d342f71530ab42d2f86fa376",
+        "src/t265_reborn/ros.py": "2ce17e71cfe8451bc8968a3eecdc1c238ddf7d394ffa1f026f6050a45a75902a",
+        "src/t265_reborn/sdk.py": "7cb0ecb4300568771b7736b0782186e11eb9d92fc2ac32b84607453ddc4be445",
+        "src/t265_reborn/sources.py": "0f0bec7c312362164386520d2e447290ea73df953fff3905d1a0420cbfe9439a",
+        "src/t265_reborn/verification.py": "da6eb059d2210bff67b6e594adabb450dd514c70326246eb1a02afbb162a1715",
+        "src/t265_reborn/viewer.py": "e102aaf01f269daea12d7c130f1a9a5f974cea273d94f8f8925e945b294815e6",
+        "src/t265_reborn/wheel.py": "f041cfd0c1554b4f172edb078cb1c88601a6f991f018ebf9a516ffc674add652",
+        "tools/openloris_sdk_bag.py": "c9c17400236e6e5918472b9be31bc5aa7393b9c43346937a0e5f0f8343af70fc",
+        "tools/wheel_fusion_metrics.py": "a08f7bf4e94082795e28f56ffdf8894d11a18fb918f5dd0dcc3fdb8981eb2d4e",
+        "tools/t265_wheel_loopback.py": "0b24eebf02f3d5ab7ef48d437238979eb63911a7ca7b485c714ca0afa658f6d6"
+      },
+      "runtime_reset_count": 4,
+      "calibration_restored_in_main_report": true,
+      "options_restored_in_main_report": true,
+      "independent_factory_calibration_readback": true,
+      "main_result_present": true,
+      "main_status": "CAPTURED_COMPARISON",
+      "source_calibration_readback": "PASS",
+      "case_summaries": [
+        {
+          "label": "raw-1",
+          "status": "PASS_CAPTURE",
+          "counts": {
+            "accel:0": 375,
+            "gyro:0": 1197,
+            "fisheye:1": 180,
+            "fisheye:2": 180,
+            "pose:0": 1103
+          },
+          "raw_echo_matches": true,
+          "raw_echo_sha256": {
+            "fisheye:1": "e0984bc3b1e75855430f30749e5592a4156c545b4d13264a79fe2d474ae62b4d",
+            "fisheye:2": "c6729ea79c0060c6a34d0f3ab3783c53a4ef09d642246396bf2132d88a7a548e",
+            "gyro:0": "83287199f3afcc44774fde6626a5524c28eeb84accca279f2de24f66e402ffb8",
+            "accel:0": "3e5c23ec2ee85841c50dd915a44e23eeecac217bc43f89cfe2fc2e0e212fa366"
+          },
+          "raw_clock_origin_spread_ms": 0.11767578125,
+          "wheel_samples_expected": 0,
+          "wheel_lateness_p95_ms": null,
+          "wheel_lateness_max_ms": null,
+          "wheel_usb_completion_lateness_p95_ms": null,
+          "wheel_usb_completion_lateness_max_ms": null,
+          "wheel_usb_call_p95_ms": null,
+          "wheel_usb_call_max_ms": null
+        },
+        {
+          "label": "wheel-1",
+          "status": "PASS_CAPTURE",
+          "counts": {
+            "accel:0": 375,
+            "gyro:0": 1197,
+            "fisheye:1": 180,
+            "fisheye:2": 180,
+            "pose:0": 1099
+          },
+          "raw_echo_matches": true,
+          "raw_echo_sha256": {
+            "fisheye:1": "e0984bc3b1e75855430f30749e5592a4156c545b4d13264a79fe2d474ae62b4d",
+            "fisheye:2": "c6729ea79c0060c6a34d0f3ab3783c53a4ef09d642246396bf2132d88a7a548e",
+            "gyro:0": "83287199f3afcc44774fde6626a5524c28eeb84accca279f2de24f66e402ffb8",
+            "accel:0": "3e5c23ec2ee85841c50dd915a44e23eeecac217bc43f89cfe2fc2e0e212fa366"
+          },
+          "raw_clock_origin_spread_ms": 0.13916015625,
+          "wheel_samples_expected": 120,
+          "wheel_lateness_p95_ms": 0.5258370027149795,
+          "wheel_lateness_max_ms": 0.8058830062509514,
+          "wheel_usb_completion_lateness_p95_ms": 1.4990944546298124,
+          "wheel_usb_completion_lateness_max_ms": 2.25687499914784,
+          "wheel_usb_call_p95_ms": 1.3064532991847955,
+          "wheel_usb_call_max_ms": 2.0483299958868884
+        },
+        {
+          "label": "raw-2",
+          "status": "PASS_CAPTURE",
+          "counts": {
+            "accel:0": 375,
+            "gyro:0": 1197,
+            "fisheye:1": 180,
+            "fisheye:2": 180,
+            "pose:0": 1099
+          },
+          "raw_echo_matches": true,
+          "raw_echo_sha256": {
+            "fisheye:1": "e0984bc3b1e75855430f30749e5592a4156c545b4d13264a79fe2d474ae62b4d",
+            "fisheye:2": "c6729ea79c0060c6a34d0f3ab3783c53a4ef09d642246396bf2132d88a7a548e",
+            "gyro:0": "83287199f3afcc44774fde6626a5524c28eeb84accca279f2de24f66e402ffb8",
+            "accel:0": "3e5c23ec2ee85841c50dd915a44e23eeecac217bc43f89cfe2fc2e0e212fa366"
+          },
+          "raw_clock_origin_spread_ms": 0.16650390625,
+          "wheel_samples_expected": 0,
+          "wheel_lateness_p95_ms": null,
+          "wheel_lateness_max_ms": null,
+          "wheel_usb_completion_lateness_p95_ms": null,
+          "wheel_usb_completion_lateness_max_ms": null,
+          "wheel_usb_call_p95_ms": null,
+          "wheel_usb_call_max_ms": null
+        },
+        {
+          "label": "wheel-2",
+          "status": "PASS_CAPTURE",
+          "counts": {
+            "accel:0": 375,
+            "gyro:0": 1197,
+            "fisheye:1": 180,
+            "fisheye:2": 180,
+            "pose:0": 1098
+          },
+          "raw_echo_matches": true,
+          "raw_echo_sha256": {
+            "fisheye:1": "e0984bc3b1e75855430f30749e5592a4156c545b4d13264a79fe2d474ae62b4d",
+            "fisheye:2": "c6729ea79c0060c6a34d0f3ab3783c53a4ef09d642246396bf2132d88a7a548e",
+            "gyro:0": "83287199f3afcc44774fde6626a5524c28eeb84accca279f2de24f66e402ffb8",
+            "accel:0": "3e5c23ec2ee85841c50dd915a44e23eeecac217bc43f89cfe2fc2e0e212fa366"
+          },
+          "raw_clock_origin_spread_ms": 0.202880859375,
+          "wheel_samples_expected": 120,
+          "wheel_lateness_p95_ms": 0.3620959032559767,
+          "wheel_lateness_max_ms": 0.6032899982528761,
+          "wheel_usb_completion_lateness_p95_ms": 1.6055905485700348,
+          "wheel_usb_completion_lateness_max_ms": 2.7287330012768507,
+          "wheel_usb_call_p95_ms": 1.4394387533684494,
+          "wheel_usb_call_max_ms": 2.2350010040099733
+        }
+      ],
+      "evaluation": {
+        "groundtruth": "Official Office OptiTrack mocap; gt_map -> base_link transformed to the chosen pose gauge",
+        "common_grid_hz": 50,
+        "common_poses": 263,
+        "common_interval_s": [
+          0.75104638671875,
+          5.991046386718755
+        ],
+        "confidence_filter": "Vendor category>=2; not calibrated uncertainty",
+        "warmup_excluded_s": 0.75,
+        "gt_metrics": {
+          "raw-1": {
+            "associated_poses": 263,
+            "span_s": 5.240000000000005,
+            "ate_rmse_m": 0.017777845411844222,
+            "ate_max_m": 0.035056740000228584,
+            "alignment": "SE3 translation/rotation; no scale fit",
+            "first_pose_alignment_ate_rmse_m": 0.028996688380689993,
+            "alignment_singular_values": [
+              28.110877010514454,
+              0.15092845261029564,
+              1.6953101155241303e-05
+            ],
+            "rpe_delta_s": 1.0,
+            "rpe_pairs": 213,
+            "rpe_translation_rmse_m": 0.014554516602121016,
+            "rpe_rotation_rmse_deg": 0.359948601369863,
+            "maximum_association_gap_s": 0.025
+          },
+          "wheel-1": {
+            "associated_poses": 263,
+            "span_s": 5.240000000000005,
+            "ate_rmse_m": 0.01763140530316149,
+            "ate_max_m": 0.03481249795023769,
+            "alignment": "SE3 translation/rotation; no scale fit",
+            "first_pose_alignment_ate_rmse_m": 0.028843155852999007,
+            "alignment_singular_values": [
+              28.098484846594566,
+              0.150489569571496,
+              1.8945416770247575e-05
+            ],
+            "rpe_delta_s": 1.0,
+            "rpe_pairs": 213,
+            "rpe_translation_rmse_m": 0.014483490178711452,
+            "rpe_rotation_rmse_deg": 0.32404949370198266,
+            "maximum_association_gap_s": 0.025
+          },
+          "raw-2": {
+            "associated_poses": 263,
+            "span_s": 5.240000000000005,
+            "ate_rmse_m": 0.017779465801828105,
+            "ate_max_m": 0.035352730084444235,
+            "alignment": "SE3 translation/rotation; no scale fit",
+            "first_pose_alignment_ate_rmse_m": 0.029467979953036287,
+            "alignment_singular_values": [
+              28.110879277095716,
+              0.15055101761863623,
+              1.8094548232860994e-05
+            ],
+            "rpe_delta_s": 1.0,
+            "rpe_pairs": 213,
+            "rpe_translation_rmse_m": 0.01452590658117593,
+            "rpe_rotation_rmse_deg": 0.37549893908224036,
+            "maximum_association_gap_s": 0.025
+          },
+          "wheel-2": {
+            "associated_poses": 263,
+            "span_s": 5.240000000000005,
+            "ate_rmse_m": 0.017769395544071222,
+            "ate_max_m": 0.03502106719849847,
+            "alignment": "SE3 translation/rotation; no scale fit",
+            "first_pose_alignment_ate_rmse_m": 0.02903902644075802,
+            "alignment_singular_values": [
+              28.11085983313007,
+              0.15066792902598286,
+              1.7358418807235398e-05
+            ],
+            "rpe_delta_s": 1.0,
+            "rpe_pairs": 213,
+            "rpe_translation_rmse_m": 0.014558617358629233,
+            "rpe_rotation_rmse_deg": 0.357315939765374,
+            "maximum_association_gap_s": 0.025
+          }
+        },
+        "raw_wheel_differences": {
+          "raw_vs_wheel_1": {
+            "associated_poses": 263,
+            "span_s": 5.240000000000005,
+            "ate_rmse_m": 0.00033187013672354563,
+            "ate_max_m": 0.0011520337062384098,
+            "alignment": "SE3 translation/rotation; no scale fit",
+            "first_pose_alignment_ate_rmse_m": 0.0039982839248165125,
+            "alignment_singular_values": [
+              29.64454799359364,
+              0.161342003355054,
+              0.00012398287305686025
+            ],
+            "rpe_delta_s": 1.0,
+            "rpe_pairs": 213,
+            "rpe_translation_rmse_m": 0.00046534151689212234,
+            "rpe_rotation_rmse_deg": 0.08831529979403456,
+            "maximum_association_gap_s": 0.025
+          },
+          "raw_vs_wheel_2": {
+            "associated_poses": 263,
+            "span_s": 5.240000000000005,
+            "ate_rmse_m": 0.00025241161580513287,
+            "ate_max_m": 0.0011251480535179577,
+            "alignment": "SE3 translation/rotation; no scale fit",
+            "first_pose_alignment_ate_rmse_m": 0.0019899734685058855,
+            "alignment_singular_values": [
+              29.65760537649665,
+              0.16112288745381084,
+              0.00011950244046372017
+            ],
+            "rpe_delta_s": 1.0,
+            "rpe_pairs": 213,
+            "rpe_translation_rmse_m": 0.0003952510770375734,
+            "rpe_rotation_rmse_deg": 0.03094897091583538,
+            "maximum_association_gap_s": 0.025
+          }
+        },
+        "raw_repeat_difference": {
+          "associated_poses": 263,
+          "span_s": 5.240000000000005,
+          "ate_rmse_m": 0.00027654029801358715,
+          "ate_max_m": 0.0009417006545258658,
+          "alignment": "SE3 translation/rotation; no scale fit",
+          "first_pose_alignment_ate_rmse_m": 0.0019174250837857504,
+          "alignment_singular_values": [
+            29.657642816556848,
+            0.16140332642843644,
+            0.00011673932102952296
+          ],
+          "rpe_delta_s": 1.0,
+          "rpe_pairs": 213,
+          "rpe_translation_rmse_m": 0.0004410474626011115,
+          "rpe_rotation_rmse_deg": 0.02891976871310852,
+          "maximum_association_gap_s": 0.025
+        },
+        "wheel_repeat_difference": {
+          "associated_poses": 263,
+          "span_s": 5.240000000000005,
+          "ate_rmse_m": 0.0003051553595997184,
+          "ate_max_m": 0.0011913256847556543,
+          "alignment": "SE3 translation/rotation; no scale fit",
+          "first_pose_alignment_ate_rmse_m": 0.0038834579409639724,
+          "alignment_singular_values": [
+            29.64451077077638,
+            0.16106143991868105,
+            0.0001272127545209771
+          ],
+          "rpe_delta_s": 1.0,
+          "rpe_pairs": 213,
+          "rpe_translation_rmse_m": 0.0004102337594365535,
+          "rpe_rotation_rmse_deg": 0.08202822456137801,
+          "maximum_association_gap_s": 0.025
+        },
+        "firmware_wheel_effect": "NOT_ESTABLISHED",
+        "effect_threshold_m": 0.011650373822891916,
+        "effect_rule": "Before trial: each paired first-pose-aligned difference>max(1mm,3x maximum repeat difference); pilot heuristic, not a significance test",
+        "wheel_minus_raw_median_ate_rmse_m": -7.825518321980668e-05,
+        "wheel_minus_raw_median_rpe_translation_rmse_m": -1.915782297813237e-05,
+        "limitations": [
+          "One6s sequence and two repeats per arm do not establish general accuracy improvement",
+          "Wheel timestamp is paced against raw echo; SDK firmware timestamps wheel packets on receipt",
+          "Dataset extrinsic calibration uncertainty and temperature samples are not fully characterized"
+        ]
+      },
+      "interpretation": "Four isolated real encoder captures; predeclared effect gate not established.",
+      "arm_isolation_checks": [
+        {
+          "after": "raw-1",
+          "calibration_restored": true,
+          "tracking_options_restored": true,
+          "errors": [],
+          "fresh_original_calibration_readback": true,
+          "source_calibration_reapplied_readback": "PASS",
+          "wheel_config_transport_ok": true
+        },
+        {
+          "after": "wheel-1",
+          "calibration_restored": true,
+          "tracking_options_restored": true,
+          "errors": [],
+          "fresh_original_calibration_readback": true,
+          "source_calibration_reapplied_readback": "PASS",
+          "wheel_config_transport_ok": true
+        },
+        {
+          "after": "raw-2",
+          "calibration_restored": true,
+          "tracking_options_restored": true,
+          "errors": [],
+          "fresh_original_calibration_readback": true,
+          "source_calibration_reapplied_readback": "PASS",
+          "wheel_config_transport_ok": true
+        }
+      ],
+      "tracking_options_during_capture": {
+        "requested": {
+          "enable_map_preservation": false,
+          "enable_mapping": false,
+          "enable_relocalization": false,
+          "enable_pose_jumping": false,
+          "enable_dynamic_calibration": false
+        },
+        "readable": {
+          "enable_mapping": 0.0,
+          "enable_dynamic_calibration": 0.0
+        },
+        "unavailable_after_parent_change": [
+          "enable_map_preservation",
+          "enable_relocalization",
+          "enable_pose_jumping"
+        ]
+      },
+      "fresh_live_recovery": {
+        "status": "PASS",
+        "streams": {
+          "Accel:0": {
+            "count": 320,
+            "sequence_gaps": 0,
+            "reordered": 0,
+            "nonfinite": 0
+          },
+          "Fisheye:1": {
+            "count": 148,
+            "sequence_gaps": 0,
+            "reordered": 0,
+            "nonfinite": 0
+          },
+          "Fisheye:2": {
+            "count": 148,
+            "sequence_gaps": 0,
+            "reordered": 0,
+            "nonfinite": 0
+          },
+          "Gyro:0": {
+            "count": 997,
+            "sequence_gaps": 0,
+            "reordered": 0,
+            "nonfinite": 0
+          },
+          "Pose:0": {
+            "count": 892,
+            "sequence_gaps": 0,
+            "reordered": 0,
+            "nonfinite": 0
+          }
+        }
+      }
+    },
+    {
+      "trial": "trial-5",
+      "controller_status": "MEASURED_REAL_FW",
+      "comparison_kind": "actual_encoder",
+      "wheel_variance": 4.445126050420168e-05,
+      "reset_between_arms": true,
+      "remote_exit_code": 0,
+      "source_sha256": {
+        "src/t265_reborn/__init__.py": "972b5da035a23cae0738962b9d17222cc083f30debe7f60a86a5db10a6748226",
+        "src/t265_reborn/cuda_depth.py": "f7d0288489233fd81cb76788ec82205dbd947ed048ce046a8347e89730fcb082",
+        "src/t265_reborn/depth.py": "bfb68b1c6f8a29d17121e78f25e90b5d561bc9ce4cac18e3eddd9c9fd1815c26",
+        "src/t265_reborn/geometry.py": "ff055cc0e7fcf2924736bccf047ac9643b9bf464b94136d749a22b312c72fd70",
+        "src/t265_reborn/mapping.py": "152a6540c962b8f7984170fe0a1d51ab9cfe3be7a63ef147caebaf5fc74c33fa",
+        "src/t265_reborn/model.py": "1d9493ec5c3ffe1f74f2d54aaca0957472418dad5976b91211c0397f5001bc21",
+        "src/t265_reborn/pipeline.py": "c42cec0c355fd5bfa8f325b8a24c7e06e197d31ad39f94bced2533f79616e5c6",
+        "src/t265_reborn/recording.py": "4afdc1426a5d347b87cb7421e0dec6b00ec77317d342f71530ab42d2f86fa376",
+        "src/t265_reborn/ros.py": "2ce17e71cfe8451bc8968a3eecdc1c238ddf7d394ffa1f026f6050a45a75902a",
+        "src/t265_reborn/sdk.py": "7cb0ecb4300568771b7736b0782186e11eb9d92fc2ac32b84607453ddc4be445",
+        "src/t265_reborn/sources.py": "0f0bec7c312362164386520d2e447290ea73df953fff3905d1a0420cbfe9439a",
+        "src/t265_reborn/verification.py": "da6eb059d2210bff67b6e594adabb450dd514c70326246eb1a02afbb162a1715",
+        "src/t265_reborn/viewer.py": "e102aaf01f269daea12d7c130f1a9a5f974cea273d94f8f8925e945b294815e6",
+        "src/t265_reborn/wheel.py": "f041cfd0c1554b4f172edb078cb1c88601a6f991f018ebf9a516ffc674add652",
+        "tools/openloris_sdk_bag.py": "c9c17400236e6e5918472b9be31bc5aa7393b9c43346937a0e5f0f8343af70fc",
+        "tools/wheel_fusion_metrics.py": "a08f7bf4e94082795e28f56ffdf8894d11a18fb918f5dd0dcc3fdb8981eb2d4e",
+        "tools/t265_wheel_loopback.py": "fd58da44de93c30230c2175091ac038975fafc028efb617629dc8d55cdb5e601"
+      },
+      "runtime_reset_count": 4,
+      "calibration_restored_in_main_report": true,
+      "options_restored_in_main_report": true,
+      "independent_factory_calibration_readback": true,
+      "main_result_present": true,
+      "main_status": "CAPTURED_COMPARISON",
+      "source_calibration_readback": "PASS",
+      "case_summaries": [
+        {
+          "label": "raw-1",
+          "status": "PASS_CAPTURE",
+          "counts": {
+            "accel:0": 375,
+            "gyro:0": 1197,
+            "fisheye:1": 180,
+            "fisheye:2": 180,
+            "pose:0": 1103
+          },
+          "raw_echo_matches": true,
+          "raw_echo_sha256": {
+            "fisheye:1": "e0984bc3b1e75855430f30749e5592a4156c545b4d13264a79fe2d474ae62b4d",
+            "fisheye:2": "c6729ea79c0060c6a34d0f3ab3783c53a4ef09d642246396bf2132d88a7a548e",
+            "gyro:0": "83287199f3afcc44774fde6626a5524c28eeb84accca279f2de24f66e402ffb8",
+            "accel:0": "3e5c23ec2ee85841c50dd915a44e23eeecac217bc43f89cfe2fc2e0e212fa366"
+          },
+          "raw_clock_origin_spread_ms": 0.06494140625,
+          "wheel_samples_expected": 0,
+          "wheel_lateness_p95_ms": null,
+          "wheel_lateness_max_ms": null,
+          "wheel_usb_completion_lateness_p95_ms": null,
+          "wheel_usb_completion_lateness_max_ms": null,
+          "wheel_usb_call_p95_ms": null,
+          "wheel_usb_call_max_ms": null
+        },
+        {
+          "label": "wheel-1",
+          "status": "PASS_CAPTURE",
+          "counts": {
+            "accel:0": 375,
+            "gyro:0": 1197,
+            "fisheye:1": 180,
+            "fisheye:2": 180,
+            "pose:0": 1099
+          },
+          "raw_echo_matches": true,
+          "raw_echo_sha256": {
+            "fisheye:1": "e0984bc3b1e75855430f30749e5592a4156c545b4d13264a79fe2d474ae62b4d",
+            "fisheye:2": "c6729ea79c0060c6a34d0f3ab3783c53a4ef09d642246396bf2132d88a7a548e",
+            "gyro:0": "83287199f3afcc44774fde6626a5524c28eeb84accca279f2de24f66e402ffb8",
+            "accel:0": "3e5c23ec2ee85841c50dd915a44e23eeecac217bc43f89cfe2fc2e0e212fa366"
+          },
+          "raw_clock_origin_spread_ms": 0.10546875,
+          "wheel_samples_expected": 120,
+          "wheel_lateness_p95_ms": 0.5241479560936566,
+          "wheel_lateness_max_ms": 0.8061929984251037,
+          "wheel_usb_completion_lateness_p95_ms": 1.573652555453009,
+          "wheel_usb_completion_lateness_max_ms": 2.2290390043053776,
+          "wheel_usb_call_p95_ms": 1.3617367007100254,
+          "wheel_usb_call_max_ms": 2.086353000777308
+        },
+        {
+          "label": "raw-2",
+          "status": "PASS_CAPTURE",
+          "counts": {
+            "accel:0": 375,
+            "gyro:0": 1197,
+            "fisheye:1": 180,
+            "fisheye:2": 180,
+            "pose:0": 1099
+          },
+          "raw_echo_matches": true,
+          "raw_echo_sha256": {
+            "fisheye:1": "e0984bc3b1e75855430f30749e5592a4156c545b4d13264a79fe2d474ae62b4d",
+            "fisheye:2": "c6729ea79c0060c6a34d0f3ab3783c53a4ef09d642246396bf2132d88a7a548e",
+            "gyro:0": "83287199f3afcc44774fde6626a5524c28eeb84accca279f2de24f66e402ffb8",
+            "accel:0": "3e5c23ec2ee85841c50dd915a44e23eeecac217bc43f89cfe2fc2e0e212fa366"
+          },
+          "raw_clock_origin_spread_ms": 0.25244140625,
+          "wheel_samples_expected": 0,
+          "wheel_lateness_p95_ms": null,
+          "wheel_lateness_max_ms": null,
+          "wheel_usb_completion_lateness_p95_ms": null,
+          "wheel_usb_completion_lateness_max_ms": null,
+          "wheel_usb_call_p95_ms": null,
+          "wheel_usb_call_max_ms": null
+        },
+        {
+          "label": "wheel-2",
+          "status": "PASS_CAPTURE",
+          "counts": {
+            "accel:0": 375,
+            "gyro:0": 1197,
+            "fisheye:1": 180,
+            "fisheye:2": 180,
+            "pose:0": 1098
+          },
+          "raw_echo_matches": true,
+          "raw_echo_sha256": {
+            "fisheye:1": "e0984bc3b1e75855430f30749e5592a4156c545b4d13264a79fe2d474ae62b4d",
+            "fisheye:2": "c6729ea79c0060c6a34d0f3ab3783c53a4ef09d642246396bf2132d88a7a548e",
+            "gyro:0": "83287199f3afcc44774fde6626a5524c28eeb84accca279f2de24f66e402ffb8",
+            "accel:0": "3e5c23ec2ee85841c50dd915a44e23eeecac217bc43f89cfe2fc2e0e212fa366"
+          },
+          "raw_clock_origin_spread_ms": 0.103759765625,
+          "wheel_samples_expected": 120,
+          "wheel_lateness_p95_ms": 0.3607245012972269,
+          "wheel_lateness_max_ms": 1.3104719982948154,
+          "wheel_usb_completion_lateness_p95_ms": 1.65823354764143,
+          "wheel_usb_completion_lateness_max_ms": 4.075539007317275,
+          "wheel_usb_call_p95_ms": 1.471982049406506,
+          "wheel_usb_call_max_ms": 3.928586003894452
+        }
+      ],
+      "evaluation": {
+        "groundtruth": "Official Office OptiTrack mocap; gt_map -> base_link transformed to the chosen pose gauge",
+        "common_grid_hz": 50,
+        "common_poses": 263,
+        "common_interval_s": [
+          0.75108544921875,
+          5.991085449218755
+        ],
+        "confidence_filter": "Vendor category>=2; not calibrated uncertainty",
+        "warmup_excluded_s": 0.75,
+        "gt_metrics": {
+          "raw-1": {
+            "associated_poses": 263,
+            "span_s": 5.240000000000005,
+            "ate_rmse_m": 0.016847696803371687,
+            "ate_max_m": 0.03232369882021239,
+            "alignment": "SE3 translation/rotation; no scale fit",
+            "first_pose_alignment_ate_rmse_m": 0.02795763430040942,
+            "alignment_singular_values": [
+              28.03501738861088,
+              0.15324962470134187,
+              1.3836533796133357e-05
+            ],
+            "rpe_delta_s": 1.0,
+            "rpe_pairs": 213,
+            "rpe_translation_rmse_m": 0.014053572583314038,
+            "rpe_rotation_rmse_deg": 0.33546590027103057,
+            "maximum_association_gap_s": 0.025
+          },
+          "wheel-1": {
+            "associated_poses": 263,
+            "span_s": 5.240000000000005,
+            "ate_rmse_m": 0.015257873790796402,
+            "ate_max_m": 0.031932798965413595,
+            "alignment": "SE3 translation/rotation; no scale fit",
+            "first_pose_alignment_ate_rmse_m": 0.027382490926387507,
+            "alignment_singular_values": [
+              27.89267408401917,
+              0.14931233283153464,
+              1.6541602242014304e-05
+            ],
+            "rpe_delta_s": 1.0,
+            "rpe_pairs": 213,
+            "rpe_translation_rmse_m": 0.013262923973556188,
+            "rpe_rotation_rmse_deg": 0.35841268117240566,
+            "maximum_association_gap_s": 0.025
+          },
+          "raw-2": {
+            "associated_poses": 263,
+            "span_s": 5.240000000000005,
+            "ate_rmse_m": 0.01771181404653541,
+            "ate_max_m": 0.035252639286094775,
+            "alignment": "SE3 translation/rotation; no scale fit",
+            "first_pose_alignment_ate_rmse_m": 0.02894574162707304,
+            "alignment_singular_values": [
+              28.104855212702276,
+              0.15054069668822723,
+              1.813052939487698e-05
+            ],
+            "rpe_delta_s": 1.0,
+            "rpe_pairs": 213,
+            "rpe_translation_rmse_m": 0.01449354209649836,
+            "rpe_rotation_rmse_deg": 0.3402455902878007,
+            "maximum_association_gap_s": 0.025
+          },
+          "wheel-2": {
+            "associated_poses": 263,
+            "span_s": 5.240000000000005,
+            "ate_rmse_m": 0.014669990417877369,
+            "ate_max_m": 0.030954555393238103,
+            "alignment": "SE3 translation/rotation; no scale fit",
+            "first_pose_alignment_ate_rmse_m": 0.024467777552218864,
+            "alignment_singular_values": [
+              27.838662669953592,
+              0.1493160334181877,
+              1.532702826202822e-05
+            ],
+            "rpe_delta_s": 1.0,
+            "rpe_pairs": 213,
+            "rpe_translation_rmse_m": 0.013035756666531456,
+            "rpe_rotation_rmse_deg": 0.35127368663292163,
+            "maximum_association_gap_s": 0.025
+          }
+        },
+        "raw_wheel_differences": {
+          "raw_vs_wheel_1": {
+            "associated_poses": 263,
+            "span_s": 5.240000000000005,
+            "ate_rmse_m": 0.0024152292284765086,
+            "ate_max_m": 0.004487148334278177,
+            "alignment": "SE3 translation/rotation; no scale fit",
+            "first_pose_alignment_ate_rmse_m": 0.0073542676868752505,
+            "alignment_singular_values": [
+              29.34731685820949,
+              0.1624728650845225,
+              4.944033614047741e-05
+            ],
+            "rpe_delta_s": 1.0,
+            "rpe_pairs": 213,
+            "rpe_translation_rmse_m": 0.002811880133240118,
+            "rpe_rotation_rmse_deg": 0.1758017675035804,
+            "maximum_association_gap_s": 0.025
+          },
+          "raw_vs_wheel_2": {
+            "associated_poses": 263,
+            "span_s": 5.240000000000005,
+            "ate_rmse_m": 0.0035845931815983246,
+            "ate_max_m": 0.006105385474793248,
+            "alignment": "SE3 translation/rotation; no scale fit",
+            "first_pose_alignment_ate_rmse_m": 0.005557759843310282,
+            "alignment_singular_values": [
+              29.363943776387046,
+              0.15960916785447243,
+              0.00010130343516785358
+            ],
+            "rpe_delta_s": 1.0,
+            "rpe_pairs": 213,
+            "rpe_translation_rmse_m": 0.0033353789083028773,
+            "rpe_rotation_rmse_deg": 0.16201987582538785,
+            "maximum_association_gap_s": 0.025
+          }
+        },
+        "raw_repeat_difference": {
+          "associated_poses": 263,
+          "span_s": 5.240000000000005,
+          "ate_rmse_m": 0.0013947231444323166,
+          "ate_max_m": 0.0036108949682774724,
+          "alignment": "SE3 translation/rotation; no scale fit",
+          "first_pose_alignment_ate_rmse_m": 0.0030876044310559547,
+          "alignment_singular_values": [
+            29.57049109189817,
+            0.16383773243140606,
+            7.179544452824711e-05
+          ],
+          "rpe_delta_s": 1.0,
+          "rpe_pairs": 213,
+          "rpe_translation_rmse_m": 0.001859266198225946,
+          "rpe_rotation_rmse_deg": 0.06572681729022249,
+          "maximum_association_gap_s": 0.025
+        },
+        "wheel_repeat_difference": {
+          "associated_poses": 263,
+          "span_s": 5.240000000000005,
+          "ate_rmse_m": 0.0009235087857509683,
+          "ate_max_m": 0.003198643990833528,
+          "alignment": "SE3 translation/rotation; no scale fit",
+          "first_pose_alignment_ate_rmse_m": 0.0073166587294604905,
+          "alignment_singular_values": [
+            29.142805856746424,
+            0.15828965278211174,
+            8.609630220358901e-05
+          ],
+          "rpe_delta_s": 1.0,
+          "rpe_pairs": 213,
+          "rpe_translation_rmse_m": 0.0011120234404579513,
+          "rpe_rotation_rmse_deg": 0.06927309794599974,
+          "maximum_association_gap_s": 0.025
+        },
+        "firmware_wheel_effect": "NOT_ESTABLISHED",
+        "effect_threshold_m": 0.021949976188381473,
+        "effect_rule": "Before trial: each paired first-pose-aligned difference>max(1mm,3x maximum repeat difference); pilot heuristic, not a significance test",
+        "wheel_minus_raw_median_ate_rmse_m": -0.0023158233206166633,
+        "wheel_minus_raw_median_rpe_translation_rmse_m": -0.0011242170198623776,
+        "limitations": [
+          "One6s sequence and two repeats per arm do not establish general accuracy improvement",
+          "Wheel timestamp is paced against raw echo; SDK firmware timestamps wheel packets on receipt",
+          "Dataset extrinsic calibration uncertainty and temperature samples are not fully characterized"
+        ]
+      },
+      "interpretation": "Stronger official-example declared weight; both encoder ATE values lower but conservative effect gate not established.",
+      "arm_isolation_checks": [
+        {
+          "after": "raw-1",
+          "calibration_restored": true,
+          "tracking_options_restored": true,
+          "errors": [],
+          "fresh_original_calibration_readback": true,
+          "source_calibration_reapplied_readback": "PASS",
+          "wheel_config_transport_ok": true
+        },
+        {
+          "after": "wheel-1",
+          "calibration_restored": true,
+          "tracking_options_restored": true,
+          "errors": [],
+          "fresh_original_calibration_readback": true,
+          "source_calibration_reapplied_readback": "PASS",
+          "wheel_config_transport_ok": true
+        },
+        {
+          "after": "raw-2",
+          "calibration_restored": true,
+          "tracking_options_restored": true,
+          "errors": [],
+          "fresh_original_calibration_readback": true,
+          "source_calibration_reapplied_readback": "PASS",
+          "wheel_config_transport_ok": true
+        }
+      ],
+      "tracking_options_during_capture": {
+        "requested": {
+          "enable_map_preservation": false,
+          "enable_mapping": false,
+          "enable_relocalization": false,
+          "enable_pose_jumping": false,
+          "enable_dynamic_calibration": false
+        },
+        "readable": {
+          "enable_mapping": 0.0,
+          "enable_dynamic_calibration": 0.0
+        },
+        "unavailable_after_parent_change": [
+          "enable_map_preservation",
+          "enable_relocalization",
+          "enable_pose_jumping"
+        ]
+      },
+      "fresh_live_recovery": {
+        "status": "PASS",
+        "streams": {
+          "Accel:0": {
+            "count": 320,
+            "sequence_gaps": 0,
+            "reordered": 0,
+            "nonfinite": 0
+          },
+          "Fisheye:1": {
+            "count": 148,
+            "sequence_gaps": 0,
+            "reordered": 0,
+            "nonfinite": 0
+          },
+          "Fisheye:2": {
+            "count": 148,
+            "sequence_gaps": 0,
+            "reordered": 0,
+            "nonfinite": 0
+          },
+          "Gyro:0": {
+            "count": 998,
+            "sequence_gaps": 0,
+            "reordered": 0,
+            "nonfinite": 0
+          },
+          "Pose:0": {
+            "count": 893,
+            "sequence_gaps": 0,
+            "reordered": 0,
+            "nonfinite": 0
+          }
+        }
+      }
+    },
+    {
+      "trial": "trial-6",
+      "controller_status": "FAIL_REAL_FW",
+      "comparison_kind": "actual_encoder",
+      "wheel_variance": 4.445126050420168e-07,
+      "reset_between_arms": true,
+      "remote_exit_code": 1,
+      "source_sha256": {
+        "src/t265_reborn/__init__.py": "972b5da035a23cae0738962b9d17222cc083f30debe7f60a86a5db10a6748226",
+        "src/t265_reborn/cuda_depth.py": "f7d0288489233fd81cb76788ec82205dbd947ed048ce046a8347e89730fcb082",
+        "src/t265_reborn/depth.py": "bfb68b1c6f8a29d17121e78f25e90b5d561bc9ce4cac18e3eddd9c9fd1815c26",
+        "src/t265_reborn/geometry.py": "ff055cc0e7fcf2924736bccf047ac9643b9bf464b94136d749a22b312c72fd70",
+        "src/t265_reborn/mapping.py": "152a6540c962b8f7984170fe0a1d51ab9cfe3be7a63ef147caebaf5fc74c33fa",
+        "src/t265_reborn/model.py": "1d9493ec5c3ffe1f74f2d54aaca0957472418dad5976b91211c0397f5001bc21",
+        "src/t265_reborn/pipeline.py": "c42cec0c355fd5bfa8f325b8a24c7e06e197d31ad39f94bced2533f79616e5c6",
+        "src/t265_reborn/recording.py": "4afdc1426a5d347b87cb7421e0dec6b00ec77317d342f71530ab42d2f86fa376",
+        "src/t265_reborn/ros.py": "2ce17e71cfe8451bc8968a3eecdc1c238ddf7d394ffa1f026f6050a45a75902a",
+        "src/t265_reborn/sdk.py": "7cb0ecb4300568771b7736b0782186e11eb9d92fc2ac32b84607453ddc4be445",
+        "src/t265_reborn/sources.py": "0f0bec7c312362164386520d2e447290ea73df953fff3905d1a0420cbfe9439a",
+        "src/t265_reborn/verification.py": "da6eb059d2210bff67b6e594adabb450dd514c70326246eb1a02afbb162a1715",
+        "src/t265_reborn/viewer.py": "e102aaf01f269daea12d7c130f1a9a5f974cea273d94f8f8925e945b294815e6",
+        "src/t265_reborn/wheel.py": "f041cfd0c1554b4f172edb078cb1c88601a6f991f018ebf9a516ffc674add652",
+        "tools/openloris_sdk_bag.py": "c9c17400236e6e5918472b9be31bc5aa7393b9c43346937a0e5f0f8343af70fc",
+        "tools/wheel_fusion_metrics.py": "a08f7bf4e94082795e28f56ffdf8894d11a18fb918f5dd0dcc3fdb8981eb2d4e",
+        "tools/t265_wheel_loopback.py": "fd58da44de93c30230c2175091ac038975fafc028efb617629dc8d55cdb5e601"
+      },
+      "runtime_reset_count": 2,
+      "calibration_restored_in_main_report": true,
+      "options_restored_in_main_report": true,
+      "independent_factory_calibration_readback": true,
+      "main_result_present": true,
+      "main_status": "FAIL",
+      "source_calibration_readback": "PASS",
+      "case_summaries": [
+        {
+          "label": "raw-1",
+          "status": "PASS_CAPTURE",
+          "counts": {
+            "accel:0": 375,
+            "gyro:0": 1197,
+            "fisheye:1": 180,
+            "fisheye:2": 180,
+            "pose:0": 1103
+          },
+          "raw_echo_matches": true,
+          "raw_echo_sha256": {
+            "fisheye:1": "e0984bc3b1e75855430f30749e5592a4156c545b4d13264a79fe2d474ae62b4d",
+            "fisheye:2": "c6729ea79c0060c6a34d0f3ab3783c53a4ef09d642246396bf2132d88a7a548e",
+            "gyro:0": "83287199f3afcc44774fde6626a5524c28eeb84accca279f2de24f66e402ffb8",
+            "accel:0": "3e5c23ec2ee85841c50dd915a44e23eeecac217bc43f89cfe2fc2e0e212fa366"
+          },
+          "raw_clock_origin_spread_ms": 0.170166015625,
+          "wheel_samples_expected": 0,
+          "wheel_lateness_p95_ms": null,
+          "wheel_lateness_max_ms": null,
+          "wheel_usb_completion_lateness_p95_ms": null,
+          "wheel_usb_completion_lateness_max_ms": null,
+          "wheel_usb_call_p95_ms": null,
+          "wheel_usb_call_max_ms": null
+        },
+        {
+          "label": "wheel-1",
+          "status": "FAIL",
+          "counts": {
+            "accel:0": 8,
+            "gyro:0": 21,
+            "fisheye:1": 3,
+            "fisheye:2": 3
+          },
+          "raw_echo_matches": false,
+          "raw_echo_sha256": {
+            "fisheye:1": "90c52ab40dd10a1ac5b4471297dbe0076f32aaa331161b9a21d486a9eae16fe9",
+            "fisheye:2": "67cf4b495bb87f8f18d91cab11b1090c794f85feb70a96b08db0bc4ce0261ada",
+            "gyro:0": "416981e8b1820c2da2238ab3f1a3b3cec732592a5e13b7f3abef57675a7a1054",
+            "accel:0": "edaa10c657eeff917e3dfbcf5191317c6254dd7b317d98fa94c417c05fa64591"
+          },
+          "raw_clock_origin_spread_ms": 0.000244140625,
+          "wheel_samples_expected": 120,
+          "wheel_lateness_p95_ms": 0.1593378521647537,
+          "wheel_lateness_max_ms": 0.16041500202845782,
+          "wheel_usb_completion_lateness_p95_ms": 1.3395227058936143,
+          "wheel_usb_completion_lateness_max_ms": 1.386767005897127,
+          "wheel_usb_call_p95_ms": 1.1995735512755346,
+          "wheel_usb_call_max_ms": 1.2478950011427514
+        }
+      ],
+      "evaluation": null,
+      "interpretation": "Extreme weight stress failed gyro counter/time gate; no GT metrics.",
+      "arm_isolation_checks": [
+        {
+          "after": "raw-1",
+          "calibration_restored": true,
+          "tracking_options_restored": true,
+          "errors": [],
+          "fresh_original_calibration_readback": true,
+          "source_calibration_reapplied_readback": "PASS",
+          "wheel_config_transport_ok": true
+        }
+      ],
+      "tracking_options_during_capture": {
+        "requested": {
+          "enable_map_preservation": false,
+          "enable_mapping": false,
+          "enable_relocalization": false,
+          "enable_pose_jumping": false,
+          "enable_dynamic_calibration": false
+        },
+        "readable": {
+          "enable_mapping": 0.0,
+          "enable_dynamic_calibration": 0.0
+        },
+        "unavailable_after_parent_change": [
+          "enable_map_preservation",
+          "enable_relocalization",
+          "enable_pose_jumping"
+        ]
+      }
+    },
+    {
+      "trial": "trial-7",
+      "controller_status": "FAIL_REAL_FW",
+      "comparison_kind": "synthetic_zero_positive_control",
+      "wheel_variance": 4.445126050420168e-05,
+      "reset_between_arms": true,
+      "remote_exit_code": 1,
+      "source_sha256": {
+        "src/t265_reborn/__init__.py": "972b5da035a23cae0738962b9d17222cc083f30debe7f60a86a5db10a6748226",
+        "src/t265_reborn/cuda_depth.py": "f7d0288489233fd81cb76788ec82205dbd947ed048ce046a8347e89730fcb082",
+        "src/t265_reborn/depth.py": "bfb68b1c6f8a29d17121e78f25e90b5d561bc9ce4cac18e3eddd9c9fd1815c26",
+        "src/t265_reborn/geometry.py": "ff055cc0e7fcf2924736bccf047ac9643b9bf464b94136d749a22b312c72fd70",
+        "src/t265_reborn/mapping.py": "152a6540c962b8f7984170fe0a1d51ab9cfe3be7a63ef147caebaf5fc74c33fa",
+        "src/t265_reborn/model.py": "1d9493ec5c3ffe1f74f2d54aaca0957472418dad5976b91211c0397f5001bc21",
+        "src/t265_reborn/pipeline.py": "c42cec0c355fd5bfa8f325b8a24c7e06e197d31ad39f94bced2533f79616e5c6",
+        "src/t265_reborn/recording.py": "4afdc1426a5d347b87cb7421e0dec6b00ec77317d342f71530ab42d2f86fa376",
+        "src/t265_reborn/ros.py": "2ce17e71cfe8451bc8968a3eecdc1c238ddf7d394ffa1f026f6050a45a75902a",
+        "src/t265_reborn/sdk.py": "7cb0ecb4300568771b7736b0782186e11eb9d92fc2ac32b84607453ddc4be445",
+        "src/t265_reborn/sources.py": "0f0bec7c312362164386520d2e447290ea73df953fff3905d1a0420cbfe9439a",
+        "src/t265_reborn/verification.py": "da6eb059d2210bff67b6e594adabb450dd514c70326246eb1a02afbb162a1715",
+        "src/t265_reborn/viewer.py": "e102aaf01f269daea12d7c130f1a9a5f974cea273d94f8f8925e945b294815e6",
+        "src/t265_reborn/wheel.py": "f041cfd0c1554b4f172edb078cb1c88601a6f991f018ebf9a516ffc674add652",
+        "tools/openloris_sdk_bag.py": "c9c17400236e6e5918472b9be31bc5aa7393b9c43346937a0e5f0f8343af70fc",
+        "tools/wheel_fusion_metrics.py": "a08f7bf4e94082795e28f56ffdf8894d11a18fb918f5dd0dcc3fdb8981eb2d4e",
+        "tools/t265_wheel_loopback.py": "03e05bd6b9492b76d36a4ecdcb11bdce5c5100c325b5f4d4a7e80ad4286ff044"
+      },
+      "runtime_reset_count": 2,
+      "calibration_restored_in_main_report": true,
+      "options_restored_in_main_report": true,
+      "independent_factory_calibration_readback": true,
+      "main_result_present": true,
+      "main_status": "FAIL",
+      "source_calibration_readback": "PASS",
+      "case_summaries": [
+        {
+          "label": "raw-1",
+          "status": "PASS_CAPTURE",
+          "counts": {
+            "accel:0": 375,
+            "gyro:0": 1197,
+            "fisheye:1": 180,
+            "fisheye:2": 180,
+            "pose:0": 1103
+          },
+          "raw_echo_matches": true,
+          "raw_echo_sha256": {
+            "fisheye:1": "e0984bc3b1e75855430f30749e5592a4156c545b4d13264a79fe2d474ae62b4d",
+            "fisheye:2": "c6729ea79c0060c6a34d0f3ab3783c53a4ef09d642246396bf2132d88a7a548e",
+            "gyro:0": "83287199f3afcc44774fde6626a5524c28eeb84accca279f2de24f66e402ffb8",
+            "accel:0": "3e5c23ec2ee85841c50dd915a44e23eeecac217bc43f89cfe2fc2e0e212fa366"
+          },
+          "raw_clock_origin_spread_ms": 0.071533203125,
+          "wheel_samples_expected": 0,
+          "wheel_lateness_p95_ms": null,
+          "wheel_lateness_max_ms": null,
+          "wheel_usb_completion_lateness_p95_ms": null,
+          "wheel_usb_completion_lateness_max_ms": null,
+          "wheel_usb_call_p95_ms": null,
+          "wheel_usb_call_max_ms": null
+        },
+        {
+          "label": "wheel-1",
+          "status": "FAIL",
+          "counts": {
+            "accel:0": 212,
+            "gyro:0": 672,
+            "fisheye:1": 101,
+            "fisheye:2": 101,
+            "pose:0": 577
+          },
+          "raw_echo_matches": false,
+          "raw_echo_sha256": {
+            "fisheye:1": "cf7d8b03de404b91310c29e54cb7077b47c5675bb6b139af3fc830e115135bc9",
+            "fisheye:2": "15a54f89326d8b2931d57a1226f1d66e4d3a560fb208f82dda94ef600203e959",
+            "gyro:0": "4e498c1b189d46d5401b9224543d8f30452728c72184caed2dee28efc6656cb5",
+            "accel:0": "d22ba0bb63fc5e4253b36af437f3f8855783973acab4ba6e2fcc26668e1be535"
+          },
+          "raw_clock_origin_spread_ms": 0.045166015625,
+          "wheel_samples_expected": 120,
+          "wheel_lateness_p95_ms": 0.4989353998098522,
+          "wheel_lateness_max_ms": 1.9690050030476414,
+          "wheel_usb_completion_lateness_p95_ms": 1.8310742045287034,
+          "wheel_usb_completion_lateness_max_ms": 2.320159997907467,
+          "wheel_usb_call_p95_ms": 1.5503892005654052,
+          "wheel_usb_call_max_ms": 2.0513550043688156
+        }
+      ],
+      "evaluation": null,
+      "interpretation": "Explicit synthetic zero control failed gyro continuity gate; no GT metrics.",
+      "arm_isolation_checks": [
+        {
+          "after": "raw-1",
+          "calibration_restored": true,
+          "tracking_options_restored": true,
+          "errors": [],
+          "fresh_original_calibration_readback": true,
+          "source_calibration_reapplied_readback": "PASS",
+          "wheel_config_transport_ok": true
+        }
+      ],
+      "tracking_options_during_capture": {
+        "requested": {
+          "enable_map_preservation": false,
+          "enable_mapping": false,
+          "enable_relocalization": false,
+          "enable_pose_jumping": false,
+          "enable_dynamic_calibration": false
+        },
+        "readable": {
+          "enable_mapping": 0.0,
+          "enable_dynamic_calibration": 0.0
+        },
+        "unavailable_after_parent_change": [
+          "enable_map_preservation",
+          "enable_relocalization",
+          "enable_pose_jumping"
+        ]
+      }
+    },
+    {
+      "trial": "trial-8",
+      "controller_status": "FAIL_REAL_FW",
+      "comparison_kind": "synthetic_zero_positive_control",
+      "wheel_variance": 4.445126050420168e-05,
+      "reset_between_arms": true,
+      "remote_exit_code": 1,
+      "source_sha256": {
+        "src/t265_reborn/__init__.py": "972b5da035a23cae0738962b9d17222cc083f30debe7f60a86a5db10a6748226",
+        "src/t265_reborn/cuda_depth.py": "f7d0288489233fd81cb76788ec82205dbd947ed048ce046a8347e89730fcb082",
+        "src/t265_reborn/depth.py": "bfb68b1c6f8a29d17121e78f25e90b5d561bc9ce4cac18e3eddd9c9fd1815c26",
+        "src/t265_reborn/geometry.py": "ff055cc0e7fcf2924736bccf047ac9643b9bf464b94136d749a22b312c72fd70",
+        "src/t265_reborn/mapping.py": "152a6540c962b8f7984170fe0a1d51ab9cfe3be7a63ef147caebaf5fc74c33fa",
+        "src/t265_reborn/model.py": "1d9493ec5c3ffe1f74f2d54aaca0957472418dad5976b91211c0397f5001bc21",
+        "src/t265_reborn/pipeline.py": "c42cec0c355fd5bfa8f325b8a24c7e06e197d31ad39f94bced2533f79616e5c6",
+        "src/t265_reborn/recording.py": "4afdc1426a5d347b87cb7421e0dec6b00ec77317d342f71530ab42d2f86fa376",
+        "src/t265_reborn/ros.py": "2ce17e71cfe8451bc8968a3eecdc1c238ddf7d394ffa1f026f6050a45a75902a",
+        "src/t265_reborn/sdk.py": "7cb0ecb4300568771b7736b0782186e11eb9d92fc2ac32b84607453ddc4be445",
+        "src/t265_reborn/sources.py": "0f0bec7c312362164386520d2e447290ea73df953fff3905d1a0420cbfe9439a",
+        "src/t265_reborn/verification.py": "da6eb059d2210bff67b6e594adabb450dd514c70326246eb1a02afbb162a1715",
+        "src/t265_reborn/viewer.py": "e102aaf01f269daea12d7c130f1a9a5f974cea273d94f8f8925e945b294815e6",
+        "src/t265_reborn/wheel.py": "f041cfd0c1554b4f172edb078cb1c88601a6f991f018ebf9a516ffc674add652",
+        "tools/openloris_sdk_bag.py": "c9c17400236e6e5918472b9be31bc5aa7393b9c43346937a0e5f0f8343af70fc",
+        "tools/wheel_fusion_metrics.py": "a08f7bf4e94082795e28f56ffdf8894d11a18fb918f5dd0dcc3fdb8981eb2d4e",
+        "tools/t265_wheel_loopback.py": "267bc122c0432813bdc7d5723e95f06c1e2d46083c5e939796947a2a1db1fe38"
+      },
+      "runtime_reset_count": null,
+      "calibration_restored_in_main_report": null,
+      "options_restored_in_main_report": null,
+      "independent_factory_calibration_readback": true,
+      "main_result_present": false,
+      "main_status": null,
+      "source_calibration_readback": null,
+      "case_summaries": [
+        {
+          "label": "raw-1",
+          "status": "PASS_CAPTURE",
+          "counts": {
+            "accel:0": 375,
+            "gyro:0": 1197,
+            "fisheye:1": 180,
+            "fisheye:2": 180,
+            "pose:0": 1103
+          },
+          "raw_echo_matches": true,
+          "raw_echo_sha256": {
+            "fisheye:1": "e0984bc3b1e75855430f30749e5592a4156c545b4d13264a79fe2d474ae62b4d",
+            "fisheye:2": "c6729ea79c0060c6a34d0f3ab3783c53a4ef09d642246396bf2132d88a7a548e",
+            "gyro:0": "83287199f3afcc44774fde6626a5524c28eeb84accca279f2de24f66e402ffb8",
+            "accel:0": "3e5c23ec2ee85841c50dd915a44e23eeecac217bc43f89cfe2fc2e0e212fa366"
+          },
+          "raw_clock_origin_spread_ms": 0.2197265625,
+          "wheel_samples_expected": 0,
+          "wheel_lateness_p95_ms": null,
+          "wheel_lateness_max_ms": null,
+          "wheel_usb_completion_lateness_p95_ms": null,
+          "wheel_usb_completion_lateness_max_ms": null,
+          "wheel_usb_call_p95_ms": null,
+          "wheel_usb_call_max_ms": null
+        },
+        {
+          "label": "wheel-1",
+          "status": "PASS_CAPTURE",
+          "counts": {
+            "accel:0": 375,
+            "gyro:0": 1197,
+            "fisheye:1": 180,
+            "fisheye:2": 180,
+            "pose:0": 1099
+          },
+          "raw_echo_matches": true,
+          "raw_echo_sha256": {
+            "fisheye:1": "e0984bc3b1e75855430f30749e5592a4156c545b4d13264a79fe2d474ae62b4d",
+            "fisheye:2": "c6729ea79c0060c6a34d0f3ab3783c53a4ef09d642246396bf2132d88a7a548e",
+            "gyro:0": "83287199f3afcc44774fde6626a5524c28eeb84accca279f2de24f66e402ffb8",
+            "accel:0": "3e5c23ec2ee85841c50dd915a44e23eeecac217bc43f89cfe2fc2e0e212fa366"
+          },
+          "raw_clock_origin_spread_ms": 0.12109375,
+          "wheel_samples_expected": 120,
+          "wheel_lateness_p95_ms": 0.579983906209236,
+          "wheel_lateness_max_ms": 0.9054769980139099,
+          "wheel_usb_completion_lateness_p95_ms": 1.3826273006998235,
+          "wheel_usb_completion_lateness_max_ms": 2.1775529967271723,
+          "wheel_usb_call_p95_ms": 1.2233666973770594,
+          "wheel_usb_call_max_ms": 1.990879994991701
+        },
+        {
+          "label": "raw-2",
+          "status": "PASS_CAPTURE",
+          "counts": {
+            "accel:0": 375,
+            "gyro:0": 1197,
+            "fisheye:1": 180,
+            "fisheye:2": 180,
+            "pose:0": 1099
+          },
+          "raw_echo_matches": true,
+          "raw_echo_sha256": {
+            "fisheye:1": "e0984bc3b1e75855430f30749e5592a4156c545b4d13264a79fe2d474ae62b4d",
+            "fisheye:2": "c6729ea79c0060c6a34d0f3ab3783c53a4ef09d642246396bf2132d88a7a548e",
+            "gyro:0": "83287199f3afcc44774fde6626a5524c28eeb84accca279f2de24f66e402ffb8",
+            "accel:0": "3e5c23ec2ee85841c50dd915a44e23eeecac217bc43f89cfe2fc2e0e212fa366"
+          },
+          "raw_clock_origin_spread_ms": 0.131591796875,
+          "wheel_samples_expected": 0,
+          "wheel_lateness_p95_ms": null,
+          "wheel_lateness_max_ms": null,
+          "wheel_usb_completion_lateness_p95_ms": null,
+          "wheel_usb_completion_lateness_max_ms": null,
+          "wheel_usb_call_p95_ms": null,
+          "wheel_usb_call_max_ms": null
+        }
+      ],
+      "evaluation": null,
+      "interpretation": "Three full captures, then inner timeout137; final main report/GT metrics absent. Independent live recovery/readback passed.",
+      "fresh_live_recovery": {
+        "status": "PASS",
+        "streams": {
+          "Accel:0": {
+            "count": 320,
+            "sequence_gaps": 0,
+            "reordered": 0,
+            "nonfinite": 0
+          },
+          "Fisheye:1": {
+            "count": 148,
+            "sequence_gaps": 0,
+            "reordered": 0,
+            "nonfinite": 0
+          },
+          "Fisheye:2": {
+            "count": 148,
+            "sequence_gaps": 0,
+            "reordered": 0,
+            "nonfinite": 0
+          },
+          "Gyro:0": {
+            "count": 997,
+            "sequence_gaps": 0,
+            "reordered": 0,
+            "nonfinite": 0
+          },
+          "Pose:0": {
+            "count": 892,
+            "sequence_gaps": 0,
+            "reordered": 0,
+            "nonfinite": 0
+          }
+        }
+      }
+    },
+    {
+      "trial": "trial-9",
+      "controller_status": "MEASURED_REAL_FW",
+      "comparison_kind": "synthetic_zero_positive_control",
+      "wheel_variance": 4.445126050420168e-05,
+      "reset_between_arms": true,
+      "remote_exit_code": 0,
+      "source_sha256": {
+        "src/t265_reborn/__init__.py": "972b5da035a23cae0738962b9d17222cc083f30debe7f60a86a5db10a6748226",
+        "src/t265_reborn/cuda_depth.py": "f7d0288489233fd81cb76788ec82205dbd947ed048ce046a8347e89730fcb082",
+        "src/t265_reborn/depth.py": "bfb68b1c6f8a29d17121e78f25e90b5d561bc9ce4cac18e3eddd9c9fd1815c26",
+        "src/t265_reborn/geometry.py": "ff055cc0e7fcf2924736bccf047ac9643b9bf464b94136d749a22b312c72fd70",
+        "src/t265_reborn/mapping.py": "152a6540c962b8f7984170fe0a1d51ab9cfe3be7a63ef147caebaf5fc74c33fa",
+        "src/t265_reborn/model.py": "1d9493ec5c3ffe1f74f2d54aaca0957472418dad5976b91211c0397f5001bc21",
+        "src/t265_reborn/pipeline.py": "c42cec0c355fd5bfa8f325b8a24c7e06e197d31ad39f94bced2533f79616e5c6",
+        "src/t265_reborn/recording.py": "4afdc1426a5d347b87cb7421e0dec6b00ec77317d342f71530ab42d2f86fa376",
+        "src/t265_reborn/ros.py": "2ce17e71cfe8451bc8968a3eecdc1c238ddf7d394ffa1f026f6050a45a75902a",
+        "src/t265_reborn/sdk.py": "7cb0ecb4300568771b7736b0782186e11eb9d92fc2ac32b84607453ddc4be445",
+        "src/t265_reborn/sources.py": "0f0bec7c312362164386520d2e447290ea73df953fff3905d1a0420cbfe9439a",
+        "src/t265_reborn/verification.py": "da6eb059d2210bff67b6e594adabb450dd514c70326246eb1a02afbb162a1715",
+        "src/t265_reborn/viewer.py": "e102aaf01f269daea12d7c130f1a9a5f974cea273d94f8f8925e945b294815e6",
+        "src/t265_reborn/wheel.py": "f041cfd0c1554b4f172edb078cb1c88601a6f991f018ebf9a516ffc674add652",
+        "tools/openloris_sdk_bag.py": "c9c17400236e6e5918472b9be31bc5aa7393b9c43346937a0e5f0f8343af70fc",
+        "tools/wheel_fusion_metrics.py": "a08f7bf4e94082795e28f56ffdf8894d11a18fb918f5dd0dcc3fdb8981eb2d4e",
+        "tools/t265_wheel_loopback.py": "52397b64618a6e5375aba1ef4c061e5fd18f0d6286f748cbaab818505268a29f"
+      },
+      "runtime_reset_count": 4,
+      "calibration_restored_in_main_report": true,
+      "options_restored_in_main_report": true,
+      "independent_factory_calibration_readback": true,
+      "main_result_present": true,
+      "main_status": "CAPTURED_COMPARISON",
+      "source_calibration_readback": "PASS",
+      "case_summaries": [
+        {
+          "label": "raw-1",
+          "status": "PASS_CAPTURE",
+          "counts": {
+            "accel:0": 375,
+            "gyro:0": 1197,
+            "fisheye:1": 180,
+            "fisheye:2": 180,
+            "pose:0": 1103
+          },
+          "raw_echo_matches": true,
+          "raw_echo_sha256": {
+            "fisheye:1": "e0984bc3b1e75855430f30749e5592a4156c545b4d13264a79fe2d474ae62b4d",
+            "fisheye:2": "c6729ea79c0060c6a34d0f3ab3783c53a4ef09d642246396bf2132d88a7a548e",
+            "gyro:0": "83287199f3afcc44774fde6626a5524c28eeb84accca279f2de24f66e402ffb8",
+            "accel:0": "3e5c23ec2ee85841c50dd915a44e23eeecac217bc43f89cfe2fc2e0e212fa366"
+          },
+          "raw_clock_origin_spread_ms": 0.09765625,
+          "wheel_samples_expected": 0,
+          "wheel_lateness_p95_ms": null,
+          "wheel_lateness_max_ms": null,
+          "wheel_usb_completion_lateness_p95_ms": null,
+          "wheel_usb_completion_lateness_max_ms": null,
+          "wheel_usb_call_p95_ms": null,
+          "wheel_usb_call_max_ms": null
+        },
+        {
+          "label": "wheel-1",
+          "status": "PASS_CAPTURE",
+          "counts": {
+            "accel:0": 375,
+            "gyro:0": 1197,
+            "fisheye:1": 180,
+            "fisheye:2": 180,
+            "pose:0": 1098
+          },
+          "raw_echo_matches": true,
+          "raw_echo_sha256": {
+            "fisheye:1": "e0984bc3b1e75855430f30749e5592a4156c545b4d13264a79fe2d474ae62b4d",
+            "fisheye:2": "c6729ea79c0060c6a34d0f3ab3783c53a4ef09d642246396bf2132d88a7a548e",
+            "gyro:0": "83287199f3afcc44774fde6626a5524c28eeb84accca279f2de24f66e402ffb8",
+            "accel:0": "3e5c23ec2ee85841c50dd915a44e23eeecac217bc43f89cfe2fc2e0e212fa366"
+          },
+          "raw_clock_origin_spread_ms": 0.2060546875,
+          "wheel_samples_expected": 120,
+          "wheel_lateness_p95_ms": 0.4021625052700982,
+          "wheel_lateness_max_ms": 1.0329240030841902,
+          "wheel_usb_completion_lateness_p95_ms": 1.6444882054202024,
+          "wheel_usb_completion_lateness_max_ms": 3.9050400009728037,
+          "wheel_usb_call_p95_ms": 1.466796851309482,
+          "wheel_usb_call_max_ms": 3.688632001285441
+        },
+        {
+          "label": "raw-2",
+          "status": "PASS_CAPTURE",
+          "counts": {
+            "accel:0": 375,
+            "gyro:0": 1197,
+            "fisheye:1": 180,
+            "fisheye:2": 180,
+            "pose:0": 1099
+          },
+          "raw_echo_matches": true,
+          "raw_echo_sha256": {
+            "fisheye:1": "e0984bc3b1e75855430f30749e5592a4156c545b4d13264a79fe2d474ae62b4d",
+            "fisheye:2": "c6729ea79c0060c6a34d0f3ab3783c53a4ef09d642246396bf2132d88a7a548e",
+            "gyro:0": "83287199f3afcc44774fde6626a5524c28eeb84accca279f2de24f66e402ffb8",
+            "accel:0": "3e5c23ec2ee85841c50dd915a44e23eeecac217bc43f89cfe2fc2e0e212fa366"
+          },
+          "raw_clock_origin_spread_ms": 0.22412109375,
+          "wheel_samples_expected": 0,
+          "wheel_lateness_p95_ms": null,
+          "wheel_lateness_max_ms": null,
+          "wheel_usb_completion_lateness_p95_ms": null,
+          "wheel_usb_completion_lateness_max_ms": null,
+          "wheel_usb_call_p95_ms": null,
+          "wheel_usb_call_max_ms": null
+        },
+        {
+          "label": "wheel-2",
+          "status": "PASS_CAPTURE",
+          "counts": {
+            "accel:0": 375,
+            "gyro:0": 1197,
+            "fisheye:1": 180,
+            "fisheye:2": 180,
+            "pose:0": 1098
+          },
+          "raw_echo_matches": true,
+          "raw_echo_sha256": {
+            "fisheye:1": "e0984bc3b1e75855430f30749e5592a4156c545b4d13264a79fe2d474ae62b4d",
+            "fisheye:2": "c6729ea79c0060c6a34d0f3ab3783c53a4ef09d642246396bf2132d88a7a548e",
+            "gyro:0": "83287199f3afcc44774fde6626a5524c28eeb84accca279f2de24f66e402ffb8",
+            "accel:0": "3e5c23ec2ee85841c50dd915a44e23eeecac217bc43f89cfe2fc2e0e212fa366"
+          },
+          "raw_clock_origin_spread_ms": 0.14599609375,
+          "wheel_samples_expected": 120,
+          "wheel_lateness_p95_ms": 0.513098448573146,
+          "wheel_lateness_max_ms": 1.0724550011218525,
+          "wheel_usb_completion_lateness_p95_ms": 1.8606463036121568,
+          "wheel_usb_completion_lateness_max_ms": 4.06652800302254,
+          "wheel_usb_call_p95_ms": 1.6113732443045592,
+          "wheel_usb_call_max_ms": 3.641704002802726
+        }
+      ],
+      "evaluation": {
+        "groundtruth": "Official Office OptiTrack mocap; gt_map -> base_link transformed to the chosen pose gauge",
+        "common_grid_hz": 50,
+        "common_poses": 263,
+        "common_interval_s": [
+          0.751029052734375,
+          5.99102905273438
+        ],
+        "confidence_filter": "Vendor category>=2; not calibrated uncertainty",
+        "warmup_excluded_s": 0.75,
+        "gt_metrics": {
+          "raw-1": {
+            "associated_poses": 263,
+            "span_s": 5.240000000000005,
+            "ate_rmse_m": 0.017771054548222937,
+            "ate_max_m": 0.035061752478808814,
+            "alignment": "SE3 translation/rotation; no scale fit",
+            "first_pose_alignment_ate_rmse_m": 0.028987896762704145,
+            "alignment_singular_values": [
+              28.11020051291292,
+              0.1508563566242898,
+              1.7207025693690597e-05
+            ],
+            "rpe_delta_s": 1.0,
+            "rpe_pairs": 213,
+            "rpe_translation_rmse_m": 0.014549342396620962,
+            "rpe_rotation_rmse_deg": 0.3598521553300504,
+            "maximum_association_gap_s": 0.025
+          },
+          "wheel-1": {
+            "associated_poses": 263,
+            "span_s": 5.240000000000005,
+            "ate_rmse_m": 0.21586782983822553,
+            "ate_max_m": 0.41214812334002315,
+            "alignment": "SE3 translation/rotation; no scale fit",
+            "first_pose_alignment_ate_rmse_m": 0.3121809832053024,
+            "alignment_singular_values": [
+              8.696986665611949,
+              0.048816783948422295,
+              3.553838172524248e-06
+            ],
+            "rpe_delta_s": 1.0,
+            "rpe_pairs": 213,
+            "rpe_translation_rmse_m": 0.15003779425903555,
+            "rpe_rotation_rmse_deg": 0.555080329847675,
+            "maximum_association_gap_s": 0.025
+          },
+          "raw-2": {
+            "associated_poses": 263,
+            "span_s": 5.240000000000005,
+            "ate_rmse_m": 0.017990232697733935,
+            "ate_max_m": 0.03536493064950779,
+            "alignment": "SE3 translation/rotation; no scale fit",
+            "first_pose_alignment_ate_rmse_m": 0.029843502875419006,
+            "alignment_singular_values": [
+              28.129676683980623,
+              0.15032071256953394,
+              1.633767118263531e-05
+            ],
+            "rpe_delta_s": 1.0,
+            "rpe_pairs": 213,
+            "rpe_translation_rmse_m": 0.014637707608542308,
+            "rpe_rotation_rmse_deg": 0.3758706226316328,
+            "maximum_association_gap_s": 0.025
+          },
+          "wheel-2": {
+            "associated_poses": 263,
+            "span_s": 5.240000000000005,
+            "ate_rmse_m": 0.16564220016873718,
+            "ate_max_m": 0.35802992514426457,
+            "alignment": "SE3 translation/rotation; no scale fit",
+            "first_pose_alignment_ate_rmse_m": 0.22607333905351698,
+            "alignment_singular_values": [
+              13.208304540339796,
+              0.050819507103240555,
+              3.938503998259078e-05
+            ],
+            "rpe_delta_s": 1.0,
+            "rpe_pairs": 213,
+            "rpe_translation_rmse_m": 0.1226229860636535,
+            "rpe_rotation_rmse_deg": 0.4839681400279282,
+            "maximum_association_gap_s": 0.025
+          }
+        },
+        "raw_wheel_differences": {
+          "raw_vs_wheel_1": {
+            "associated_poses": 263,
+            "span_s": 5.240000000000005,
+            "ate_rmse_m": 0.23356889245382023,
+            "ate_max_m": 0.4467312389310707,
+            "alignment": "SE3 translation/rotation; no scale fit",
+            "first_pose_alignment_ate_rmse_m": 0.33932458869460286,
+            "alignment_singular_values": [
+              9.162832329919208,
+              0.052350381836760836,
+              1.692414255013211e-05
+            ],
+            "rpe_delta_s": 1.0,
+            "rpe_pairs": 213,
+            "rpe_translation_rmse_m": 0.1624949789172535,
+            "rpe_rotation_rmse_deg": 0.448033555163073,
+            "maximum_association_gap_s": 0.025
+          },
+          "raw_vs_wheel_2": {
+            "associated_poses": 263,
+            "span_s": 5.240000000000005,
+            "ate_rmse_m": 0.18352266543117848,
+            "ate_max_m": 0.3929370681281986,
+            "alignment": "SE3 translation/rotation; no scale fit",
+            "first_pose_alignment_ate_rmse_m": 0.253657450757378,
+            "alignment_singular_values": [
+              13.919232156628992,
+              0.05428284819386424,
+              0.0001830013283716718
+            ],
+            "rpe_delta_s": 1.0,
+            "rpe_pairs": 213,
+            "rpe_translation_rmse_m": 0.13498172767744052,
+            "rpe_rotation_rmse_deg": 0.3993756212694547,
+            "maximum_association_gap_s": 0.025
+          }
+        },
+        "raw_repeat_difference": {
+          "associated_poses": 263,
+          "span_s": 5.240000000000005,
+          "ate_rmse_m": 0.0003929952745878513,
+          "ate_max_m": 0.0011263223407182873,
+          "alignment": "SE3 translation/rotation; no scale fit",
+          "first_pose_alignment_ate_rmse_m": 0.0021915718673913786,
+          "alignment_singular_values": [
+            29.676904842461962,
+            0.16108525958898112,
+            0.00011208146749187457
+          ],
+          "rpe_delta_s": 1.0,
+          "rpe_pairs": 213,
+          "rpe_translation_rmse_m": 0.0005261381915067756,
+          "rpe_rotation_rmse_deg": 0.0359759395424889,
+          "maximum_association_gap_s": 0.025
+        },
+        "wheel_repeat_difference": {
+          "associated_poses": 263,
+          "span_s": 5.240000000000005,
+          "ate_rmse_m": 0.05774113647375184,
+          "ate_max_m": 0.07353829339678941,
+          "alignment": "SE3 translation/rotation; no scale fit",
+          "first_pose_alignment_ate_rmse_m": 0.092127023359302,
+          "alignment_singular_values": [
+            4.49786664448219,
+            0.01734160421396033,
+            4.279940421339286e-05
+          ],
+          "rpe_delta_s": 1.0,
+          "rpe_pairs": 213,
+          "rpe_translation_rmse_m": 0.046482645665634204,
+          "rpe_rotation_rmse_deg": 0.2552379560593844,
+          "maximum_association_gap_s": 0.025
+        },
+        "firmware_wheel_effect": "NOT_ESTABLISHED",
+        "effect_threshold_m": 0.27638107007790597,
+        "effect_rule": "Before trial: each paired first-pose-aligned difference>max(1mm,3x maximum repeat difference); pilot heuristic, not a significance test",
+        "wheel_minus_raw_median_ate_rmse_m": 0.17287437138050293,
+        "wheel_minus_raw_median_rpe_translation_rmse_m": 0.12173686515876288,
+        "limitations": [
+          "One6s sequence and two repeats per arm do not establish general accuracy improvement",
+          "Wheel timestamp is paced against raw echo; SDK firmware timestamps wheel packets on receipt",
+          "Dataset extrinsic calibration uncertainty and temperature samples are not fully characterized"
+        ],
+        "comparison_kind": "synthetic_zero_positive_control"
+      },
+      "interpretation": "Four isolated synthetic zero captures; large response observed, variable zero-arm repeats fail same predeclared gate. No real encoder benefit claim.",
+      "arm_isolation_checks": [
+        {
+          "after": "raw-1",
+          "calibration_restored": true,
+          "tracking_options_restored": true,
+          "errors": [],
+          "fresh_original_calibration_readback": true,
+          "source_calibration_reapplied_readback": "PASS",
+          "wheel_config_transport_ok": true
+        },
+        {
+          "after": "wheel-1",
+          "calibration_restored": true,
+          "tracking_options_restored": true,
+          "errors": [],
+          "fresh_original_calibration_readback": true,
+          "source_calibration_reapplied_readback": "PASS",
+          "wheel_config_transport_ok": true
+        },
+        {
+          "after": "raw-2",
+          "calibration_restored": true,
+          "tracking_options_restored": true,
+          "errors": [],
+          "fresh_original_calibration_readback": true,
+          "source_calibration_reapplied_readback": "PASS",
+          "wheel_config_transport_ok": true
+        }
+      ],
+      "tracking_options_during_capture": {
+        "requested": {
+          "enable_map_preservation": false,
+          "enable_mapping": false,
+          "enable_relocalization": false,
+          "enable_pose_jumping": false,
+          "enable_dynamic_calibration": false
+        },
+        "readable": {
+          "enable_mapping": 0.0,
+          "enable_dynamic_calibration": 0.0
+        },
+        "unavailable_after_parent_change": [
+          "enable_map_preservation",
+          "enable_relocalization",
+          "enable_pose_jumping"
+        ]
+      },
+      "fresh_live_recovery": {
+        "status": "PASS",
+        "streams": {
+          "Accel:0": {
+            "count": 320,
+            "sequence_gaps": 0,
+            "reordered": 0,
+            "nonfinite": 0
+          },
+          "Fisheye:1": {
+            "count": 148,
+            "sequence_gaps": 0,
+            "reordered": 0,
+            "nonfinite": 0
+          },
+          "Fisheye:2": {
+            "count": 148,
+            "sequence_gaps": 0,
+            "reordered": 0,
+            "nonfinite": 0
+          },
+          "Gyro:0": {
+            "count": 997,
+            "sequence_gaps": 0,
+            "reordered": 0,
+            "nonfinite": 0
+          },
+          "Pose:0": {
+            "count": 892,
+            "sequence_gaps": 0,
+            "reordered": 0,
+            "nonfinite": 0
+          }
+        }
+      }
+    }
+  ],
+  "next_actions": [
+    "Reuse captured public raw/new firmware pose through the neutral recording/depth/geometric APIs; no GT-derived wheel input",
+    "If a continuity failure recurs, inspect the first structured anomaly and private SDK allocation log before changing transport",
+    "Any future scene/weight/long-run study needs a separate bounded protocol; preserve predeclared gates"
+  ],
+  "limitations": [
+    "One6s predominantly planar trajectory, no depth/map ground truth",
+    "Two repeats and3x rule are a pilot heuristic, not a significance test",
+    "Wheel API has no timestamp argument or firmware config acknowledgment; host completion is not internal fusion timing",
+    "Incomplete trial8 is not salvaged as a passed comparison",
+    "No physical encoder hardware, end-to-end latency, power or generalization claims"
+  ]
+}

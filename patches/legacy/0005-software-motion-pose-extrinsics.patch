@@ -1,0 +1,21 @@
+T265 Reborn modification to librealsense v2.50.0 (2026-10-02): software motion pose extrinsics.
+See patches/README.md for original notices and scope.
+
+--- a/src/software-device.cpp
++++ b/src/software-device.cpp
+@@ -334,6 +334,7 @@
+         frame->attach_continuation(frame_continuation{ [=]() {
+             software_frame.deleter(software_frame.data);
+         }, software_frame.data });
++        dynamic_cast<software_device*>(_owner)->register_extrinsic(*software_frame.profile->profile);
+         _source.invoke_callback(frame);
+     }
+ 
+@@ -367,6 +368,7 @@
+         frame->attach_continuation(frame_continuation{ [=]() {
+             software_frame.deleter(software_frame.data);
+         }, software_frame.data });
++        dynamic_cast<software_device*>(_owner)->register_extrinsic(*software_frame.profile->profile);
+         _source.invoke_callback(frame);
+     }
+ 

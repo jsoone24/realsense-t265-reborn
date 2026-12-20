@@ -1,0 +1,46 @@
+{
+  "status": "PASS_REAL_HW",
+  "unit_tests": 37,
+  "sdk_entry": {
+    "status": "PASS_SOFTWARE_BAG_ENTRY_OWNERSHIP",
+    "first_frames": 12,
+    "fresh_sessions_frames": [
+      12,
+      12
+    ],
+    "active_nested_entry_rejected_before_owner_replacement": true,
+    "closed_entry_rejected": true,
+    "native_owners_released": true,
+    "bag_sha256": "0fafd09780986c69f2e3939eaa03720500243078a911cc6f5e483831002f5555",
+    "camera_opened": false,
+    "calibration_write": false,
+    "sdk_reset": false
+  },
+  "source_hashes": {
+    "src/t265_reborn/sdk.py": "72f5fd49849efc66775188b022d0d1390251128c505f7e14fe278ca8a8f37ac0",
+    "tests/test_sdk_entry.py": "4277e43c8970efe404458e843fc1aaa33def73c059ef15ed95569da800f62fd7",
+    "tests/check_sdk_source_entry.py": "6a18dd35c87549530b7fc984cc55fc0859c72db03db9e4b8619ac7f69cbfdd49"
+  },
+  "archive_bytes": 32808,
+  "execution_exit": 0,
+  "result_sha256": "e22e1b88190461e02fa962f947312e4abc67506abaa2f09ba3382ea2f8724b06",
+  "own_ssh_close_exit": 0,
+  "own_ssh_socket_present": false,
+  "close_wall_s": 0.005233058996964246,
+  "scope": "actual Nano synthetic software input; physical camera unopened",
+  "new_peak_rss": "NOT_MEASURED",
+  "remote_cap_s": 45,
+  "address_space_cap_bytes": 1073741824,
+  "base_commit": "private-revision-54",
+  "date_utc": "2026-10-03",
+  "private_evidence_root": "private/nano-final/20261003T144029Z",
+  "protocol_and_cleanup_root": "private/core-audit/nano-source-entry-20261003",
+  "probe_sha256": "a948fb5dedbfd28a86ae06e721e1dee3307a999ec3910e96719c160c798df814",
+  "own_master_shell_exit": 1,
+  "own_master_shell_output": "terminal mode restore only; control-exit0 and socket absence verified separately",
+  "cleanup_wrapper_first_failure": "KeyError target before action; corrected using established SSH argv destination",
+  "new_live_camera_claim": false,
+  "source_media_transferred": false,
+  "new_download_bytes": 0,
+  "thread_limit_scope": "OpenCV/OpenBLAS/OMP compute workers set to1; native SDK runtime threads are not a single OS-thread guarantee"
+}

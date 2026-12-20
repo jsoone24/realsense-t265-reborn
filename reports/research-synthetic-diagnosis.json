@@ -1,0 +1,372 @@
+{
+  "schema": 1,
+  "status": "MEASURED_COMPONENT_DIAGNOSIS_ORIGINAL_GATE_REMAINS_FAIL",
+  "interpretation": "The fractional-render/LK subsystem is the dominant supported candidate for this fixture endpoint error; interpolation vs LK details remain unisolated. No general VO accuracy claim.",
+  "protocol": {
+    "schema": 1,
+    "declared_utc": "2026-10-03 13:33 UTC",
+    "task_start_utc": "2026-10-03 13:31:54 UTC",
+    "hard_deadline_utc": "2026-10-03 13:41:54 UTC",
+    "status": "FROZEN_BEFORE_COMPONENT_OUTCOMES",
+    "per_experiment_timeout_s": 120,
+    "address_space_limit_bytes": 1073741824,
+    "thread_count": 1,
+    "new_evidence_limit_bytes": 16777216,
+    "new_download_bytes": 0,
+    "frames": 20,
+    "seed": 7,
+    "plane_m": 2,
+    "original_motion_m_per_step": 0.003,
+    "original_ideal_flow_px_per_step": [
+      -0.24,
+      0
+    ],
+    "variants": [
+      {
+        "id": "actual_depth_actual_lk",
+        "oracle": false,
+        "purpose": "Original pipeline with unchanged feature/LK/PnP settings; collect flow/depth/pose components"
+      },
+      {
+        "id": "oracle_depth_actual_lk",
+        "oracle": true,
+        "purpose": "Same observed feature/flow arrays; replace 3D depth with known2m only"
+      },
+      {
+        "id": "actual_depth_oracle_flow",
+        "oracle": true,
+        "purpose": "Same features and observed stereo depth; replace tracked current pixels with exact -.24px temporal flow"
+      },
+      {
+        "id": "oracle_depth_oracle_flow",
+        "oracle": true,
+        "purpose": "Known2m depth and exact -.24px flow through fixed PnP and composition"
+      },
+      {
+        "id": "integer_render_actual_depth_lk",
+        "oracle": false,
+        "purpose": "Same texture/calibration/plane with1px renderer step=.0125m; fixed image/depth/LK/PnP pipeline"
+      }
+    ],
+    "unchanged_quality_assertion": "abs(endpoint_x-.057)<.003 remains original requirement; no new gate tuned",
+    "original_snapshot": {
+      "experiments/research_integrity_vo.py": "82ada48bab6f958b74b4c6836e6813d8364b382a2285a21be3bc01be86c23eea",
+      "experiments/research_integrity_config.json": "1c58597c1446f05e537f03d087f8cac6c2d52783f9c700d781bf85054ee23011",
+      "experiments/research_integrity_cumulative.py": "2c8e1b0be878a7d2f49efd07f6c043366c75f071b3c14c3835e58012cd408356",
+      "experiments/research_integrity_checks.py": "27ac4533ddbda3e157c1a3b0f7e55e5bb81fc106d32f6eb2477dc1abcd062034",
+      "reports/research-integrity.md": "cd4f8ad66b586dfd07123acf04ccbef2158a6921849e073b2015c19754bb85c8",
+      "reports/research-integrity.json": "069c8a683511440edd0425f4173d8b36901d46b5d0eb36333796c94a3e9b3760"
+    },
+    "limits": "No original file/core edit; no real run/hardware/Nano/SSH/SDK/data download. Oracle component results are not operational VO performance."
+  },
+  "protocol_sha256": "888c5e98283c230f7a60c520fb0a864a3a41c42025a5e2357fae0616012ccdfc",
+  "diagnosis_source_sha256": "be254489c06c9a5b21b2119537c4d95c6d0ed56f1be5d7fe5cb7cdaeb2f74616",
+  "measurement_sha256": "b6b7d28fdb4c74a57f68cde5323796930ece29a39d2cd89d7145815a501eb104",
+  "execution_json_sha256": "2b05e4a7013a9e40280a6413170edfbe83f37c70df0f2f2a1517c11294d741f9",
+  "fixed_pnp_source_sha256": "82ada48bab6f958b74b4c6836e6813d8364b382a2285a21be3bc01be86c23eea",
+  "groups": [
+    {
+      "variants": [
+        {
+          "variant": "actual_depth_actual_lk",
+          "oracle_component": false,
+          "tracked_steps": 19,
+          "failed_steps": [],
+          "connected": true,
+          "expected_endpoint_x_m": 0.057,
+          "estimated_endpoint_m": [
+            0.06164717193370928,
+            0.0001570397499406289,
+            0.00013208039894408943
+          ],
+          "endpoint_x_error_m": 0.004647171933709275,
+          "endpoint_translation_error_m": 0.004651700086667438,
+          "end_rotation_deg": 0.07084326915216031,
+          "original_3mm_endpoint_gate": "FAIL",
+          "partial_composition_invalid_if_fail": false
+        },
+        {
+          "variant": "oracle_depth_actual_lk",
+          "oracle_component": true,
+          "tracked_steps": 19,
+          "failed_steps": [],
+          "connected": true,
+          "expected_endpoint_x_m": 0.057,
+          "estimated_endpoint_m": [
+            0.061647407414227834,
+            0.0001816049965731104,
+            0.00013292553989268808
+          ],
+          "endpoint_x_error_m": 0.004647407414227832,
+          "endpoint_translation_error_m": 0.004652853452211439,
+          "end_rotation_deg": 0.07098279444777918,
+          "original_3mm_endpoint_gate": "FAIL",
+          "partial_composition_invalid_if_fail": false
+        },
+        {
+          "variant": "actual_depth_oracle_flow",
+          "oracle_component": true,
+          "tracked_steps": 19,
+          "failed_steps": [],
+          "connected": true,
+          "expected_endpoint_x_m": 0.057,
+          "estimated_endpoint_m": [
+            0.05700457749273955,
+            -2.0674740087153676e-05,
+            -7.393632136531739e-07
+          ],
+          "endpoint_x_error_m": 4.577492739549216e-06,
+          "endpoint_translation_error_m": 2.118832167524574e-05,
+          "end_rotation_deg": 0.0005951108630130078,
+          "original_3mm_endpoint_gate": "PASS",
+          "partial_composition_invalid_if_fail": false
+        },
+        {
+          "variant": "oracle_depth_oracle_flow",
+          "oracle_component": true,
+          "tracked_steps": 19,
+          "failed_steps": [],
+          "connected": true,
+          "expected_endpoint_x_m": 0.057,
+          "estimated_endpoint_m": [
+            0.057000332139927404,
+            2.2788479856384682e-07,
+            5.395251423691634e-08
+          ],
+          "endpoint_x_error_m": 3.3213992740172005e-07,
+          "endpoint_translation_error_m": 4.0639794116529375e-07,
+          "end_rotation_deg": 1.0965058165040593e-05,
+          "original_3mm_endpoint_gate": "PASS",
+          "partial_composition_invalid_if_fail": false
+        }
+      ],
+      "observed_lk_dx": {
+        "count": 3527,
+        "mean": -0.2703841831043958,
+        "median": -0.2791404724121094,
+        "rms": 0.27217652642671025,
+        "min": -0.3332672119140625,
+        "max": -0.196014404296875,
+        "p05": -0.31673736572265626,
+        "p95": -0.2173393249511719
+      },
+      "observed_lk_dy": {
+        "count": 3527,
+        "mean": 0.0003687161408303512,
+        "median": 0.0002288818359375,
+        "rms": 0.00473806471767201,
+        "min": -0.02034759521484375,
+        "max": 0.019012451171875,
+        "p05": -0.007454681396484374,
+        "p95": 0.008488845825195306
+      },
+      "observed_feature_depth_m": {
+        "count": 3527,
+        "mean": 1.999917241882798,
+        "median": 2.0,
+        "rms": 1.9999179447781856,
+        "min": 1.9692307710647583,
+        "max": 2.0317461490631104,
+        "p05": 2.0,
+        "p95": 2.0
+      },
+      "ideal_flow_per_step_px": [
+        -0.24,
+        0.0
+      ],
+      "stereo_K": [
+        [
+          160.0,
+          0.0,
+          96.0
+        ],
+        [
+          0.0,
+          160.0,
+          64.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "baseline_m": 0.1,
+      "backend": "opencv-sgbm-cpu/native-depth-cpu",
+      "original_function_equivalence_max_abs": 0.0,
+      "component_rows_sha256": "743a34c8eaa498058a13ef5410d1a1ac3f2b69f0933a6b5870910808997df589"
+    },
+    {
+      "variants": [
+        {
+          "variant": "integer_render_actual_depth_lk",
+          "oracle_component": false,
+          "tracked_steps": 19,
+          "failed_steps": [],
+          "connected": true,
+          "expected_endpoint_x_m": 0.23750000000000002,
+          "estimated_endpoint_m": [
+            0.2374583697404276,
+            -5.541135979251082e-05,
+            -1.4685071909635723e-05
+          ],
+          "endpoint_x_error_m": -4.163025957240607e-05,
+          "endpoint_translation_error_m": 7.084595008264173e-05,
+          "end_rotation_deg": 0.0017998170387125512,
+          "original_3mm_endpoint_gate": "NOT_ORIGINAL_FIXTURE",
+          "partial_composition_invalid_if_fail": false
+        }
+      ],
+      "observed_lk_dx": {
+        "count": 3513,
+        "mean": -0.9999889734291535,
+        "median": -1.0,
+        "rms": 0.9999891144125476,
+        "min": -1.00164794921875,
+        "max": -0.9983367919921875,
+        "p05": -1.0008392333984375,
+        "p95": -0.9990615844726562
+      },
+      "observed_lk_dy": {
+        "count": 3513,
+        "mean": -3.207283009160729e-06,
+        "median": 7.62939453125e-06,
+        "rms": 0.000499219755598409,
+        "min": -0.0016021728515625,
+        "max": 0.00147247314453125,
+        "p05": -0.0008422851562499998,
+        "p95": 0.0008360862731933575
+      },
+      "observed_feature_depth_m": {
+        "count": 3513,
+        "mean": 1.9999742169275672,
+        "median": 2.0,
+        "rms": 1.9999746686156947,
+        "min": 1.9844961166381836,
+        "max": 2.0317461490631104,
+        "p05": 2.0,
+        "p95": 2.0
+      },
+      "ideal_flow_per_step_px": [
+        -1.0,
+        0.0
+      ],
+      "stereo_K": [
+        [
+          160.0,
+          0.0,
+          96.0
+        ],
+        [
+          0.0,
+          160.0,
+          64.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "baseline_m": 0.1,
+      "backend": "opencv-sgbm-cpu/native-depth-cpu",
+      "original_function_equivalence_max_abs": 0.0,
+      "component_rows_sha256": "be23844be7b86af9d962ac562b5bbad97a99a657f90c9d634c1425a71eb9443a"
+    }
+  ],
+  "backend": "OpenCV SGBM/LK/PnP CPU and native depth converter",
+  "versions": {
+    "python": "3.12.3",
+    "numpy": "1.26.4",
+    "opencv": "4.10.0"
+  },
+  "actual_imported_source": {
+    "t265_reborn.depth": {
+      "relative_path": "src/t265_reborn/depth.py",
+      "sha256": "02f301b37854b8a44accda3e77ef94cb0ac4cadb6e9af0a700229bb0679d199b"
+    },
+    "t265_reborn.sources": {
+      "relative_path": "src/t265_reborn/sources.py",
+      "sha256": "0f0bec7c312362164386520d2e447290ea73df953fff3905d1a0420cbfe9439a"
+    },
+    "t265_reborn.model": {
+      "relative_path": "src/t265_reborn/model.py",
+      "sha256": "1d9493ec5c3ffe1f74f2d54aaca0957472418dad5976b91211c0397f5001bc21"
+    },
+    "t265_reborn.geometry": {
+      "relative_path": "src/t265_reborn/geometry.py",
+      "sha256": "3b5c097652a0d44b7cfc00e4c61d83f05c5d8467742da7193ea44c9fe8e6a81e"
+    }
+  },
+  "component_effects": {
+    "oracle_depth_change_endpoint_x_m": 2.354805185567077e-07,
+    "oracle_flow_with_actual_depth_endpoint_x_error_m": 4.577492739549216e-06,
+    "oracle_both_endpoint_x_error_m": 3.3213992740172005e-07,
+    "integer_control_endpoint_x_error_m": -4.163025957240607e-05,
+    "original_lk_dx_mean_px": -0.2703841831043958,
+    "original_ideal_flow_dx_px": -0.24,
+    "integer_lk_dx_mean_px": -0.9999889734291535,
+    "integer_ideal_flow_dx_px": -1,
+    "original_feature_depth_mean_m": 1.999917241882798
+  },
+  "conclusions": [
+    "Original pipeline failure reproduced exactly:57mm intended X motion\u219261.6471719337mm; unchanged3mm endpoint requirement FAIL.",
+    "Replacing feature Z with exact2m changes endpoint by0.00023548mm and retains failure, so stereo metric scale is not the dominant supported explanation in this plane fixture.",
+    "Replacing tracked flow with exact -.24px while retaining observed stereo Z reduces endpoint X error from4.647mm to0.004577mm; both oracles give0.000332mm.",
+    "Fixed PnP/composition receives the same feature layout/calibration; exact-flow cases are numerically accurate. Those oracle cases diagnose plumbing/conditioning under ideal data; they are not operational VO performance.",
+    "Integer1px same-texture/calibration/plane control gives237.5\u2192237.45837mm, with average LK dx -.999989px. It changes speed/distance/render phase, so it is a control rather than a matched57mm repair.",
+    "Original observed LK dx average -.270384px differs from declared -.24px; the shared fractional image render/LK system is implicated. No separate float renderer, interpolation correction, LK implementation swap or threshold sweep was tested.",
+    "No raw real trajectory rerun, ground truth supplied to live estimator, hardware/SDK initialization, core/source/calibration/assertion edits, or new downloads. Prior real results and integrity NOT_ESTABLISHED stand."
+  ],
+  "budget": {
+    "task_start_utc": "2026-10-03T13:31:54Z",
+    "hard_deadline_utc": "2026-10-03T13:41:54Z",
+    "report_created_utc": "2026-10-03T13:39:08.733949+00:00",
+    "task_elapsed_s_at_report": 434.733949,
+    "experiment_wall_s": 0.68643108499964,
+    "experiment_inner_s": 0.5360768350001308,
+    "max_rss_kib": 66912,
+    "address_space_limit_bytes": 1073741824,
+    "per_experiment_timeout_s": 120,
+    "work_deadline_s": 110,
+    "thread_count": 1,
+    "evidence_limit_bytes": 16777216,
+    "actual_private_evidence_bytes": 136229,
+    "new_download_bytes": 0
+  },
+  "validation": {
+    "original_function_equivalence_max_abs": [
+      0.0,
+      0.0
+    ],
+    "all_observed_steps_tracked": true,
+    "original_six_files_unchanged": true,
+    "original_quality_requirement_status": "FAIL",
+    "oracle_success_is_not_vo_success": true
+  },
+  "reproduction_command": [
+    "env",
+    "OPENBLAS_NUM_THREADS=1",
+    "OMP_NUM_THREADS=1",
+    "MKL_NUM_THREADS=1",
+    "prlimit",
+    "--as=1073741824",
+    "--",
+    "timeout",
+    "120s",
+    "bash",
+    "scripts/python_legacy.sh",
+    "-B",
+    "experiments/research_synthetic_diagnosis.py",
+    "--output",
+    "private/research-synthetic-diagnosis/new-run"
+  ],
+  "evidence": "private/research-synthetic-diagnosis/{execution.json,component-1/result.json,component-1/original-components.json,component-1/integer-components.json}",
+  "limitations": "One seed and planar fixture; real natural failures unchanged. Paired oracle substitutions do not isolate renderer interpolation vs LK photometric bias nor guarantee PnP conditioning for other geometries. Integer motion different from original.",
+  "references": [
+    {
+      "path": "reports/research-integrity.json",
+      "sha256": "069c8a683511440edd0425f4173d8b36901d46b5d0eb36333796c94a3e9b3760"
+    }
+  ]
+}

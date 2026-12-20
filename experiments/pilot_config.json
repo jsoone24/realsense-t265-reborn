@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "frames": 60,
+  "validation_seed": 11,
+  "test_seeds": [21, 22, 23],
+  "jump_frames": [10, 19, 28, 37, 46, 55],
+  "jump_m": 0.18,
+  "inspection_cap": 15,
+  "residual_threshold_px": 2.0,
+  "fixed_period": 4,
+  "rule_motion_m": 0.08,
+  "rule_confidence_max": 1,
+  "scene": "2m synthetic textured plane; no T265 firmware simulation",
+  "budget_scope": "identical depth/map settings, fixed/rule <=15 inspections; wall time measured separately, always is uncapped comparison"
+}

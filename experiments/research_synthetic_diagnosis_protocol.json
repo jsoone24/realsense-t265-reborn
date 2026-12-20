@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "declared_utc": "2026-10-03 13:33 UTC",
+  "task_start_utc": "2026-10-03 13:31:54 UTC",
+  "hard_deadline_utc": "2026-10-03 13:41:54 UTC",
+  "status": "FROZEN_BEFORE_COMPONENT_OUTCOMES",
+  "per_experiment_timeout_s": 120,
+  "address_space_limit_bytes": 1073741824,
+  "thread_count": 1,
+  "new_evidence_limit_bytes": 16777216,
+  "new_download_bytes": 0,
+  "frames": 20,
+  "seed": 7,
+  "plane_m": 2,
+  "original_motion_m_per_step": 0.003,
+  "original_ideal_flow_px_per_step": [
+    -0.24,
+    0
+  ],
+  "variants": [
+    {
+      "id": "actual_depth_actual_lk",
+      "oracle": false,
+      "purpose": "Original pipeline with unchanged feature/LK/PnP settings; collect flow/depth/pose components"
+    },
+    {
+      "id": "oracle_depth_actual_lk",
+      "oracle": true,
+      "purpose": "Same observed feature/flow arrays; replace 3D depth with known2m only"
+    },
+    {
+      "id": "actual_depth_oracle_flow",
+      "oracle": true,
+      "purpose": "Same features and observed stereo depth; replace tracked current pixels with exact -.24px temporal flow"
+    },
+    {
+      "id": "oracle_depth_oracle_flow",
+      "oracle": true,
+      "purpose": "Known2m depth and exact -.24px flow through fixed PnP and composition"
+    },
+    {
+      "id": "integer_render_actual_depth_lk",
+      "oracle": false,
+      "purpose": "Same texture/calibration/plane with1px renderer step=.0125m; fixed image/depth/LK/PnP pipeline"
+    }
+  ],
+  "unchanged_quality_assertion": "abs(endpoint_x-.057)<.003 remains original requirement; no new gate tuned",
+  "original_snapshot": {
+    "experiments/research_integrity_vo.py": "82ada48bab6f958b74b4c6836e6813d8364b382a2285a21be3bc01be86c23eea",
+    "experiments/research_integrity_config.json": "1c58597c1446f05e537f03d087f8cac6c2d52783f9c700d781bf85054ee23011",
+    "experiments/research_integrity_cumulative.py": "2c8e1b0be878a7d2f49efd07f6c043366c75f071b3c14c3835e58012cd408356",
+    "experiments/research_integrity_checks.py": "27ac4533ddbda3e157c1a3b0f7e55e5bb81fc106d32f6eb2477dc1abcd062034",
+    "reports/research-integrity.md": "cd4f8ad66b586dfd07123acf04ccbef2158a6921849e073b2015c19754bb85c8",
+    "reports/research-integrity.json": "069c8a683511440edd0425f4173d8b36901d46b5d0eb36333796c94a3e9b3760"
+  },
+  "limits": "No original file/core edit; no real run/hardware/Nano/SSH/SDK/data download. Oracle component results are not operational VO performance."
+}

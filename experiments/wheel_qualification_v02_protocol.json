@@ -1,0 +1,50 @@
+{
+  "name": "wheel-qualification-v02",
+  "written_utc": "2026-10-04T02:36:00Z",
+  "written_before_segment_outcomes": true,
+  "known_before_writing": "Frozen whole-run results only: Office1-7 PASS_REPEAT_PILOT with lower ATE/RPE; Office1-5 NOT_ESTABLISHED; Office1-6 INVALID; tracker-confidence category counts per arm. No segment-level wheel-minus-raw value had been computed.",
+  "frozen_baselines_unchanged": true,
+  "new_firmware_trials": false,
+  "runs_for_outcome_statistics": ["office1-5-45s", "office1-7-35s"],
+  "runs_descriptive_only": {"office1-6-35s": "INVALID comparison (duplicate wheel-2 pose timestamp). Only wheel-input timing and encoder-vs-mocap audit are described; no fused-minus-raw outcome."},
+  "grid": "Identical to frozen evaluator: 50Hz common grid, confidence>=2, 0.75s warmup, 25ms GT association gap, GT mapped by frozen T_base_pose",
+  "pair_metric": "Per start time t: 1s translational RPE norm ||trans(inv(dGT) dEST)|| for each arm; rotation RPE in degrees",
+  "segment": "Non-overlapping 2.0s windows of RPE start times; segment value = RMS of 1s translation RPE with start inside window; windows with <50 valid pairs dropped",
+  "outcome": "D = mean(RPE wheel-1, wheel-2) - mean(RPE raw-1, raw-2) per segment (negative = wheel helps)",
+  "repeat_noise": "N_raw = RPE raw-2 - raw-1, N_wheel = RPE wheel-2 - wheel-1 per segment",
+  "exploratory_segment_gate": "EXPLORATORY (new, not a frozen gate): segment help if (wheel-1 - raw-1) < 0 and (wheel-2 - raw-2) < 0 and |D| > 3*max(|N_raw|,|N_wheel|,0.5mm); symmetric harm label",
+  "conditions": {
+    "gt_speed_mps": "mean planar speed of base_link from mocap (central difference 25ms)",
+    "gt_yaw_rate_radps": "mean |yaw rate| from mocap base_link heading",
+    "gt_accel_mps2": "p90 |d speed/dt| from mocap (0.2s smoothing)",
+    "stop_fraction": "fraction of grid samples with mocap speed < 0.05 m/s",
+    "turning": "binary: gt_yaw_rate_radps > 0.25",
+    "encoder_residual_rms_mps": "RMS of encoder forward velocity minus mocap body forward velocity",
+    "encoder_scale_ratio": "sum(encoder_fwd*gt_fwd)/sum(gt_fwd^2) over samples with |gt_fwd|>0.1 m/s",
+    "encoder_lateral_gt_mps": "RMS mocap body lateral velocity (encoder lateral is identically zero; slip/lever proxy)",
+    "wheel_send_jitter_ms": "std of host lateness_ms and max usb_completion_lateness_ms of wheel sends in the segment, both wheel arms pooled",
+    "image_laplacian_var": "median variance of Laplacian of left fisheye inside central circle radius 300px",
+    "image_corners": "median GFTT count (maxCorners 2000, quality 0.01, minDistance 8) in same mask",
+    "image_mean_intensity": "median mean intensity in mask",
+    "image_saturated_fraction": "median fraction >= 250 in mask",
+    "exposure_us": "median source exposure metadata",
+    "confidence3_fraction_raw": "fraction of raw-arm firmware poses with confidence 3",
+    "raw_scale_error": "median |(|dEST|/|dGT|) - 1| of raw-arm 1s displacements with |dGT|>0.1m"
+  },
+  "hypotheses": {
+    "H1": "Benefit (more negative D) increases with raw_scale_error (wheel supplies metric velocity)",
+    "H2": "Benefit is larger in straight than turning segments",
+    "H3": "Benefit is not associated with wheel_send_jitter_ms (jitter small vs 50ms sample period)",
+    "H4": "Benefit is smaller where encoder_residual_rms_mps is larger (slip/calibration error)",
+    "H5": "Benefit is larger at lower confidence3_fraction_raw and lower image texture"
+  },
+  "statistics": {
+    "correlation": "Spearman rank correlation of D vs each condition, per run and pooled after within-run rank transform",
+    "p_value": "Within-run circular-shift permutation (preserves autocorrelation), 2000 draws, seed 20261004, two-sided",
+    "multiple_comparisons": "Bonferroni over 16 conditions: supported if pooled p < 0.05/16 and same sign in both runs; suggestive if pooled p < 0.05 and same sign in both runs; otherwise no evidence",
+    "stratified": "Mean D with segment bootstrap 95% CI (2000 draws) for turning vs straight, stop_fraction>0.2 vs not, pooled speed tertiles, confidence3 above/below pooled median",
+    "repeat_variability": "Per run: |mean D| / RMS(max(|N_raw|,|N_wheel|)) and fraction of segments passing the exploratory gate"
+  },
+  "variance_calibration_sensitivity": "Only existing evidence: Office1-1 6s trial4/trial5 two declared variances (both NOT_ESTABLISHED) and offline encoder scale/lateral audit. No new trial; a sweep is declared as required data.",
+  "qualification_rules": "'Expected to help when' requires supported/suggestive condition with same sign in both valid runs; 'no evidence when' for conditions failing that; 'invalid when' from frozen validity rules (duplicate/non-increasing pose time, missing raw echo hash match, missing encoder samples, failed restoration)."
+}

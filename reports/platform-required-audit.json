@@ -1,0 +1,572 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETED_BOUNDED_READ_ONLY_REQUIRED_AUDIT",
+  "base_commit": "private-revision-50",
+  "branch": "private-branch-2",
+  "receipt_utc": "2026-10-03T16:04:26Z",
+  "deadline_utc": "2026-10-03T16:14:26Z",
+  "completed_utc": "2026-10-03T16:16:07.942619+00:00",
+  "scope": "Independent requirement-definition and existing source/raw-evidence audit; no new build/test/DDS/hardware execution.",
+  "conclusion": "No concrete unimplemented mandatory original feature was identified to justify broad M2 full-parity NOT_ESTABLISHED solely from scene-dependent wheel improvement or absent encoder robot. Defined M2 criteria have scoped evidence; unqualified all-path parity and coldboot/cable coverage remain unproven. Lead makes final gate decision.",
+  "source_sha256": {
+    "AGENTS.md": "6897cafcf92a78b74469f0fb556f1552da675249d9d033ae10c0edeb53569419",
+    "SPEC.md": "1e83323d568ded5f67f4736399f51fd8724ce3814ff152dac23655fdb054b2b1",
+    "PLAN.md": "775bcb911890bb609185705294e423785c35c411d16c0ae3f038d1a8da5a2926",
+    "docs/feature-matrix.md": "912636e6591ee298e07372fa9f2d0dc216e2f9c025be539af502aff208c502cb",
+    "docs/adr-002-modern-host-backend.md": "c245a191f8dd66833f2acabc064992a0451463b2f8acde18f1dbb602d5cb82bb",
+    "docs/compatibility.md": "082be8caa35a00c0a815d48abbb5709932d7c23e721feb54cddfa590ab73d7d6",
+    "dependencies.lock.json": "f8650936a7e8701e47f03e77a46bd2aab0c6d1189cd99b4d4654edb45c323872",
+    "scripts/run_legacy.sh": "cebe8f1350b6de17cb5d3cb7caf81a6e1c9ccaa7b92acf2cbeacb5400ec73cc5",
+    "scripts/python_legacy.sh": "1ab744c022d1a52802cddd734f9b1f342af943fe04863c149c2f60c55adc043a",
+    "scripts/package_platform.py": "d2305d302814918aa3a431438c2b3235e602725402851bda21f7c1e56e69c4d7",
+    "src/t265_reborn/sdk.py": "72f5fd49849efc66775188b022d0d1390251128c505f7e14fe278ca8a8f37ac0",
+    "src/t265_reborn/ros.py": "740e3e905b22a922ef3f031d5e75e0482266409ce7ad294e02ec7f77d0236f43",
+    "examples/ros_calibrated_replay.py": "611c096d5657c0e16b90817725279047765ea8ef59d1ee930d5ac279e47ed32d",
+    "tests/check_ros_calibrated_transport.py": "4badd54917f117ad4daee66c753b8e2dbcfe7bf086b6e9b878dd5ddec26941bc",
+    "CMakeLists.txt": "6ff68f88bd731f4122ad002b5ef02cd457f8f190d979423f3ea338aeec11f212"
+  },
+  "original_requirements": [
+    {
+      "path": "PLAN.md",
+      "lines": [
+        21,
+        24
+      ],
+      "sha256": "775bcb911890bb609185705294e423785c35c411d16c0ae3f038d1a8da5a2926",
+      "text": "## M2 — 현대 SDK 지원·기능 보존\n작업: baseline을 보존한 채 현대 upstream forward-port와 독립 backend를 비교하고 선택안을 구현. Python/ROS는 실제 의존성 문제를 나눠 해결.\n통과: 원래 기능 matrix, C++/Python 동작 예제, 버전/ABI 충돌 방지, pin된 재현 설치, 유지보수 가능한 patch/adapter. 다른 장치 미보유 항목은 별도 표기.\nM1이 깨지면 bisect 가능한 작은 변경으로 되돌아 원인을 해결한다. 최신 upstream 전체로의 이식 실패를 감추기 위해 목표 문장을 바꾸지 않는다."
+    },
+    {
+      "path": "SPEC.md",
+      "lines": [
+        29,
+        45
+      ],
+      "sha256": "1e83323d568ded5f67f4736399f51fd8724ce3814ff152dac23655fdb054b2b1",
+      "text": "## 4. T265 복원 범위\n실제 SDK에 노출되는 기능을 조사해 feature matrix로 관리한다.\n- 장치 식별·연결·재연결, 6DoF pose/속도 등 공개 pose 필드, IMU, 좌우 fisheye 및 동시 streaming.\n- intrinsics/extrinsics·distortion·시간 정보, 센서/pose 좌표계 변환.\n- SDK 기록/재생, 지원되는 map 저장/복원·relocalization·static node·wheel odometry 등의 API. 지원 여부와 하드웨어 시험 여부를 각각 기록한다.\n- C++/Python API, 현재 선택한 ROS2/Jazzy 어댑터, 기존 `realsense-viewer`.\n- 필요할 때 다른 RealSense 장치와 공존할 수 있는 설치/라이브러리/심볼 정책. 보유하지 않은 장치의 실물 회귀를 통과했다고 쓰지 않는다.\n- Linux x86_64와 ARM64. WSL 커널, native kernel, Nano BSP별 지원 여부는 분리한다.\n\nfirmware와 Intel SLAM은 공개 호스트 코드와 구분되는 vendor 구성요소다. 정상 초기화에 필요한 공식 binary의 출처·해시·재배포 조건을 확인한다. 최종 안정 지원 binary를 검토하되 무단 영구 flash나 임의 binary 교체를 하지 않는다. 새로운 SLAM firmware를 쓰는 프로젝트가 아니다.\n\n## 5. SDK 전략\n1. 공식 검증 기준점 v2.50.0과 비교 후보 v2.53.1의 실제 소스·옵션을 확인해 가장 작은 legacy 기준선을 만든다.\n2. 그 결과를 기반으로 현재 upstream에 T265/TM2 경로를 forward-port하는 방안과, 별도 호환 backend를 유지하는 방안을 비교한다.\n3. 현대 호스트 지원과 유지보수 가능한 구조를 구현한다. 가능하면 기존 공개 API 호환과 최신 SDK 공존을 보존한다.\n4. 구조적으로 분리해야 한다면 이유·ABI 충돌·호환 API·대체 사용법·회귀시험을 ADR에 기록한다. 단순 버전 번호 변경은 현대화가 아니다.\n5. 대규모 forward-port가 막혀도 기존 Viewer와 실제 기준선까지 실패로 버리지 않는다. 완료한 범위와 남은 범위를 구분한다."
+    },
+    {
+      "path": "SPEC.md",
+      "lines": [
+        72,
+        80
+      ],
+      "sha256": "1e83323d568ded5f67f4736399f51fd8724ce3814ff152dac23655fdb054b2b1",
+      "text": "필수 개발·검증 범위는 PLAN M0–M5와 R0–R3이다. 각 항목은 기능 상태와 실제 증거를 갖춘다.\n- Ubuntu24.04 WSL에서 기존 Viewer와 핵심 T265 스트림을 실물 확인.\n- 현대 호스트 지원 경로 및 원래 기능 matrix. 복원되지 않은 필수 기능이 있으면 전체 완료로 표시하지 않음.\n- 독립 API·기록/재생·depth·매핑·기본 GUI가 한 개의 재현 시나리오로 연결되고 개별 사용 예제 존재.\n- 실제 Nano의 기능/성능 비교. 장치나 BSP가 준비되지 않았으면 M5 BLOCKED로 남기고 v0.1 전체 완료를 주장하지 않음.\n- R0–R3에 대한 근거 있는 결과 또는 정답/데이터 부족에 대한 명확한 BLOCKED. 부정적인 실험 결과도 완료 가능한 연구 결과다.\n- Windows Hello feasibility 보고서: 가능/현재 근거로 부적합/추가 조사 필요 판정과 출처. 실제 unlock 구현은 v0.1 조건이 아님.\n- 재현 문서, 테스트, pin된 의존성, provenance/license 정리, known issues, 깨끗한 종료/회복 경로.\n선택 작업: R4 RL, 원격 GUI 확장, active guidance, 로봇 제어, 전체 장기 soak, 정식 공개 배포."
+    },
+    {
+      "path": "AGENTS.md",
+      "lines": [
+        15,
+        17
+      ],
+      "sha256": "6897cafcf92a78b74469f0fb556f1552da675249d9d033ae10c0edeb53569419",
+      "text": "- 공개 모듈 API와 우리 고급 모듈의 사용 API를 같게 한다. GUI·ROS·장치가 없어도 기록 입력으로 핵심 기능을 시험할 수 있어야 한다.\n- 원래 T265 기능은 임의로 제거하지 않는다. 구현/복원/시험/불가/실물 미검증을 기능별로 표시한다.\n- 옛 SDK 고정은 복원의 기준선이지 장기 목표의 대체물이 아니다. 현대 호스트 스택 지원 경로를 구현하고 검증한다."
+    },
+    {
+      "path": "AGENTS.md",
+      "lines": [
+        63,
+        64
+      ],
+      "sha256": "6897cafcf92a78b74469f0fb556f1552da675249d9d033ae10c0edeb53569419",
+      "text": "- GitHub Actions, 예약 작업, 상시 서비스, 전역 Codex 설정과 approval policy를 자동으로 활성화하지 않는다.\n- 라이선스는 아직 미정이다. 공개 전 소유자의 선택과 upstream 의무 확인이 필요하다."
+    }
+  ],
+  "requirements": [
+    {
+      "id": "M2-modern-host-choice",
+      "status": "VERIFIED",
+      "requirement_source": "PLAN.md:21-24; SPEC.md:40-45",
+      "exact_quote": "baseline을 보존한 채 현대 upstream forward-port와 독립 backend를 비교하고 선택안을 구현.",
+      "assessment": "ADR002 selects maintained isolated2.50 backend on GCC13/Python3.12, plus separate2.58.4 patched replay. A full upstream TM2 forward-port is not the only permitted option; no modern-SDK live T265 support is claimed.",
+      "evidence": [
+        "docs/adr-002-modern-host-backend.md",
+        "docs/compatibility.md",
+        "reports/wsl-live-recording.json:modern_sdk_replay_fixed"
+      ],
+      "next_safe_action": "Lead retain isolated-backend wording and the direct modern discovery limit."
+    },
+    {
+      "id": "M2-original-matrix-and-implemented-APIs",
+      "status": "VERIFIED",
+      "requirement_source": "PLAN.md:23; SPEC.md:30-36",
+      "exact_quote": "원래 기능 matrix",
+      "assessment": "Current matrix separately exposes implementation/support and real-hardware coverage. Raw WSL map import/static set-get-remove and five streams, Nano live event epoch+restore, actual raw-only/wheel firmware input establish named API behavior within declared scopes. No explicit removed/unimplemented required original feature was found by this audit. Wheel generalized benefit remains SCENE-DEPENDENT, not universal PASS.",
+      "evidence": [
+        "docs/feature-matrix.md",
+        "private/winusb-transport/wsl-api-motion-1/features/result.json",
+        "private/nano-relocalization/preserve-restart-2/result.json",
+        "private/nano-wheel/office1-7-35s-evaluation-1/result.json"
+      ],
+      "next_safe_action": "Lead map every remaining M2 INCOMPLETE claim to a named required feature and reproducible failure; otherwise distinguish stronger unqualified parity claim from defined gate."
+    },
+    {
+      "id": "M2-full-unqualified-parity-claim",
+      "status": "INSUFFICIENT_EVIDENCE",
+      "requirement_source": "SPEC.md:74; reports/v01-required-audit.json:remaining_required_claim",
+      "exact_quote": "복원되지 않은 필수 기능이 있으면 전체 완료로 표시하지 않음.",
+      "assessment": "The current broad NOT_ESTABLISHED reason points to Office5 inconclusive/Office6 invalid and absent physical encoder robot. These do not by themselves identify an unimplemented original function: Office7 actual encoder packets change new firmware poses under the fixed rule and improve both repeats. Full parity across every physical/kernel/scene remains unproven, but its negation is not a concrete code defect or mandatory universal improvement gate. This audit does not automatically declare M2 globally complete.",
+      "evidence": [
+        "reports/v01-required-audit.json",
+        "reports/openloris-wheel-series.json",
+        "docs/feature-matrix.md:9-27"
+      ],
+      "next_safe_action": "Lead qualify parity by supported targets, retain individual NOT_TESTED items, and decide M2 from explicit requirements; do not rerun short pilot or invent stronger gates."
+    },
+    {
+      "id": "M2-Cpp-Python-examples",
+      "status": "VERIFIED",
+      "requirement_source": "PLAN.md:23; SPEC.md:34,52",
+      "exact_quote": "C++/Python 동작 예제",
+      "assessment": "Existing current independent fresh packages run extracted C++ find_package and isolated -I -S Python depth/map consumers. Actual stream Python examples also have prior WSL raw evidence. SDK-free synthetic package consumption proves independent API installation, not current desktop hardware.",
+      "evidence": [
+        "private/integration/current-package-repro-20261004/package-lead/result.json",
+        "private/worker-worktrees/platform-current-repro/private/package-current-2/result.json",
+        "private/winusb-transport/wsl-api-motion-1/features/result.json"
+      ],
+      "next_safe_action": "No repeat build; preserve external dependency/ABI limits."
+    },
+    {
+      "id": "M2-ABI-coexistence-policy",
+      "status": "VERIFIED",
+      "requirement_source": "PLAN.md:23; SPEC.md:35,44",
+      "exact_quote": "버전/ABI 충돌 방지",
+      "assessment": "Legacy and current SDK have distinct prefixes and explicit wrapper LD_LIBRARY_PATH/PYTHONPATH; ADR prohibits loading both public librealsense symbol sets in one process and selects neutral-record interchange. Extracted core native library has no SDK dependency or RPATH. Concurrent mixed-SDK same-process support is not claimed.",
+      "evidence": [
+        "scripts/run_legacy.sh",
+        "scripts/python_legacy.sh",
+        "docs/adr-002-modern-host-backend.md",
+        "private/integration/current-package-repro-20261004/package-lead/result.json:native"
+      ],
+      "next_safe_action": "Retain process-isolation policy; other camera hardware regression separately NOT_TESTED."
+    },
+    {
+      "id": "M2-pinned-repro-install",
+      "status": "VERIFIED",
+      "requirement_source": "PLAN.md:23; SPEC.md:79",
+      "exact_quote": "pin된 재현 설치",
+      "assessment": "Two independently fresh build directories at identical private-revision-52 and epoch1791030039 have equal20 packaged sources,21 payload files, native hash and complete deb hash. Current45445 report-only changes preserve every packaged source hash. Both existing consumers require no project checkout source path; NumPy/OpenCV and distro dynamic libraries remain external. Historical package has different provenance and is not same-input failure.",
+      "evidence": [
+        "dependencies.lock.json",
+        "reports/platform-current-repro.json",
+        "private/worker-worktrees/platform-current-repro/private/package-current-2/current-same-input-comparison.json"
+      ],
+      "next_safe_action": "No system install needed; native/cross-host/ARM deb qualification only if separately requested."
+    },
+    {
+      "id": "M2-maintainable-patch-adapter",
+      "status": "VERIFIED",
+      "requirement_source": "PLAN.md:23; SPEC.md:43-44",
+      "exact_quote": "유지보수 가능한 patch/adapter",
+      "assessment": "Selected backend/adapter boundary and patch provenance are explicit. Current source matches audited package/ROS payload. No future-maintenance guarantee inferred. SourceSession/native lifecycle evidence is post-cohort; old invalid arm remains invalid.",
+      "evidence": [
+        "docs/adr-002-modern-host-backend.md",
+        "dependencies.lock.json",
+        "reports/native-handle-lifecycle.json",
+        "reports/sdk-source-session.json"
+      ],
+      "next_safe_action": "Keep source hashes and small patch boundary; no scope expansion."
+    },
+    {
+      "id": "ROS2-Jazzy-selected-replay",
+      "status": "VERIFIED",
+      "requirement_source": "SPEC.md:34,52",
+      "exact_quote": "현재 선택한 ROS2/Jazzy 어댑터",
+      "assessment": "Actual localhost two-process replay provides pose/depth/meta/clock; calibrated replay verifies every byte including NaN plus rectified CameraInfo/header/projection/time mapping for3 frames with sender0 and cleanup. Calibrated source hashes equal current. Task budget335/300 overrun remains separate failure and must not be concealed.",
+      "evidence": [
+        "private/diagnostics/ros-roundtrip.json",
+        "private/worker-worktrees/platform-repro/private/ros-calibrated-dds/trial-1/result.json",
+        "reports/ros-calibrated-dds.json"
+      ],
+      "next_safe_action": "Lead reconcile stale docs/ros2-jazzy.md claim that CameraInfo is not provided; no live clock/robot TF success inference."
+    },
+    {
+      "id": "connection-coldboot-cable-reconnect-coverage",
+      "status": "INSUFFICIENT_EVIDENCE",
+      "requirement_source": "SPEC.md:31,36; docs/feature-matrix.md:9,15",
+      "exact_quote": "장치 식별·연결·재연결",
+      "assessment": "Existing matrix has WSL live repeated start/stop/virtual reattach and Nano recovery. Automatic cold-boot/re-enumeration and physical cable reconnect remain NOT_TESTED. These are named coverage limits, not an established software failure. Per-kernel coverage cannot be promoted to all hardware paths.",
+      "evidence": [
+        "docs/feature-matrix.md:9,15",
+        "reports/wsl-live-recording.json",
+        "reports/native-handle-lifecycle.json"
+      ],
+      "next_safe_action": "Lead decide whether the declared v0.1 supported connection path requires an additional bounded hardware gate; do not infer defect or demand new equipment from absent evidence."
+    },
+    {
+      "id": "native-desktop-othercamera-physical-encoder",
+      "status": "OPTIONAL",
+      "requirement_source": "SPEC.md:35-36; PLAN.md:23",
+      "exact_quote": "다른 장치 미보유 항목은 별도 표기.",
+      "assessment": "Native desktop camera, other unowned RealSense camera, and physical encoder robot are separately unmeasured targets. Actual Linux ARM64 Nano and WSL paths do not establish native desktop hardware. SPEC requires explicit support levels; no text makes an absent robot mandatory after actual public-data fusion experiment.",
+      "evidence": [
+        "docs/feature-matrix.md",
+        "reports/openloris-wheel-series.json"
+      ],
+      "next_safe_action": "Keep NOT_TESTED scope rows; no automatic blocker or success."
+    },
+    {
+      "id": "live-robotTF-long-soak-public-release",
+      "status": "OPTIONAL",
+      "requirement_source": "SPEC.md:80; AGENTS.md:64",
+      "exact_quote": "선택 작업: R4 RL, 원격 GUI 확장, active guidance, 로봇 제어, 전체 장기 soak, 정식 공개 배포.",
+      "assessment": "Live robot TF/clock integration, universal long soak and public release/license selection are not added M2 gates. Provenance/license inventory remains required; licensing owner choice still pending before public release.",
+      "evidence": [
+        "SPEC.md",
+        "AGENTS.md",
+        "reports/platform-current-repro.json"
+      ],
+      "next_safe_action": "Do not manufacture these as missing required M2 features."
+    }
+  ],
+  "raw_checks": {
+    "audit_sources_equal_current_base": true,
+    "actual_static_set_get_remove": true,
+    "actual_verified_map_import": true,
+    "actual_five_streams": true,
+    "actual_relocal_event_and_option_restore": true,
+    "actual_calibrated_dds_counts": true,
+    "actual_calibrated_dds_every_frame": true,
+    "actual_sender_clean_exit": true,
+    "dds_sources_equal_current": true,
+    "fresh_package_sources_equal": true,
+    "fresh_package_input_commit_epoch_equal": true,
+    "fresh_package_deb_native_equal": true,
+    "fresh_package21_payload_equal": true,
+    "independent_comparison_every_gate": true,
+    "clean_consumer_selected_dependencies": true,
+    "cpp_consumer_clean_prefix": true,
+    "actual_office7_no_recorded_pose": true,
+    "actual_office7_raw_echo_all4": true,
+    "actual_office7_wheel_packets": true,
+    "actual_office7_fixed_rule_pass": true,
+    "actual_office7_repeated_ate_rpe_improvement": true
+  },
+  "all_selected_raw_checks": true,
+  "evidence": [
+    {
+      "path": "<project>/private/winusb-transport/wsl-api-motion-1/features/result.json",
+      "sha256": "4d808acbf53c54492f8346cdd0b3db508abc723cd3b66640cb6354896b79e9cc",
+      "bytes": 4333,
+      "scope": "WSL actual original map/static-node API and five streams; not position accuracy"
+    },
+    {
+      "path": "<project>/private/nano-relocalization/preserve-restart-2/result.json",
+      "sha256": "447ac0d2b6985ed1829388cae45eeee1b5e034bc7267184be78e9fd8726926ba",
+      "bytes": 10808,
+      "scope": "Actual Nano live preservation/restart notifications, epochs and option restoration; no natural-loop accuracy"
+    },
+    {
+      "path": "<project>/private/worker-worktrees/platform-repro/private/ros-calibrated-dds/trial-1/result.json",
+      "sha256": "cebee0a2d7ad93f3fb2746cce9cb1b8c6588cbfc93acba94a2c67f0b9662da69",
+      "bytes": 3276,
+      "scope": "Actual two-process localhost calibrated replay Image/CameraInfo/metadata/clock; three frames, no live TF"
+    },
+    {
+      "path": "<project>/private/diagnostics/ros-roundtrip.json",
+      "sha256": "5a090ec4e008a963c1ec07bc5e0d0d6f9d4ae198e144741d61020a1a5fb430d3",
+      "bytes": 305,
+      "scope": "Original two-process Jazzy replay pose/depth/metadata/clock, existing bounded evidence"
+    },
+    {
+      "path": "<project>/private/integration/current-package-repro-20261004/package-lead/result.json",
+      "sha256": "c5de283f017cc6dddfb285cee32619e29e12b2e95d2cd9c98ebe24b42daa80f4",
+      "bytes": 19336,
+      "scope": "Independent fresh build1, CTest, stage/extract and Python/C++ clean consumers; existing execution"
+    },
+    {
+      "path": "<project>/private/worker-worktrees/platform-current-repro/private/package-current-2/result.json",
+      "sha256": "89622d386dfc3b599f2f263224c40e5dc09a3cc21bd4c15ad3cfa59cf5f5ad66",
+      "bytes": 19632,
+      "scope": "Independent fresh build2 from different checkout/build directory; existing execution"
+    },
+    {
+      "path": "<project>/private/worker-worktrees/platform-current-repro/private/package-current-2/current-same-input-comparison.json",
+      "sha256": "15fbed8bc3e364bcca25fad06690a02bcad9ee9ae2de5a5a143987338dab6b8c",
+      "bytes": 15517,
+      "scope": "Existing same-input comparison, not same-stage repack"
+    },
+    {
+      "path": "<project>/private/integration/current-package-repro-20261004/package-lead/payload-manifest.json",
+      "sha256": "39d615de79253b4d7ba9a8ca13d0da91c35a7db05498474ccedef8539fb86196",
+      "bytes": 2641,
+      "scope": "21 payload files and extracted byte hashes"
+    },
+    {
+      "path": "<project>/private/worker-worktrees/platform-current-repro/private/package-current-2/payload-manifest.json",
+      "sha256": "39d615de79253b4d7ba9a8ca13d0da91c35a7db05498474ccedef8539fb86196",
+      "bytes": 2641,
+      "scope": "21 payload files and extracted byte hashes"
+    },
+    {
+      "path": "<project>/private/nano-wheel/office1-7-35s-raw-1/result.json",
+      "sha256": "04a15b3e1fbc0511a82f7206f4f3580c74a92a4a90ba3bf140a752e2bafc9773",
+      "bytes": 9007,
+      "scope": "Actual T265 firmware loopback raw-1; raw-only input versus actual encoder velocity, fresh firmware poses, restoration/recovery"
+    },
+    {
+      "path": "<project>/private/nano-wheel/office1-7-35s-wheel-1/result.json",
+      "sha256": "711fd4f6f224cb9ab61a3dea3160a488375907cc51617e9d42b4790ce5f64774",
+      "bytes": 9088,
+      "scope": "Actual T265 firmware loopback wheel-1; raw-only input versus actual encoder velocity, fresh firmware poses, restoration/recovery"
+    },
+    {
+      "path": "<project>/private/nano-wheel/office1-7-35s-raw-2/result.json",
+      "sha256": "6da5e548cc479f0d230fe44bdb05cb236dca329a04a711e290f76d2799c7c79d",
+      "bytes": 9006,
+      "scope": "Actual T265 firmware loopback raw-2; raw-only input versus actual encoder velocity, fresh firmware poses, restoration/recovery"
+    },
+    {
+      "path": "<project>/private/nano-wheel/office1-7-35s-wheel-2/result.json",
+      "sha256": "dabca366a3ebe6d357b3b3878216da04caa8c574b15f31ff78d339d2c2e1b72c",
+      "bytes": 9093,
+      "scope": "Actual T265 firmware loopback wheel-2; raw-only input versus actual encoder velocity, fresh firmware poses, restoration/recovery"
+    },
+    {
+      "path": "<project>/private/nano-wheel/office1-7-35s-evaluation-1/result.json",
+      "sha256": "db591edd3879ccc528f12469954e8ce75df62d90027ebe8bed7846bb8a16e26e",
+      "bytes": 14195,
+      "scope": "Frozen OptiTrack evaluation; actual raw-only/wheel firmware arms, not recorded pose or host playback substitute"
+    },
+    {
+      "path": "<project>/reports/v01-required-audit.json",
+      "sha256": "9c491a6d7310eea5bb383d0308cdbb9617f627d94699792af4637f8005bcd9ab",
+      "bytes": 10619,
+      "scope": "Interpreted report cross-checked with selected raw evidence; historical conditions retained"
+    },
+    {
+      "path": "<project>/reports/wsl-live-recording.json",
+      "sha256": "0b8bfebc4d5fcef55f805fd06cfd607dd0873029140e5cdb98bfd81acac398c1",
+      "bytes": 7588,
+      "scope": "Interpreted report cross-checked with selected raw evidence; historical conditions retained"
+    },
+    {
+      "path": "<project>/reports/nano-relocalization.json",
+      "sha256": "b1a03619d9d37bea2b5adedaa9e2c1f9e771262255198021a154c171a536601d",
+      "bytes": 21242,
+      "scope": "Interpreted report cross-checked with selected raw evidence; historical conditions retained"
+    },
+    {
+      "path": "<project>/reports/openloris-wheel-series.json",
+      "sha256": "e56ecf9ca06e8c0d15c2fcd4719c249ad4aeb1adf39b80cd1c49a779ef2823bb",
+      "bytes": 42725,
+      "scope": "Interpreted report cross-checked with selected raw evidence; historical conditions retained"
+    },
+    {
+      "path": "<project>/reports/native-handle-lifecycle.json",
+      "sha256": "dad88e3db4dc9cedf34aa89cbad5fbb0c0ded55e6fc1891d3000ce0c015c92dd",
+      "bytes": 3750,
+      "scope": "Interpreted report cross-checked with selected raw evidence; historical conditions retained"
+    },
+    {
+      "path": "<project>/reports/platform-current-repro.json",
+      "sha256": "199ff37dd898db341e3885c0f630fc8df82b0887a104b132cb2a1fda6db97b63",
+      "bytes": 20692,
+      "scope": "Interpreted report cross-checked with selected raw evidence; historical conditions retained"
+    },
+    {
+      "path": "<project>/reports/ros-calibrated-dds.json",
+      "sha256": "029c0944025a4b639f787810f697ec750e625908cc64cd80524471b9fa2ca4b8",
+      "bytes": 4862,
+      "scope": "Interpreted report cross-checked with selected raw evidence; historical conditions retained"
+    }
+  ],
+  "wheel_scope": {
+    "cohort_classification": "SCENE-DEPENDENT",
+    "office7": {
+      "name": "office1-7-first35s",
+      "raw_span_s": 34.452466487,
+      "recorded_pose_profiles": 0,
+      "classification": "PASS",
+      "paired_ate_improvement": [
+        true,
+        true
+      ],
+      "paired_rpe_translation_improvement": [
+        true,
+        true
+      ]
+    },
+    "raw_evaluation_fields": [
+      "status",
+      "scope",
+      "bag_sha256",
+      "cases",
+      "trial_evidence",
+      "invalid_trials",
+      "evaluation",
+      "raw_span_s",
+      "wheel_variance",
+      "effect_gate_unchanged",
+      "classification",
+      "paired_ate_improvement",
+      "paired_rpe_translation_improvement"
+    ],
+    "arm_execution": [
+      {
+        "arm": "raw-1",
+        "top_fields": [
+          "status",
+          "phase",
+          "code_bytes",
+          "camera_input",
+          "bag_sha256",
+          "root",
+          "os_changes",
+          "volatile_calibration",
+          "normal_runtime_reset",
+          "execution_limit_seconds",
+          "memory_limit_bytes",
+          "data_transfer_limit_bytes",
+          "free_disk_required_bytes",
+          "cycles_per_arm",
+          "arm_label",
+          "reset_between_arms",
+          "wheel_variance",
+          "comparison_kind",
+          "source_sha256",
+          "cpu_archive_sha256",
+          "sdk_archive_sha256",
+          "data_directory",
+          "input_archive_sha256",
+          "payload_sha256",
+          "remote_exit_code",
+          "execution_directory",
+          "measurements"
+        ],
+        "execution_status": "CAPTURED_ARM_REAL_FW",
+        "remote_exit_code": 0
+      },
+      {
+        "arm": "wheel-1",
+        "top_fields": [
+          "status",
+          "phase",
+          "code_bytes",
+          "camera_input",
+          "bag_sha256",
+          "root",
+          "os_changes",
+          "volatile_calibration",
+          "normal_runtime_reset",
+          "execution_limit_seconds",
+          "memory_limit_bytes",
+          "data_transfer_limit_bytes",
+          "free_disk_required_bytes",
+          "cycles_per_arm",
+          "arm_label",
+          "reset_between_arms",
+          "wheel_variance",
+          "comparison_kind",
+          "source_sha256",
+          "cpu_archive_sha256",
+          "sdk_archive_sha256",
+          "data_directory",
+          "input_archive_sha256",
+          "payload_sha256",
+          "remote_exit_code",
+          "execution_directory",
+          "measurements"
+        ],
+        "execution_status": "CAPTURED_ARM_REAL_FW",
+        "remote_exit_code": 0
+      },
+      {
+        "arm": "raw-2",
+        "top_fields": [
+          "status",
+          "phase",
+          "code_bytes",
+          "camera_input",
+          "bag_sha256",
+          "root",
+          "os_changes",
+          "volatile_calibration",
+          "normal_runtime_reset",
+          "execution_limit_seconds",
+          "memory_limit_bytes",
+          "data_transfer_limit_bytes",
+          "free_disk_required_bytes",
+          "cycles_per_arm",
+          "arm_label",
+          "reset_between_arms",
+          "wheel_variance",
+          "comparison_kind",
+          "source_sha256",
+          "cpu_archive_sha256",
+          "sdk_archive_sha256",
+          "data_directory",
+          "input_archive_sha256",
+          "payload_sha256",
+          "remote_exit_code",
+          "execution_directory",
+          "measurements"
+        ],
+        "execution_status": "CAPTURED_ARM_REAL_FW",
+        "remote_exit_code": 0
+      },
+      {
+        "arm": "wheel-2",
+        "top_fields": [
+          "status",
+          "phase",
+          "code_bytes",
+          "camera_input",
+          "bag_sha256",
+          "root",
+          "os_changes",
+          "volatile_calibration",
+          "normal_runtime_reset",
+          "execution_limit_seconds",
+          "memory_limit_bytes",
+          "data_transfer_limit_bytes",
+          "free_disk_required_bytes",
+          "cycles_per_arm",
+          "arm_label",
+          "reset_between_arms",
+          "wheel_variance",
+          "comparison_kind",
+          "source_sha256",
+          "cpu_archive_sha256",
+          "sdk_archive_sha256",
+          "data_directory",
+          "input_archive_sha256",
+          "payload_sha256",
+          "remote_exit_code",
+          "execution_directory",
+          "measurements"
+        ],
+        "execution_status": "CAPTURED_ARM_REAL_FW",
+        "remote_exit_code": 0
+      }
+    ],
+    "invalid_or_failed_trials_preserved": true
+  },
+  "reproducibility": {
+    "source_head": "private-revision-52",
+    "source_files": 20,
+    "payload_files": 21,
+    "deb_sha256": "354154ed750f4737d59fc6667df116021fca0ecf2ca20c2672df9c06d8f543de",
+    "native_sha256": "35a8b28445e0d7664eb78a821a4e8370be49869827225bd1c67256b6e720f21a",
+    "dependency_scope": "same-host pinned external NumPy/OpenCV + distro libs, no standalone dependency/cross-host/ARM/native-camera/system-install claim"
+  },
+  "new_software_gap": {
+    "reproduced": false,
+    "reason": "No new code failure identified. Only named coverage gaps and report/doc scope inconsistency found; no experiments authorized or run."
+  },
+  "limits": {
+    "max_wall_seconds": 600,
+    "new_reports_max_bytes": 65536,
+    "private_audit_output_max_bytes": 4194304,
+    "downloads_bytes": 0,
+    "new_build_test_dds_runs": 0,
+    "hardware_accesses": 0,
+    "source_changes": 0
+  },
+  "next_safe_actions": [
+    "Lead review specific gate mapping and qualify full-parity wording.",
+    "Lead reconcile stale ROS CameraInfo documentation with current source/three-frame localhost raw evidence.",
+    "Preserve coldboot/cable/native desktop/other camera/encoder-robot NOT_TESTED scope; only declare another gate if original supported-path requirement demands it."
+  ],
+  "audit_method": "Targeted Python pathlib/json/hashlib reads only, no import of project/SDK. Existing commands retained in referenced raw results; no report PASS accepted without selected raw counters/source/config/hash checks."
+}

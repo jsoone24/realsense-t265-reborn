@@ -1,0 +1,2376 @@
+{
+ "status": "COMPLETED",
+ "item": "v0.2 R3 black-box VIO integrity",
+ "date_utc": "2026-10-04",
+ "integrity_overall": "NOT_ESTABLISHED",
+ "prior_negative_results_kept": true,
+ "rl_used": false,
+ "device_access": false,
+ "downloads_bytes": 0,
+ "protocol": {
+  "path": "experiments/integrity_v02_protocol.json",
+  "sha256": "de1c489d7885df28a15b6f31a3777c4932e8a4abb7fc07e5daaddcfbe956d3ab",
+  "hash_recorded_before_test_utc": "2026-10-04T02:36:03Z"
+ },
+ "deviation_before_test": "Gravity norm fixed to 9.80665 m/s^2 (planar motion makes vertical accel bias and gravity inseparable; unconstrained fit gave 2.74). Recorded with code hash before test evaluation.",
+ "code": {
+  "experiments/integrity_v02_blackbox.py": "03c08e27771e70a5e35a602e513f70dc6ac201390d04e8c0f79ee4c45c675453",
+  "main_run_code_sha256": "03c08e27771e70a5e35a602e513f70dc6ac201390d04e8c0f79ee4c45c675453",
+  "experiments/integrity_v02_posthoc.py": "63877abaac02c20541cec53d1fa3080e6232005f6056250fcb6c309ae04d2a1e"
+ },
+ "split": {
+  "calibration": "office1-5-45s",
+  "test": [
+   "office1-7-35s",
+   "office1-6-35s"
+  ]
+ },
+ "calibration": {
+  "R_imu_to_pose": [
+   [
+    -0.999983916908794,
+    0.0018924428614860492,
+    -0.005346455252030649
+   ],
+   [
+    0.0018943188103775627,
+    0.9999981459755009,
+    -0.00034583493883015077
+   ],
+   [
+    0.005345790866710416,
+    -0.00035595726748809006,
+    -0.9999856478042243
+   ]
+  ],
+  "gyro_bias": [
+   0.0016041237085502912,
+   0.00025343761700782593,
+   0.0010825679758032546
+  ],
+  "g_world": [
+   -0.047697014607323264,
+   -9.806463694245858,
+   0.03713530308792345
+  ],
+  "accel_bias": [
+   -0.00021194424909301273,
+   -0.04181632927662692,
+   -0.06185213529356179
+  ],
+  "g_norm": 9.80665
+ },
+ "thresholds": {
+  "S1_gyro": 0.019273841142135033,
+  "S2_accel": 0.5100810147766047,
+  "S3_gravity_tilt": 3.4607036493601786,
+  "S4_dv": 0.20467165728483006,
+  "S5_wheel": 0.08554702727774452,
+  "S6_pose_step": 1.1392695270190603,
+  "S7_confidence": 0.5
+ },
+ "calibration_far": {
+  "S1_gyro": {
+   "alarm_samples": 0,
+   "alarm_episodes": 0,
+   "episodes_per_min": 0.0
+  },
+  "S2_accel": {
+   "alarm_samples": 1,
+   "alarm_episodes": 1,
+   "episodes_per_min": 1.4374700527072353
+  },
+  "S3_gravity_tilt": {
+   "alarm_samples": 0,
+   "alarm_episodes": 0,
+   "episodes_per_min": 0.0
+  },
+  "S4_dv": {
+   "alarm_samples": 0,
+   "alarm_episodes": 0,
+   "episodes_per_min": 0.0
+  },
+  "S5_wheel": {
+   "alarm_samples": 0,
+   "alarm_episodes": 0,
+   "episodes_per_min": 0.0
+  },
+  "S6_pose_step": {
+   "alarm_samples": 0,
+   "alarm_episodes": 0,
+   "episodes_per_min": 0.0
+  },
+  "S7_confidence": {
+   "alarm_samples": 0,
+   "alarm_episodes": 0,
+   "episodes_per_min": 0.0
+  },
+  "ANY_NON_IMAGE": {
+   "alarm_samples": 1,
+   "alarm_episodes": 1,
+   "episodes_per_min": 1.4374700527072353
+  },
+  "ANY_IMU": {
+   "alarm_samples": 1,
+   "alarm_episodes": 1,
+   "episodes_per_min": 1.4374700527072353
+  }
+ },
+ "calibration_nominal_p50_p95_p995": {
+  "S1_gyro": [
+   0.0035586343966459476,
+   0.00920336320683512,
+   0.012849227428090023
+  ],
+  "S2_accel": [
+   0.10970646862216903,
+   0.24240215686513875,
+   0.3400540098510698
+  ],
+  "S3_gravity_tilt": [
+   0.5972202820079296,
+   1.538925579111474,
+   2.307135766240119
+  ],
+  "S4_dv": [
+   0.066298619412061,
+   0.11151635943016308,
+   0.13644777152322005
+  ],
+  "S5_wheel": [
+   0.01569077889408959,
+   0.0483735518979656,
+   0.057031351518496344
+  ],
+  "S6_pose_step": [
+   0.3072231499713107,
+   0.6333068734661179,
+   0.7595130180127069
+  ]
+ },
+ "test": {
+  "office1-7-35s": {
+   "grid_samples": 1561,
+   "minutes": 0.5203333333333334,
+   "far": {
+    "S1_gyro": {
+     "alarm_samples": 0,
+     "alarm_episodes": 0,
+     "episodes_per_min": 0.0
+    },
+    "S2_accel": {
+     "alarm_samples": 41,
+     "alarm_episodes": 21,
+     "episodes_per_min": 40.358744394618824
+    },
+    "S3_gravity_tilt": {
+     "alarm_samples": 0,
+     "alarm_episodes": 0,
+     "episodes_per_min": 0.0
+    },
+    "S4_dv": {
+     "alarm_samples": 1,
+     "alarm_episodes": 1,
+     "episodes_per_min": 1.9218449711723251
+    },
+    "S5_wheel": {
+     "alarm_samples": 0,
+     "alarm_episodes": 0,
+     "episodes_per_min": 0.0
+    },
+    "S6_pose_step": {
+     "alarm_samples": 0,
+     "alarm_episodes": 0,
+     "episodes_per_min": 0.0
+    },
+    "S7_confidence": {
+     "alarm_samples": 0,
+     "alarm_episodes": 0,
+     "episodes_per_min": 0.0
+    },
+    "ANY_NON_IMAGE": {
+     "alarm_samples": 42,
+     "alarm_episodes": 22,
+     "episodes_per_min": 42.28058936579115
+    },
+    "ANY_IMU": {
+     "alarm_samples": 42,
+     "alarm_episodes": 22,
+     "episodes_per_min": 42.28058936579115
+    }
+   },
+   "nominal_p50_p95_p995": {
+    "S1_gyro": [
+     0.003192822606741089,
+     0.008581270622033484,
+     0.013480311857539076
+    ],
+    "S2_accel": [
+     0.11616549186999882,
+     0.3690631468660728,
+     0.8954303322140944
+    ],
+    "S3_gravity_tilt": [
+     0.5530828988223085,
+     1.5055020804929307,
+     2.3182602791861484
+    ],
+    "S4_dv": [
+     0.09393880183421315,
+     0.13885018129057863,
+     0.16581979357860144
+    ],
+    "S5_wheel": [
+     0.02770507102949263,
+     0.05890886960667172,
+     0.08268812058918697
+    ],
+    "S6_pose_step": [
+     0.24875294164660408,
+     0.5285732399479217,
+     0.6524846417346943
+    ]
+   },
+   "natural_drift": {
+    "S1_gyro": {
+     "local_label_positive": 472,
+     "local_label_total": 1536,
+     "auc_local_rpe_gt_25mm": 0.6976113482859692,
+     "tpr_local": 0.0,
+     "fpr_local": 0.0,
+     "global_label_positive": 656,
+     "global_label_total": 1561,
+     "auc_global_gt_100mm": 0.7442982751650721,
+     "tpr_global": 0.0,
+     "fpr_global": 0.0
+    },
+    "S2_accel": {
+     "local_label_positive": 472,
+     "local_label_total": 1536,
+     "auc_local_rpe_gt_25mm": 0.7503962501592966,
+     "tpr_local": 0.05296610169491525,
+     "fpr_local": 0.015037593984962405,
+     "global_label_positive": 656,
+     "global_label_total": 1561,
+     "auc_global_gt_100mm": 0.6601266675650181,
+     "tpr_global": 0.053353658536585365,
+     "fpr_global": 0.0066298342541436465
+    },
+    "S3_gravity_tilt": {
+     "local_label_positive": 472,
+     "local_label_total": 1536,
+     "auc_local_rpe_gt_25mm": 0.30613012934879574,
+     "tpr_local": 0.0,
+     "fpr_local": 0.0,
+     "global_label_positive": 656,
+     "global_label_total": 1561,
+     "auc_global_gt_100mm": 0.3645027624309392,
+     "tpr_global": 0.0,
+     "fpr_global": 0.0
+    },
+    "S4_dv": {
+     "local_label_positive": 472,
+     "local_label_total": 1536,
+     "auc_local_rpe_gt_25mm": 0.10513572065757615,
+     "tpr_local": 0.0,
+     "fpr_local": 0.0009398496240601503,
+     "global_label_positive": 656,
+     "global_label_total": 1561,
+     "auc_global_gt_100mm": 0.3478725912949737,
+     "tpr_global": 0.0,
+     "fpr_global": 0.0011049723756906078
+    },
+    "S5_wheel": {
+     "local_label_positive": 472,
+     "local_label_total": 1536,
+     "auc_local_rpe_gt_25mm": 0.8368584331591691,
+     "tpr_local": 0.0,
+     "fpr_local": 0.0,
+     "global_label_positive": 656,
+     "global_label_total": 1561,
+     "auc_global_gt_100mm": 0.6441129901630508,
+     "tpr_global": 0.0,
+     "fpr_global": 0.0
+    }
+   },
+   "gt_label_summary": {
+    "local_rpe_gt_25mm_fraction": 0.289119804400978,
+    "rpe_median_m": 0.009073214175578518,
+    "global_gt_100mm_fraction": 0.41625916870415647,
+    "global_max_m": 0.3436926342482408
+   },
+   "injections": {
+    "jump_translation:0.02": {
+     "onsets": 10,
+     "summary": {
+      "S1_gyro": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S2_accel": {
+       "detection_rate": 0.8,
+       "nominal_window_alarm_rate": 0.2,
+       "median_delay_s": 0.05000000000001492
+      },
+      "S3_gravity_tilt": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S4_dv": {
+       "detection_rate": 0.1,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.9300000000000175
+      },
+      "S5_wheel": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S6_pose_step": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.010000000000013998
+      },
+      "S7_confidence": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "ANY_IMU": {
+       "detection_rate": 0.8,
+       "nominal_window_alarm_rate": 0.2,
+       "median_delay_s": 0.05000000000001492
+      },
+      "ANY_NON_IMAGE": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.2,
+       "median_delay_s": 0.010000000000013998
+      }
+     }
+    },
+    "jump_translation:0.05": {
+     "onsets": 10,
+     "summary": {
+      "S1_gyro": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S2_accel": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.2,
+       "median_delay_s": 0.010000000000013998
+      },
+      "S3_gravity_tilt": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S4_dv": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.010000000000013998
+      },
+      "S5_wheel": {
+       "detection_rate": 0.1,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.01000000000002288
+      },
+      "S6_pose_step": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.010000000000013998
+      },
+      "S7_confidence": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "ANY_IMU": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.2,
+       "median_delay_s": 0.010000000000013998
+      },
+      "ANY_NON_IMAGE": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.2,
+       "median_delay_s": 0.010000000000013998
+      }
+     }
+    },
+    "jump_translation:0.1": {
+     "onsets": 10,
+     "summary": {
+      "S1_gyro": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S2_accel": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.2,
+       "median_delay_s": 0.010000000000013998
+      },
+      "S3_gravity_tilt": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S4_dv": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.010000000000013998
+      },
+      "S5_wheel": {
+       "detection_rate": 0.6,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.010000000000019327
+      },
+      "S6_pose_step": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.010000000000013998
+      },
+      "S7_confidence": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "ANY_IMU": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.2,
+       "median_delay_s": 0.010000000000013998
+      },
+      "ANY_NON_IMAGE": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.2,
+       "median_delay_s": 0.010000000000013998
+      }
+     }
+    },
+    "jump_rotation:1": {
+     "onsets": 10,
+     "summary": {
+      "S1_gyro": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.010000000000013998
+      },
+      "S2_accel": {
+       "detection_rate": 0.4,
+       "nominal_window_alarm_rate": 0.2,
+       "median_delay_s": 1.98000000000002
+      },
+      "S3_gravity_tilt": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S4_dv": {
+       "detection_rate": 0.3,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 1.1500000000000234
+      },
+      "S5_wheel": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S6_pose_step": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.010000000000013998
+      },
+      "S7_confidence": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "ANY_IMU": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.2,
+       "median_delay_s": 0.010000000000013998
+      },
+      "ANY_NON_IMAGE": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.2,
+       "median_delay_s": 0.010000000000013998
+      }
+     }
+    },
+    "jump_rotation:3": {
+     "onsets": 10,
+     "summary": {
+      "S1_gyro": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.010000000000013998
+      },
+      "S2_accel": {
+       "detection_rate": 0.8,
+       "nominal_window_alarm_rate": 0.2,
+       "median_delay_s": 0.010000000000019327
+      },
+      "S3_gravity_tilt": {
+       "detection_rate": 0.5,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.7300000000000182
+      },
+      "S4_dv": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.41000000000002146
+      },
+      "S5_wheel": {
+       "detection_rate": 0.2,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.17000000000001592
+      },
+      "S6_pose_step": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.010000000000013998
+      },
+      "S7_confidence": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "ANY_IMU": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.2,
+       "median_delay_s": 0.010000000000013998
+      },
+      "ANY_NON_IMAGE": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.2,
+       "median_delay_s": 0.010000000000013998
+      }
+     }
+    },
+    "jump_rotation:10": {
+     "onsets": 10,
+     "summary": {
+      "S1_gyro": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.010000000000013998
+      },
+      "S2_accel": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.2,
+       "median_delay_s": 0.010000000000013998
+      },
+      "S3_gravity_tilt": {
+       "detection_rate": 0.9,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.010000000000012221
+      },
+      "S4_dv": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.15000000000001457
+      },
+      "S5_wheel": {
+       "detection_rate": 0.8,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.010000000000013998
+      },
+      "S6_pose_step": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.010000000000013998
+      },
+      "S7_confidence": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "ANY_IMU": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.2,
+       "median_delay_s": 0.010000000000013998
+      },
+      "ANY_NON_IMAGE": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.2,
+       "median_delay_s": 0.010000000000013998
+      }
+     }
+    },
+    "drift_velocity:0.01": {
+     "onsets": 10,
+     "summary": {
+      "S1_gyro": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S2_accel": {
+       "detection_rate": 0.2,
+       "nominal_window_alarm_rate": 0.2,
+       "median_delay_s": 1.3400000000000176
+      },
+      "S3_gravity_tilt": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S4_dv": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S5_wheel": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S6_pose_step": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S7_confidence": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "ANY_IMU": {
+       "detection_rate": 0.2,
+       "nominal_window_alarm_rate": 0.2,
+       "median_delay_s": 1.3400000000000176
+      },
+      "ANY_NON_IMAGE": {
+       "detection_rate": 0.2,
+       "nominal_window_alarm_rate": 0.2,
+       "median_delay_s": 1.3400000000000176
+      }
+     }
+    },
+    "drift_velocity:0.03": {
+     "onsets": 10,
+     "summary": {
+      "S1_gyro": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S2_accel": {
+       "detection_rate": 0.2,
+       "nominal_window_alarm_rate": 0.2,
+       "median_delay_s": 1.3400000000000176
+      },
+      "S3_gravity_tilt": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S4_dv": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S5_wheel": {
+       "detection_rate": 0.1,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 1.090000000000014
+      },
+      "S6_pose_step": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S7_confidence": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "ANY_IMU": {
+       "detection_rate": 0.2,
+       "nominal_window_alarm_rate": 0.2,
+       "median_delay_s": 1.3400000000000176
+      },
+      "ANY_NON_IMAGE": {
+       "detection_rate": 0.3,
+       "nominal_window_alarm_rate": 0.2,
+       "median_delay_s": 1.090000000000014
+      }
+     }
+    },
+    "drift_velocity:0.1": {
+     "onsets": 10,
+     "summary": {
+      "S1_gyro": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S2_accel": {
+       "detection_rate": 0.2,
+       "nominal_window_alarm_rate": 0.2,
+       "median_delay_s": 1.3400000000000176
+      },
+      "S3_gravity_tilt": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S4_dv": {
+       "detection_rate": 0.1,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.9100000000000126
+      },
+      "S5_wheel": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.9000000000000075
+      },
+      "S6_pose_step": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S7_confidence": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "ANY_IMU": {
+       "detection_rate": 0.3,
+       "nominal_window_alarm_rate": 0.2,
+       "median_delay_s": 0.9100000000000126
+      },
+      "ANY_NON_IMAGE": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.2,
+       "median_delay_s": 0.9000000000000075
+      }
+     }
+    },
+    "drift_yaw:0.5": {
+     "onsets": 10,
+     "summary": {
+      "S1_gyro": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S2_accel": {
+       "detection_rate": 0.2,
+       "nominal_window_alarm_rate": 0.2,
+       "median_delay_s": 1.3400000000000176
+      },
+      "S3_gravity_tilt": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S4_dv": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S5_wheel": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S6_pose_step": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S7_confidence": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "ANY_IMU": {
+       "detection_rate": 0.2,
+       "nominal_window_alarm_rate": 0.2,
+       "median_delay_s": 1.3400000000000176
+      },
+      "ANY_NON_IMAGE": {
+       "detection_rate": 0.2,
+       "nominal_window_alarm_rate": 0.2,
+       "median_delay_s": 1.3400000000000176
+      }
+     }
+    },
+    "drift_yaw:2": {
+     "onsets": 10,
+     "summary": {
+      "S1_gyro": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.5300000000000153
+      },
+      "S2_accel": {
+       "detection_rate": 0.2,
+       "nominal_window_alarm_rate": 0.2,
+       "median_delay_s": 1.3400000000000176
+      },
+      "S3_gravity_tilt": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S4_dv": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S5_wheel": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S6_pose_step": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S7_confidence": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "ANY_IMU": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.2,
+       "median_delay_s": 0.5300000000000153
+      },
+      "ANY_NON_IMAGE": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.2,
+       "median_delay_s": 0.5300000000000153
+      }
+     }
+    },
+    "drift_yaw:5": {
+     "onsets": 10,
+     "summary": {
+      "S1_gyro": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.31000000000001826
+      },
+      "S2_accel": {
+       "detection_rate": 0.2,
+       "nominal_window_alarm_rate": 0.2,
+       "median_delay_s": 1.3400000000000176
+      },
+      "S3_gravity_tilt": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S4_dv": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S5_wheel": {
+       "detection_rate": 0.4,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 4.420000000000023
+      },
+      "S6_pose_step": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S7_confidence": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "ANY_IMU": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.2,
+       "median_delay_s": 0.31000000000001826
+      },
+      "ANY_NON_IMAGE": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.2,
+       "median_delay_s": 0.31000000000001826
+      }
+     }
+    },
+    "drift_scale:0.03": {
+     "onsets": 10,
+     "summary": {
+      "S1_gyro": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S2_accel": {
+       "detection_rate": 0.2,
+       "nominal_window_alarm_rate": 0.2,
+       "median_delay_s": 1.3400000000000176
+      },
+      "S3_gravity_tilt": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S4_dv": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S5_wheel": {
+       "detection_rate": 0.2,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 2.460000000000015
+      },
+      "S6_pose_step": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S7_confidence": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "ANY_IMU": {
+       "detection_rate": 0.2,
+       "nominal_window_alarm_rate": 0.2,
+       "median_delay_s": 1.3400000000000176
+      },
+      "ANY_NON_IMAGE": {
+       "detection_rate": 0.4,
+       "nominal_window_alarm_rate": 0.2,
+       "median_delay_s": 1.9000000000000163
+      }
+     }
+    },
+    "drift_scale:0.1": {
+     "onsets": 10,
+     "summary": {
+      "S1_gyro": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S2_accel": {
+       "detection_rate": 0.2,
+       "nominal_window_alarm_rate": 0.2,
+       "median_delay_s": 1.3300000000000178
+      },
+      "S3_gravity_tilt": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S4_dv": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S5_wheel": {
+       "detection_rate": 0.7,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.7900000000000205
+      },
+      "S6_pose_step": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S7_confidence": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "ANY_IMU": {
+       "detection_rate": 0.2,
+       "nominal_window_alarm_rate": 0.2,
+       "median_delay_s": 1.3300000000000178
+      },
+      "ANY_NON_IMAGE": {
+       "detection_rate": 0.7,
+       "nominal_window_alarm_rate": 0.2,
+       "median_delay_s": 0.5900000000000247
+      }
+     }
+    },
+    "drift_scale:0.3": {
+     "onsets": 10,
+     "summary": {
+      "S1_gyro": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S2_accel": {
+       "detection_rate": 0.5,
+       "nominal_window_alarm_rate": 0.2,
+       "median_delay_s": 0.41000000000002146
+      },
+      "S3_gravity_tilt": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S4_dv": {
+       "detection_rate": 0.1,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.5100000000000193
+      },
+      "S5_wheel": {
+       "detection_rate": 0.7,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.17000000000002302
+      },
+      "S6_pose_step": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S7_confidence": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "ANY_IMU": {
+       "detection_rate": 0.5,
+       "nominal_window_alarm_rate": 0.2,
+       "median_delay_s": 0.41000000000002146
+      },
+      "ANY_NON_IMAGE": {
+       "detection_rate": 0.7,
+       "nominal_window_alarm_rate": 0.2,
+       "median_delay_s": 0.1500000000000128
+      }
+     }
+    },
+    "relocalization:1": {
+     "onsets": 10,
+     "summary": {
+      "S1_gyro": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.010000000000013998
+      },
+      "S2_accel": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.2,
+       "median_delay_s": 0.010000000000013998
+      },
+      "S3_gravity_tilt": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S4_dv": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.010000000000013998
+      },
+      "S5_wheel": {
+       "detection_rate": 0.4,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.020000000000017337
+      },
+      "S6_pose_step": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.010000000000013998
+      },
+      "S7_confidence": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "ANY_IMU": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.2,
+       "median_delay_s": 0.010000000000013998
+      },
+      "ANY_NON_IMAGE": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.2,
+       "median_delay_s": 0.010000000000013998
+      }
+     }
+    },
+    "reset:1": {
+     "onsets": 10,
+     "summary": {
+      "S1_gyro": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.010000000000013998
+      },
+      "S2_accel": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.2,
+       "median_delay_s": 0.010000000000013998
+      },
+      "S3_gravity_tilt": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S4_dv": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.010000000000013998
+      },
+      "S5_wheel": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.010000000000013998
+      },
+      "S6_pose_step": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.010000000000013998
+      },
+      "S7_confidence": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.010000000000013998
+      },
+      "ANY_IMU": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.2,
+       "median_delay_s": 0.010000000000013998
+      },
+      "ANY_NON_IMAGE": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.2,
+       "median_delay_s": 0.010000000000013998
+      }
+     }
+    }
+   }
+  },
+  "office1-6-35s": {
+   "grid_samples": 1564,
+   "minutes": 0.5213333333333333,
+   "far": {
+    "S1_gyro": {
+     "alarm_samples": 0,
+     "alarm_episodes": 0,
+     "episodes_per_min": 0.0
+    },
+    "S2_accel": {
+     "alarm_samples": 41,
+     "alarm_episodes": 19,
+     "episodes_per_min": 36.44501278772378
+    },
+    "S3_gravity_tilt": {
+     "alarm_samples": 0,
+     "alarm_episodes": 0,
+     "episodes_per_min": 0.0
+    },
+    "S4_dv": {
+     "alarm_samples": 1,
+     "alarm_episodes": 1,
+     "episodes_per_min": 1.9181585677749362
+    },
+    "S5_wheel": {
+     "alarm_samples": 0,
+     "alarm_episodes": 0,
+     "episodes_per_min": 0.0
+    },
+    "S6_pose_step": {
+     "alarm_samples": 0,
+     "alarm_episodes": 0,
+     "episodes_per_min": 0.0
+    },
+    "S7_confidence": {
+     "alarm_samples": 0,
+     "alarm_episodes": 0,
+     "episodes_per_min": 0.0
+    },
+    "ANY_NON_IMAGE": {
+     "alarm_samples": 42,
+     "alarm_episodes": 20,
+     "episodes_per_min": 38.36317135549872
+    },
+    "ANY_IMU": {
+     "alarm_samples": 42,
+     "alarm_episodes": 20,
+     "episodes_per_min": 38.36317135549872
+    }
+   },
+   "nominal_p50_p95_p995": {
+    "S1_gyro": [
+     0.002642617882834245,
+     0.005993028754629446,
+     0.009061742531716906
+    ],
+    "S2_accel": [
+     0.12750340777595837,
+     0.3586493962995182,
+     0.8001778301551864
+    ],
+    "S3_gravity_tilt": [
+     0.5311764524896989,
+     1.5341814235513909,
+     2.0379916598748387
+    ],
+    "S4_dv": [
+     0.10330469746398602,
+     0.1360438837092181,
+     0.14102152654018935
+    ],
+    "S5_wheel": [
+     0.01435359670348045,
+     0.03156654677076716,
+     0.03906831744543705
+    ],
+    "S6_pose_step": [
+     0.2478429431228022,
+     0.5505347734776507,
+     0.7891461304878775
+    ]
+   },
+   "natural_drift": {
+    "S1_gyro": {
+     "local_label_positive": 150,
+     "local_label_total": 1519,
+     "auc_local_rpe_gt_25mm": 0.6168931093255418,
+     "tpr_local": 0.0,
+     "fpr_local": 0.0,
+     "global_label_positive": 825,
+     "global_label_total": 1554,
+     "auc_global_gt_100mm": 0.6501941222928878,
+     "tpr_global": 0.0,
+     "fpr_global": 0.0
+    },
+    "S2_accel": {
+     "local_label_positive": 150,
+     "local_label_total": 1519,
+     "auc_local_rpe_gt_25mm": 0.47067932797662526,
+     "tpr_local": 0.0,
+     "fpr_local": 0.029948867786705625,
+     "global_label_positive": 825,
+     "global_label_total": 1554,
+     "auc_global_gt_100mm": 0.4808496487508833,
+     "tpr_global": 0.0496969696969697,
+     "fpr_global": 0.0
+    },
+    "S3_gravity_tilt": {
+     "local_label_positive": 150,
+     "local_label_total": 1519,
+     "auc_local_rpe_gt_25mm": 0.3740881421962503,
+     "tpr_local": 0.0,
+     "fpr_local": 0.0,
+     "global_label_positive": 825,
+     "global_label_total": 1554,
+     "auc_global_gt_100mm": 0.26078064596583117,
+     "tpr_global": 0.0,
+     "fpr_global": 0.0
+    },
+    "S4_dv": {
+     "local_label_positive": 150,
+     "local_label_total": 1519,
+     "auc_local_rpe_gt_25mm": 0.5669052836620404,
+     "tpr_local": 0.0,
+     "fpr_local": 0.0007304601899196494,
+     "global_label_positive": 825,
+     "global_label_total": 1554,
+     "auc_global_gt_100mm": 0.0629189009435923,
+     "tpr_global": 0.0,
+     "fpr_global": 0.0013717421124828531
+    },
+    "S5_wheel": {
+     "local_label_positive": 150,
+     "local_label_total": 1519,
+     "auc_local_rpe_gt_25mm": 0.908536644752861,
+     "tpr_local": 0.0,
+     "fpr_local": 0.0,
+     "global_label_positive": 825,
+     "global_label_total": 1554,
+     "auc_global_gt_100mm": 0.6676593091407906,
+     "tpr_global": 0.0,
+     "fpr_global": 0.0
+    }
+   },
+   "gt_label_summary": {
+    "local_rpe_gt_25mm_fraction": 0.09151921903599756,
+    "rpe_median_m": 0.011205758337366641,
+    "global_gt_100mm_fraction": 0.5186089078706528,
+    "global_max_m": 0.2754125552313673
+   },
+   "injections": {
+    "jump_translation:0.02": {
+     "onsets": 10,
+     "summary": {
+      "S1_gyro": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S2_accel": {
+       "detection_rate": 0.8,
+       "nominal_window_alarm_rate": 0.3,
+       "median_delay_s": 0.050000000000013145
+      },
+      "S3_gravity_tilt": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S4_dv": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S5_wheel": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S6_pose_step": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.010000000000013998
+      },
+      "S7_confidence": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "ANY_IMU": {
+       "detection_rate": 0.8,
+       "nominal_window_alarm_rate": 0.3,
+       "median_delay_s": 0.050000000000013145
+      },
+      "ANY_NON_IMAGE": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.3,
+       "median_delay_s": 0.010000000000013998
+      }
+     }
+    },
+    "jump_translation:0.05": {
+     "onsets": 10,
+     "summary": {
+      "S1_gyro": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S2_accel": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.3,
+       "median_delay_s": 0.010000000000013998
+      },
+      "S3_gravity_tilt": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S4_dv": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.010000000000015774
+      },
+      "S5_wheel": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S6_pose_step": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.010000000000013998
+      },
+      "S7_confidence": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "ANY_IMU": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.3,
+       "median_delay_s": 0.010000000000013998
+      },
+      "ANY_NON_IMAGE": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.3,
+       "median_delay_s": 0.010000000000013998
+      }
+     }
+    },
+    "jump_translation:0.1": {
+     "onsets": 10,
+     "summary": {
+      "S1_gyro": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S2_accel": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.3,
+       "median_delay_s": 0.010000000000013998
+      },
+      "S3_gravity_tilt": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S4_dv": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.010000000000013998
+      },
+      "S5_wheel": {
+       "detection_rate": 0.9,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.010000000000015774
+      },
+      "S6_pose_step": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.010000000000013998
+      },
+      "S7_confidence": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "ANY_IMU": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.3,
+       "median_delay_s": 0.010000000000013998
+      },
+      "ANY_NON_IMAGE": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.3,
+       "median_delay_s": 0.010000000000013998
+      }
+     }
+    },
+    "jump_rotation:1": {
+     "onsets": 10,
+     "summary": {
+      "S1_gyro": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.010000000000013998
+      },
+      "S2_accel": {
+       "detection_rate": 0.4,
+       "nominal_window_alarm_rate": 0.3,
+       "median_delay_s": 1.1300000000000203
+      },
+      "S3_gravity_tilt": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S4_dv": {
+       "detection_rate": 0.5,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.6900000000000066
+      },
+      "S5_wheel": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S6_pose_step": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.010000000000013998
+      },
+      "S7_confidence": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "ANY_IMU": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.3,
+       "median_delay_s": 0.010000000000013998
+      },
+      "ANY_NON_IMAGE": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.3,
+       "median_delay_s": 0.010000000000013998
+      }
+     }
+    },
+    "jump_rotation:3": {
+     "onsets": 10,
+     "summary": {
+      "S1_gyro": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.010000000000013998
+      },
+      "S2_accel": {
+       "detection_rate": 0.7,
+       "nominal_window_alarm_rate": 0.3,
+       "median_delay_s": 0.09000000000002117
+      },
+      "S3_gravity_tilt": {
+       "detection_rate": 0.3,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 1.9500000000000117
+      },
+      "S4_dv": {
+       "detection_rate": 0.7,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.37000000000001876
+      },
+      "S5_wheel": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S6_pose_step": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.010000000000013998
+      },
+      "S7_confidence": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "ANY_IMU": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.3,
+       "median_delay_s": 0.010000000000013998
+      },
+      "ANY_NON_IMAGE": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.3,
+       "median_delay_s": 0.010000000000013998
+      }
+     }
+    },
+    "jump_rotation:10": {
+     "onsets": 10,
+     "summary": {
+      "S1_gyro": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.010000000000013998
+      },
+      "S2_accel": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.3,
+       "median_delay_s": 0.010000000000013998
+      },
+      "S3_gravity_tilt": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.010000000000013998
+      },
+      "S4_dv": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.16000000000001435
+      },
+      "S5_wheel": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.010000000000013998
+      },
+      "S6_pose_step": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.010000000000013998
+      },
+      "S7_confidence": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "ANY_IMU": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.3,
+       "median_delay_s": 0.010000000000013998
+      },
+      "ANY_NON_IMAGE": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.3,
+       "median_delay_s": 0.010000000000013998
+      }
+     }
+    },
+    "drift_velocity:0.01": {
+     "onsets": 10,
+     "summary": {
+      "S1_gyro": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S2_accel": {
+       "detection_rate": 0.3,
+       "nominal_window_alarm_rate": 0.3,
+       "median_delay_s": 0.11000000000002075
+      },
+      "S3_gravity_tilt": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S4_dv": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S5_wheel": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S6_pose_step": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S7_confidence": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "ANY_IMU": {
+       "detection_rate": 0.3,
+       "nominal_window_alarm_rate": 0.3,
+       "median_delay_s": 0.11000000000002075
+      },
+      "ANY_NON_IMAGE": {
+       "detection_rate": 0.3,
+       "nominal_window_alarm_rate": 0.3,
+       "median_delay_s": 0.11000000000002075
+      }
+     }
+    },
+    "drift_velocity:0.03": {
+     "onsets": 10,
+     "summary": {
+      "S1_gyro": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S2_accel": {
+       "detection_rate": 0.3,
+       "nominal_window_alarm_rate": 0.3,
+       "median_delay_s": 0.11000000000002075
+      },
+      "S3_gravity_tilt": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S4_dv": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S5_wheel": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S6_pose_step": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S7_confidence": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "ANY_IMU": {
+       "detection_rate": 0.3,
+       "nominal_window_alarm_rate": 0.3,
+       "median_delay_s": 0.11000000000002075
+      },
+      "ANY_NON_IMAGE": {
+       "detection_rate": 0.3,
+       "nominal_window_alarm_rate": 0.3,
+       "median_delay_s": 0.11000000000002075
+      }
+     }
+    },
+    "drift_velocity:0.1": {
+     "onsets": 10,
+     "summary": {
+      "S1_gyro": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S2_accel": {
+       "detection_rate": 0.3,
+       "nominal_window_alarm_rate": 0.3,
+       "median_delay_s": 0.11000000000002075
+      },
+      "S3_gravity_tilt": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S4_dv": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S5_wheel": {
+       "detection_rate": 0.9,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 1.0700000000000216
+      },
+      "S6_pose_step": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S7_confidence": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "ANY_IMU": {
+       "detection_rate": 0.3,
+       "nominal_window_alarm_rate": 0.3,
+       "median_delay_s": 0.11000000000002075
+      },
+      "ANY_NON_IMAGE": {
+       "detection_rate": 0.9,
+       "nominal_window_alarm_rate": 0.3,
+       "median_delay_s": 0.9700000000000166
+      }
+     }
+    },
+    "drift_yaw:0.5": {
+     "onsets": 10,
+     "summary": {
+      "S1_gyro": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S2_accel": {
+       "detection_rate": 0.3,
+       "nominal_window_alarm_rate": 0.3,
+       "median_delay_s": 0.11000000000002075
+      },
+      "S3_gravity_tilt": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S4_dv": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S5_wheel": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S6_pose_step": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S7_confidence": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "ANY_IMU": {
+       "detection_rate": 0.3,
+       "nominal_window_alarm_rate": 0.3,
+       "median_delay_s": 0.11000000000002075
+      },
+      "ANY_NON_IMAGE": {
+       "detection_rate": 0.3,
+       "nominal_window_alarm_rate": 0.3,
+       "median_delay_s": 0.11000000000002075
+      }
+     }
+    },
+    "drift_yaw:2": {
+     "onsets": 10,
+     "summary": {
+      "S1_gyro": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.5500000000000087
+      },
+      "S2_accel": {
+       "detection_rate": 0.3,
+       "nominal_window_alarm_rate": 0.3,
+       "median_delay_s": 0.11000000000002075
+      },
+      "S3_gravity_tilt": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S4_dv": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S5_wheel": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S6_pose_step": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S7_confidence": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "ANY_IMU": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.3,
+       "median_delay_s": 0.5500000000000052
+      },
+      "ANY_NON_IMAGE": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.3,
+       "median_delay_s": 0.5500000000000052
+      }
+     }
+    },
+    "drift_yaw:5": {
+     "onsets": 10,
+     "summary": {
+      "S1_gyro": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.3100000000000165
+      },
+      "S2_accel": {
+       "detection_rate": 0.3,
+       "nominal_window_alarm_rate": 0.3,
+       "median_delay_s": 0.11000000000002075
+      },
+      "S3_gravity_tilt": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S4_dv": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S5_wheel": {
+       "detection_rate": 0.4,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 4.360000000000021
+      },
+      "S6_pose_step": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S7_confidence": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "ANY_IMU": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.3,
+       "median_delay_s": 0.31000000000001116
+      },
+      "ANY_NON_IMAGE": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.3,
+       "median_delay_s": 0.31000000000001116
+      }
+     }
+    },
+    "drift_scale:0.03": {
+     "onsets": 10,
+     "summary": {
+      "S1_gyro": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S2_accel": {
+       "detection_rate": 0.3,
+       "nominal_window_alarm_rate": 0.3,
+       "median_delay_s": 0.11000000000002075
+      },
+      "S3_gravity_tilt": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S4_dv": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S5_wheel": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S6_pose_step": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S7_confidence": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "ANY_IMU": {
+       "detection_rate": 0.3,
+       "nominal_window_alarm_rate": 0.3,
+       "median_delay_s": 0.11000000000002075
+      },
+      "ANY_NON_IMAGE": {
+       "detection_rate": 0.3,
+       "nominal_window_alarm_rate": 0.3,
+       "median_delay_s": 0.11000000000002075
+      }
+     }
+    },
+    "drift_scale:0.1": {
+     "onsets": 10,
+     "summary": {
+      "S1_gyro": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S2_accel": {
+       "detection_rate": 0.3,
+       "nominal_window_alarm_rate": 0.3,
+       "median_delay_s": 0.11000000000002075
+      },
+      "S3_gravity_tilt": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S4_dv": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S5_wheel": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S6_pose_step": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S7_confidence": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "ANY_IMU": {
+       "detection_rate": 0.3,
+       "nominal_window_alarm_rate": 0.3,
+       "median_delay_s": 0.11000000000002075
+      },
+      "ANY_NON_IMAGE": {
+       "detection_rate": 0.3,
+       "nominal_window_alarm_rate": 0.3,
+       "median_delay_s": 0.11000000000002075
+      }
+     }
+    },
+    "drift_scale:0.3": {
+     "onsets": 10,
+     "summary": {
+      "S1_gyro": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S2_accel": {
+       "detection_rate": 0.4,
+       "nominal_window_alarm_rate": 0.3,
+       "median_delay_s": 1.100000000000021
+      },
+      "S3_gravity_tilt": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S4_dv": {
+       "detection_rate": 0.1,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.6100000000000136
+      },
+      "S5_wheel": {
+       "detection_rate": 0.6,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.4700000000000131
+      },
+      "S6_pose_step": {
+       "detection_rate": 0.1,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 4.310000000000027
+      },
+      "S7_confidence": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "ANY_IMU": {
+       "detection_rate": 0.5,
+       "nominal_window_alarm_rate": 0.3,
+       "median_delay_s": 0.6100000000000136
+      },
+      "ANY_NON_IMAGE": {
+       "detection_rate": 0.8,
+       "nominal_window_alarm_rate": 0.3,
+       "median_delay_s": 0.370000000000017
+      }
+     }
+    },
+    "relocalization:1": {
+     "onsets": 10,
+     "summary": {
+      "S1_gyro": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.010000000000013998
+      },
+      "S2_accel": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.3,
+       "median_delay_s": 0.010000000000013998
+      },
+      "S3_gravity_tilt": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S4_dv": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.010000000000013998
+      },
+      "S5_wheel": {
+       "detection_rate": 0.4,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.010000000000019327
+      },
+      "S6_pose_step": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.010000000000013998
+      },
+      "S7_confidence": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "ANY_IMU": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.3,
+       "median_delay_s": 0.010000000000013998
+      },
+      "ANY_NON_IMAGE": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.3,
+       "median_delay_s": 0.010000000000013998
+      }
+     }
+    },
+    "reset:1": {
+     "onsets": 10,
+     "summary": {
+      "S1_gyro": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.010000000000013998
+      },
+      "S2_accel": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.3,
+       "median_delay_s": 0.010000000000013998
+      },
+      "S3_gravity_tilt": {
+       "detection_rate": 0.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": null
+      },
+      "S4_dv": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.010000000000013998
+      },
+      "S5_wheel": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.010000000000013998
+      },
+      "S6_pose_step": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.010000000000013998
+      },
+      "S7_confidence": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.0,
+       "median_delay_s": 0.010000000000013998
+      },
+      "ANY_IMU": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.3,
+       "median_delay_s": 0.010000000000013998
+      },
+      "ANY_NON_IMAGE": {
+       "detection_rate": 1.0,
+       "nominal_window_alarm_rate": 0.3,
+       "median_delay_s": 0.010000000000013998
+      }
+     }
+    }
+   }
+  }
+ },
+ "images": {
+  "thresholds": {
+   "S8_image_lapvar": 290.4733248223029,
+   "S9_image_corners": 135.83
+  },
+  "calibration_frames": 1350,
+  "calibration_percentiles": {
+   "lapvar_p0.5_p50": [
+    435.7099872334544,
+    661.1657896085769
+   ],
+   "corners_p0.5_p50": [
+    203.745,
+    477.5
+   ]
+  },
+  "runs": {
+   "office1-7-35s": {
+    "clean": {
+     "frames": 207,
+     "median_lapvar": 277.59388673941345,
+     "median_corners": 341.0,
+     "alarm_rate_lapvar": 0.5024154589371981,
+     "alarm_rate_corners": 0.0,
+     "alarm_rate_either": 0.5024154589371981
+    },
+    "gauss_2": {
+     "frames": 207,
+     "median_lapvar": 4.029431137324045,
+     "median_corners": 322.0,
+     "alarm_rate_lapvar": 1.0,
+     "alarm_rate_corners": 0.0,
+     "alarm_rate_either": 1.0
+    },
+    "gauss_4": {
+     "frames": 207,
+     "median_lapvar": 1.7944149623765362,
+     "median_corners": 567.0,
+     "alarm_rate_lapvar": 1.0,
+     "alarm_rate_corners": 0.0,
+     "alarm_rate_either": 1.0
+    },
+    "gauss_8": {
+     "frames": 207,
+     "median_lapvar": 1.5154497550996207,
+     "median_corners": 2000.0,
+     "alarm_rate_lapvar": 1.0,
+     "alarm_rate_corners": 0.0,
+     "alarm_rate_either": 1.0
+    },
+    "motion_9": {
+     "frames": 207,
+     "median_lapvar": 43.03077846821665,
+     "median_corners": 367.0,
+     "alarm_rate_lapvar": 1.0,
+     "alarm_rate_corners": 0.0,
+     "alarm_rate_either": 1.0
+    },
+    "motion_21": {
+     "frames": 207,
+     "median_lapvar": 23.3025919172541,
+     "median_corners": 557.0,
+     "alarm_rate_lapvar": 1.0,
+     "alarm_rate_corners": 0.0,
+     "alarm_rate_either": 1.0
+    },
+    "motion_41": {
+     "frames": 207,
+     "median_lapvar": 14.531930479208352,
+     "median_corners": 825.0,
+     "alarm_rate_lapvar": 1.0,
+     "alarm_rate_corners": 0.0,
+     "alarm_rate_either": 1.0
+    },
+    "lowtex_0.3": {
+     "frames": 207,
+     "median_lapvar": 26.68634479595434,
+     "median_corners": 374.0,
+     "alarm_rate_lapvar": 1.0,
+     "alarm_rate_corners": 0.0,
+     "alarm_rate_either": 1.0
+    },
+    "lowtex_0.1": {
+     "frames": 207,
+     "median_lapvar": 4.422701242091146,
+     "median_corners": 465.0,
+     "alarm_rate_lapvar": 1.0,
+     "alarm_rate_corners": 0.0,
+     "alarm_rate_either": 1.0
+    }
+   },
+   "office1-6-35s": {
+    "clean": {
+     "frames": 208,
+     "median_lapvar": 416.74227310486566,
+     "median_corners": 415.5,
+     "alarm_rate_lapvar": 0.0,
+     "alarm_rate_corners": 0.0,
+     "alarm_rate_either": 0.0
+    },
+    "gauss_2": {
+     "frames": 208,
+     "median_lapvar": 5.717423565442022,
+     "median_corners": 418.5,
+     "alarm_rate_lapvar": 1.0,
+     "alarm_rate_corners": 0.0,
+     "alarm_rate_either": 1.0
+    },
+    "gauss_4": {
+     "frames": 208,
+     "median_lapvar": 2.0023714387529354,
+     "median_corners": 744.5,
+     "alarm_rate_lapvar": 1.0,
+     "alarm_rate_corners": 0.0,
+     "alarm_rate_either": 1.0
+    },
+    "gauss_8": {
+     "frames": 208,
+     "median_lapvar": 1.6300159891366732,
+     "median_corners": 2000.0,
+     "alarm_rate_lapvar": 1.0,
+     "alarm_rate_corners": 0.0,
+     "alarm_rate_either": 1.0
+    },
+    "motion_9": {
+     "frames": 208,
+     "median_lapvar": 68.36099936248021,
+     "median_corners": 506.0,
+     "alarm_rate_lapvar": 1.0,
+     "alarm_rate_corners": 0.0,
+     "alarm_rate_either": 1.0
+    },
+    "motion_21": {
+     "frames": 208,
+     "median_lapvar": 36.320701437248644,
+     "median_corners": 759.0,
+     "alarm_rate_lapvar": 1.0,
+     "alarm_rate_corners": 0.0,
+     "alarm_rate_either": 1.0
+    },
+    "motion_41": {
+     "frames": 208,
+     "median_lapvar": 21.93961903727316,
+     "median_corners": 1116.5,
+     "alarm_rate_lapvar": 1.0,
+     "alarm_rate_corners": 0.0,
+     "alarm_rate_either": 1.0
+    },
+    "lowtex_0.3": {
+     "frames": 208,
+     "median_lapvar": 39.1393553044104,
+     "median_corners": 452.0,
+     "alarm_rate_lapvar": 1.0,
+     "alarm_rate_corners": 0.0,
+     "alarm_rate_either": 1.0
+    },
+    "lowtex_0.1": {
+     "frames": 208,
+     "median_lapvar": 5.7984914907912755,
+     "median_corners": 578.5,
+     "alarm_rate_lapvar": 1.0,
+     "alarm_rate_corners": 0.0,
+     "alarm_rate_either": 1.0
+    }
+   }
+  }
+ },
+ "posthoc_exploratory": {
+  "label": "POST_HOC_EXPLORATORY",
+  "runs": {
+   "office1-7-35s": {
+    "auc_local_rpe_gt_25mm": {
+     "pose_speed": 0.9393219542500318,
+     "gyro_magnitude": 0.6949929113036829,
+     "S1_gyro": 0.6976113482859692,
+     "S5_wheel": 0.8368584331591691,
+     "S5_wheel_over_speed_moving_only": 0.3598067364391343,
+     "moving_only_samples": 1021
+    },
+    "imu_without_s2_far_per_min": 1.9218449711723251,
+    "minutes": 0.5203333333333334
+   },
+   "office1-6-35s": {
+    "auc_local_rpe_gt_25mm": {
+     "pose_speed": 0.9032870708546384,
+     "gyro_magnitude": 0.4971317263209155,
+     "S1_gyro": 0.6168931093255418,
+     "S5_wheel": 0.908536644752861,
+     "S5_wheel_over_speed_moving_only": 0.725639589169001,
+     "moving_only_samples": 1221
+    },
+    "imu_without_s2_far_per_min": 1.9181585677749362,
+    "minutes": 0.5213333333333333
+   }
+  }
+ },
+ "conclusion_per_class": {
+  "abrupt_jump": "DETECTABLE (translation>=2cm via S6 pose step; rotation>=1deg via S1 gyro); synthetic injections, 0 test FAR in ~0.52 min/run",
+  "relocalization": "Discontinuity DETECTABLE; reloc-vs-fault discrimination INSUFFICIENT_DATA (no epoch/mapper signal captured)",
+  "reset": "DETECTABLE (synthetic model with confidence drop)",
+  "gradual_drift_small": "NOT DETECTABLE: velocity<=3cm/s, scale<=10%, yaw<=0.5deg/s (structural for IMU; below wheel error)",
+  "gradual_drift_velocity_10cm_s": "Detectable with wheel only",
+  "gradual_drift_yaw_ge_2deg_s": "DETECTABLE via S1 only if gyro is unbiased; gyro-bias-induced drift unobservable",
+  "gradual_drift_scale_30pct": "INSUFFICIENT (wheel 0.6-0.7)",
+  "natural_drift_office1_6_7": "NOT DETECTED at frozen thresholds; post-hoc AUCs explained by motion intensity",
+  "low_texture_motion_blur": "Condition detectable per run by Laplacian variance but threshold not transferable across exposure (50% clean FAR on Office1-7); GFTT count unusable; VIO consequence NOT_MEASURED",
+  "accel_consistency_S2": "Threshold did not transfer (test FAR 36-40/min)"
+ },
+ "limits": [
+  "~31 s per test run; zero alarms bound FAR only to ~5.8/min (95%)",
+  "synthetic faults on real firmware output",
+  "no natural relocalization/reset (mapping disabled in captures)",
+  "one environment, one robot",
+  "image-based checks are correlated with firmware VIO",
+  "mocap is the only GT"
+ ],
+ "elapsed_s": 147.65604901313782
+}

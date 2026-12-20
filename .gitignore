@@ -1,0 +1,63 @@
+# Local dependencies and builds
+/build*/
+/install*/
+/_build/
+/_install/
+/.deps/
+/external/
+/downloads/
+/.venv/
+/.venv-deep/
+/venv/
+/.cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Private data and raw evidence; review before any sharing
+/private/
+/recordings/
+/datasets/
+/checkpoints/
+/raw-logs/
+*.bag
+*.mcap
+*.db3
+*.rrd
+*.ply
+*.pcd
+*.onnx
+*.pt
+*.pth
+*.log
+.env
+.env.*
+!.env.example
+
+# Editor/OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+*.egg-info/
+
+# Agent worktrees
+/.claude/worktrees/
+
+# Device firmware, compiled SDK payloads and local distribution files
+*.mvcmd
+*.bin
+*.so
+*.so.*
+*.dll
+*.dylib
+*.a
+*.lib
+*.whl
+*.deb
+*.exe
+*.cubin
+/dist/

@@ -1,0 +1,430 @@
+{
+  "schema": 1,
+  "status": "PASS_EXPERIMENT_EXECUTED",
+  "recorded_pilot_utc_date": "2026-10-02",
+  "recorder_recheck_and_nano_utc_date": "2026-10-03",
+  "scope": "One real OpenLORIS Office1-1 six-second window; new physical T265 firmware raw-only pose; synthetic host pose faults",
+  "host": {
+    "environment": "WSL Ubuntu24.04 x86_64",
+    "backend": "opencv-sgbm-cpu / opencv-lk-cpu / numpy-reprojection-cpu / octomap-cpu",
+    "runtime_s": 21.86696371799917,
+    "max_rss_kib": 142720,
+    "sensor_to_output_latency": "NOT_MEASURED; offline execution and unsynchronized clocks"
+  },
+  "input": {
+    "pairs": 39,
+    "frame_step": 4,
+    "native_y8_size": [
+      848,
+      800
+    ],
+    "raw_input_bag_sha256": "017054d07f40ff685e593d93465cbe7839c125a51e9aebcd6c470dae475b83a7",
+    "record_manifest_sha256": "943009cf958830697e8a7d033c705aef098aebd8d1e4174201a084fc9453639e",
+    "max_pose_association_age_s": 0.0025053690937504314,
+    "pose_origin": "New physical firmware only; source bag has no recorded pose",
+    "groundtruth_read_by_converter": false,
+    "wheel_pose_read_by_converter": false,
+    "current_recorder_identical_manifest": true,
+    "original_conversion_runtime_s": 2.209442684004898,
+    "current_recorder_conversion_runtime_s": 3.4932613099954324
+  },
+  "protocol": {
+    "recorded_pairs": 39,
+    "resize": [
+      424,
+      400
+    ],
+    "profile": "edge",
+    "policy_settings": {
+      "residual_px": 2.0,
+      "fixed_period": 4,
+      "fixed_phase": 2,
+      "rule_motion_m": 0.08,
+      "rule_confidence_max": 1,
+      "fixed_rule_check_cap": 9
+    },
+    "settings_provenance": "Unchanged earlier synthetic-validation defaults and phase; no real-scene tuning",
+    "pose_error_label_m": 0.1,
+    "gt_alignment": "One first-clean-pose SE3 alignment; no scale/refitting",
+    "fault_origin": "Explicit host-only synthetic pose perturbations, not native T265 failures",
+    "limits": {
+      "seconds": 120,
+      "memory_bytes": 1073741824,
+      "new_disk_bytes": 536870912
+    },
+    "source_config_sha256": "f1b9ac8294ab493a881ae94210646e2d97eca126b556879b296737e4541811f4",
+    "groundtruth_sha256": "6c2211646a700b5b1899be1e21fee8bf85ae52700835d0f9d32854f5dea76a1e"
+  },
+  "faults": {
+    "clean": "Unmodified newly generated raw-only firmware poses",
+    "synthetic_jumps": {
+      "magnitude_m": 0.18,
+      "frame_indices_zero_based": [
+        10,
+        19,
+        28,
+        37
+      ]
+    },
+    "synthetic_drift": {
+      "per_frame_m": 0.02
+    },
+    "pose_modification": "World x translation only; no image, calibration, depth or confidence changes"
+  },
+  "results": [
+    {
+      "scenario": "clean",
+      "policy": "none",
+      "frames": 39,
+      "checks": 0,
+      "bad_observations": 0,
+      "bad_integrated": 0,
+      "good_observations": 39,
+      "good_integrated": 38,
+      "rejected_checks": 0,
+      "unavailable_checks": 0,
+      "check_total_ms": 0.0,
+      "processing_total_ms": 1452.8534159908304,
+      "processing_median_ms": 36.88684100052342,
+      "processing_p95_ms": 41.194602007453796,
+      "processing_plus_resize_median_ms": 37.03707299428061,
+      "wall_s": 1.7636148240126204,
+      "mean_valid_fraction": 0.4685078011611032,
+      "integrated_frames": 38,
+      "map_nonintegration_reasons": {
+        "capacity-reset": 1
+      },
+      "labels_used_by_algorithm": false
+    },
+    {
+      "scenario": "clean",
+      "policy": "fixed",
+      "frames": 39,
+      "checks": 9,
+      "bad_observations": 0,
+      "bad_integrated": 0,
+      "good_observations": 39,
+      "good_integrated": 38,
+      "rejected_checks": 0,
+      "unavailable_checks": 0,
+      "check_total_ms": 29.02565398835577,
+      "processing_total_ms": 1597.3310690169455,
+      "processing_median_ms": 39.7790970018832,
+      "processing_p95_ms": 48.00871509942226,
+      "processing_plus_resize_median_ms": 39.93535999325104,
+      "wall_s": 1.9293638890085276,
+      "mean_valid_fraction": 0.4685078011611032,
+      "integrated_frames": 38,
+      "map_nonintegration_reasons": {
+        "capacity-reset": 1
+      },
+      "labels_used_by_algorithm": false
+    },
+    {
+      "scenario": "clean",
+      "policy": "rule",
+      "frames": 39,
+      "checks": 0,
+      "bad_observations": 0,
+      "bad_integrated": 0,
+      "good_observations": 39,
+      "good_integrated": 38,
+      "rejected_checks": 0,
+      "unavailable_checks": 0,
+      "check_total_ms": 0.0,
+      "processing_total_ms": 1462.6989399985177,
+      "processing_median_ms": 36.22507199179381,
+      "processing_p95_ms": 46.12716299889144,
+      "processing_plus_resize_median_ms": 36.392063993844204,
+      "wall_s": 1.7675333819934167,
+      "mean_valid_fraction": 0.4685078011611032,
+      "integrated_frames": 38,
+      "map_nonintegration_reasons": {
+        "capacity-reset": 1
+      },
+      "labels_used_by_algorithm": false
+    },
+    {
+      "scenario": "clean",
+      "policy": "always",
+      "frames": 39,
+      "checks": 38,
+      "bad_observations": 0,
+      "bad_integrated": 0,
+      "good_observations": 39,
+      "good_integrated": 38,
+      "rejected_checks": 0,
+      "unavailable_checks": 0,
+      "check_total_ms": 109.1475199937122,
+      "processing_total_ms": 1508.0759529519128,
+      "processing_median_ms": 38.58787599892821,
+      "processing_p95_ms": 40.699008404044434,
+      "processing_plus_resize_median_ms": 38.775164997787215,
+      "wall_s": 1.803240963999997,
+      "mean_valid_fraction": 0.4685078011611032,
+      "integrated_frames": 38,
+      "map_nonintegration_reasons": {
+        "capacity-reset": 1
+      },
+      "labels_used_by_algorithm": false
+    },
+    {
+      "scenario": "synthetic_jumps",
+      "policy": "none",
+      "frames": 39,
+      "checks": 0,
+      "bad_observations": 4,
+      "bad_integrated": 4,
+      "good_observations": 35,
+      "good_integrated": 34,
+      "rejected_checks": 0,
+      "unavailable_checks": 0,
+      "check_total_ms": 0.0,
+      "processing_total_ms": 1406.6383819736075,
+      "processing_median_ms": 35.69856099784374,
+      "processing_p95_ms": 39.39214900456136,
+      "processing_plus_resize_median_ms": 35.86983200511895,
+      "wall_s": 1.7029009499965468,
+      "mean_valid_fraction": 0.4685078011611032,
+      "integrated_frames": 38,
+      "map_nonintegration_reasons": {
+        "capacity-reset": 1
+      },
+      "labels_used_by_algorithm": false
+    },
+    {
+      "scenario": "synthetic_jumps",
+      "policy": "fixed",
+      "frames": 39,
+      "checks": 9,
+      "bad_observations": 4,
+      "bad_integrated": 3,
+      "good_observations": 35,
+      "good_integrated": 34,
+      "rejected_checks": 1,
+      "unavailable_checks": 0,
+      "check_total_ms": 25.456846022279933,
+      "processing_total_ms": 1459.4864980026614,
+      "processing_median_ms": 36.34816200064961,
+      "processing_p95_ms": 40.16084450267954,
+      "processing_plus_resize_median_ms": 36.51251598785166,
+      "wall_s": 1.7493092060030904,
+      "mean_valid_fraction": 0.4685078011611032,
+      "integrated_frames": 37,
+      "map_nonintegration_reasons": {
+        "verification-rejected": 1,
+        "capacity-reset": 1
+      },
+      "labels_used_by_algorithm": false
+    },
+    {
+      "scenario": "synthetic_jumps",
+      "policy": "rule",
+      "frames": 39,
+      "checks": 5,
+      "bad_observations": 4,
+      "bad_integrated": 0,
+      "good_observations": 35,
+      "good_integrated": 34,
+      "rejected_checks": 4,
+      "unavailable_checks": 0,
+      "check_total_ms": 15.386781000415795,
+      "processing_total_ms": 1444.0898790198844,
+      "processing_median_ms": 36.50490799918771,
+      "processing_p95_ms": 40.35017620190047,
+      "processing_plus_resize_median_ms": 36.679112003184855,
+      "wall_s": 1.74150812800508,
+      "mean_valid_fraction": 0.4685078011611032,
+      "integrated_frames": 34,
+      "map_nonintegration_reasons": {
+        "verification-rejected": 4,
+        "capacity-reset": 1
+      },
+      "labels_used_by_algorithm": false
+    },
+    {
+      "scenario": "synthetic_jumps",
+      "policy": "always",
+      "frames": 39,
+      "checks": 38,
+      "bad_observations": 4,
+      "bad_integrated": 0,
+      "good_observations": 35,
+      "good_integrated": 34,
+      "rejected_checks": 4,
+      "unavailable_checks": 0,
+      "check_total_ms": 115.18046601850074,
+      "processing_total_ms": 1552.8870090201963,
+      "processing_median_ms": 39.68897399317939,
+      "processing_p95_ms": 42.682872200384736,
+      "processing_plus_resize_median_ms": 39.84163799032103,
+      "wall_s": 1.8518635419895872,
+      "mean_valid_fraction": 0.4685078011611032,
+      "integrated_frames": 34,
+      "map_nonintegration_reasons": {
+        "verification-rejected": 4,
+        "capacity-reset": 1
+      },
+      "labels_used_by_algorithm": false
+    },
+    {
+      "scenario": "synthetic_drift",
+      "policy": "none",
+      "frames": 39,
+      "checks": 0,
+      "bad_observations": 34,
+      "bad_integrated": 33,
+      "good_observations": 5,
+      "good_integrated": 5,
+      "rejected_checks": 0,
+      "unavailable_checks": 0,
+      "check_total_ms": 0.0,
+      "processing_total_ms": 1456.0146860167151,
+      "processing_median_ms": 36.95947700180113,
+      "processing_p95_ms": 40.313192292524036,
+      "processing_plus_resize_median_ms": 37.11870301049203,
+      "wall_s": 1.7589032459945884,
+      "mean_valid_fraction": 0.4685078011611032,
+      "integrated_frames": 38,
+      "map_nonintegration_reasons": {
+        "capacity-reset": 1
+      },
+      "labels_used_by_algorithm": false
+    },
+    {
+      "scenario": "synthetic_drift",
+      "policy": "fixed",
+      "frames": 39,
+      "checks": 9,
+      "bad_observations": 34,
+      "bad_integrated": 33,
+      "good_observations": 5,
+      "good_integrated": 5,
+      "rejected_checks": 0,
+      "unavailable_checks": 0,
+      "check_total_ms": 26.67468298750464,
+      "processing_total_ms": 1485.7378300075652,
+      "processing_median_ms": 37.16015099780634,
+      "processing_p95_ms": 42.450001397810425,
+      "processing_plus_resize_median_ms": 37.316659989301115,
+      "wall_s": 1.7874934279971058,
+      "mean_valid_fraction": 0.4685078011611032,
+      "integrated_frames": 38,
+      "map_nonintegration_reasons": {
+        "capacity-reset": 1
+      },
+      "labels_used_by_algorithm": false
+    },
+    {
+      "scenario": "synthetic_drift",
+      "policy": "rule",
+      "frames": 39,
+      "checks": 0,
+      "bad_observations": 34,
+      "bad_integrated": 33,
+      "good_observations": 5,
+      "good_integrated": 5,
+      "rejected_checks": 0,
+      "unavailable_checks": 0,
+      "check_total_ms": 0.0,
+      "processing_total_ms": 1424.3400749837747,
+      "processing_median_ms": 36.09024899196811,
+      "processing_p95_ms": 38.84565579937771,
+      "processing_plus_resize_median_ms": 36.284624016843736,
+      "wall_s": 1.7211743080115411,
+      "mean_valid_fraction": 0.4685078011611032,
+      "integrated_frames": 38,
+      "map_nonintegration_reasons": {
+        "capacity-reset": 1
+      },
+      "labels_used_by_algorithm": false
+    },
+    {
+      "scenario": "synthetic_drift",
+      "policy": "always",
+      "frames": 39,
+      "checks": 38,
+      "bad_observations": 34,
+      "bad_integrated": 33,
+      "good_observations": 5,
+      "good_integrated": 5,
+      "rejected_checks": 0,
+      "unavailable_checks": 0,
+      "check_total_ms": 116.1736299545737,
+      "processing_total_ms": 1546.8493220978417,
+      "processing_median_ms": 39.20223598834127,
+      "processing_p95_ms": 42.76285899832146,
+      "processing_plus_resize_median_ms": 39.45182498137001,
+      "wall_s": 1.8465160639898386,
+      "mean_valid_fraction": 0.4685078011611032,
+      "integrated_frames": 38,
+      "map_nonintegration_reasons": {
+        "capacity-reset": 1
+      },
+      "labels_used_by_algorithm": false
+    }
+  ],
+  "conclusions": {
+    "H1": "Limited support: rule/always reject all four injected jumps on real imagery; clean poses have no check rejection",
+    "H2": "INSUFFICIENT: check caps and measured CPU costs are not matched total wall-time allocation",
+    "H3": "Scene-specific selectivity; every policy misses every gradual-drift error",
+    "H4_RL": "NOT_STARTED: no demonstrated need or general policy advantage"
+  },
+  "validation": {
+    "wsl_project_tests": 64,
+    "wsl_project_skips": 0,
+    "system_python_tests": 64,
+    "system_python_skips": 30,
+    "nano": {
+      "status": "PASS_REAL_HW",
+      "tests": 28,
+      "skips": 0,
+      "cpp_synthetic_cycles": 3,
+      "python_samples_per_stream": 12,
+      "native_lifetime_check": "PASS",
+      "execution_exit": 0,
+      "result_sha256": "50ddf8dc317a927b59ff3129896e6921501101d826a0d58bdcc5c8938410582d",
+      "scope": "Actual ARM64 CPU/API and synthetic SDK regression; no live collection/calibration/reset or new Nano policy timing"
+    },
+    "recorder_failure": "Unsupported np.int64 metadata previously wrote a payload and poisoned close; preserved as failed evidence",
+    "recorder_regression": "JSON preflight rejects before writes; prior valid prefix recovers; caller may correct metadata and continue"
+  },
+  "source_sha256": {
+    "tools/openloris_neutral_record.py": "f31fdeab2001f3fb8e4de1ae95132ea637b2daef6510851c98a0db76369946b8",
+    "experiments/openloris_geometric_pilot.py": "0abaf9065792fe0483a7338d0eb3ce4baf3edee9e87a0c2ace639344e6c3aed9",
+    "src/t265_reborn/recording.py": "e24b3dac84d5f46d1d07dcc6a597e2afe7057cfe4013e954706bbea21f7bffff",
+    "src/t265_reborn/pipeline.py": "c42cec0c355fd5bfa8f325b8a24c7e06e197d31ad39f94bced2533f79616e5c6",
+    "src/t265_reborn/verification.py": "da6eb059d2210bff67b6e594adabb450dd514c70326246eb1a02afbb162a1715",
+    "src/t265_reborn/depth.py": "bfb68b1c6f8a29d17121e78f25e90b5d561bc9ce4cac18e3eddd9c9fd1815c26",
+    "src/t265_reborn/mapping.py": "152a6540c962b8f7984170fe0a1d51ab9cfe3be7a63ef147caebaf5fc74c33fa",
+    "experiments/pilot_config.json": "f1b9ac8294ab493a881ae94210646e2d97eca126b556879b296737e4541811f4",
+    "tests/test_pipeline.py": "86ac440ee35cf48d410f787630458e2c748c540ac8105d64c5658e35423915a3",
+    "tests/test_wheel_dataset.py": "2d2e4b573dca780e65a4ebe336090fbf26b35b262ead2a9f06e30cf2f8806301"
+  },
+  "private_evidence": [
+    "private/openloris-geometric/policy-pilot-1/results.json",
+    "private/openloris-geometric/policy-pilot-1/*/metrics.csv",
+    "private/openloris-geometric/regression-prefix.log",
+    "private/openloris-geometric/neutral-raw-trial4/",
+    "private/openloris-geometric/neutral-current-recorder/",
+    "private/nano-final/20261003T013258Z/result.json"
+  ],
+  "limitations": [
+    "One6s real scene; injected faults are synthetic, not measured native failure modes",
+    "No depth or occupied-map ground truth; pose-error labels do not measure map correctness",
+    "Check count caps and measured costs are not equal wall-time budgets",
+    "Offline processing; camera/firmware timing, power and generalization not measured",
+    "One capacity reset in every run is a mapping resource exclusion, not a detected pose fault",
+    "34 gradual-drift poses are error-labelled:33 are integrated, one capacity-excluded, zero geometrically rejected",
+    "One execution per scenario/policy; timings are descriptive and not a significance comparison",
+    "No natural T265 failure modes, diverse sequence split, power, Nano policy timing or depth/map accuracy"
+  ],
+  "attribution": {
+    "dataset": "OpenLORIS-Scene; Shi et al., ICRA2020, CC BY-ND4.0",
+    "source_revision": "cbc03108723d08322b23d0338680bffa9404cce9",
+    "official": "https://lifelong-robotic-vision.github.io/dataset/scene.html",
+    "source": "https://huggingface.co/datasets/shixuesong/openloris-scene/tree/cbc03108723d08322b23d0338680bffa9404cce9",
+    "accessed_utc_date": "2026-10-02",
+    "publication_scope": "Code and aggregate measurements only; source/derived images/calibration/trajectories stay private"
+  }
+}

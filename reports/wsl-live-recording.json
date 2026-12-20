@@ -1,0 +1,268 @@
+{
+  "schema_version": 1,
+  "backend": "WSL Ubuntu24.04 SDK2.50.0/Python3.12 through Windows WinUSB raw USB helper",
+  "sdk_recording": {
+    "bytes": 204524590,
+    "sha256": "3e413352da02d0180abff6f75223d7ecfe681efa78d4d5c2ef376efb2ab8dc51",
+    "streams": {
+      "Accel:0": {
+        "count": 320,
+        "sequence_gaps": 0,
+        "reordered": 0,
+        "nonfinite": 0
+      },
+      "Fisheye:1": {
+        "count": 149,
+        "sequence_gaps": 0,
+        "reordered": 0,
+        "nonfinite": 0
+      },
+      "Fisheye:2": {
+        "count": 149,
+        "sequence_gaps": 0,
+        "reordered": 0,
+        "nonfinite": 0
+      },
+      "Gyro:0": {
+        "count": 997,
+        "sequence_gaps": 0,
+        "reordered": 0,
+        "nonfinite": 0
+      },
+      "Pose:0": {
+        "count": 898,
+        "sequence_gaps": 0,
+        "reordered": 0,
+        "nonfinite": 0
+      }
+    }
+  },
+  "python_live": {
+    "observation_seconds": 10.029183980004746,
+    "received_counts": {
+      "stream.accel:0": 647,
+      "stream.gyro:0": 2015,
+      "stream.fisheye:1": 302,
+      "stream.fisheye:2": 302,
+      "stream.pose:0": 1917
+    },
+    "dropped": 0,
+    "callback_max_ms": 2.1514160034712404,
+    "confidence_counts": {
+      "2": 287
+    },
+    "discontinuities": [],
+    "neutral_recorded_pairs": 150,
+    "neutral_buffered_image_bytes": 203520000,
+    "calibration_sha256": "44cac0576755f64a1fe5cd38b59085a0a985daa13f815292d34e469cc2381390"
+  },
+  "features": {
+    "pose_extension": true,
+    "wheel_extension": true,
+    "static_node": "NOT_TESTED: separate mutation approval required",
+    "map_export": {
+      "bytes": 12117,
+      "sha256": "e5225c6df0c70635a89e68b5a8228257d2c6e8c8402a9e8e88c45dc30a626974"
+    },
+    "map_import_same_bytes": "NOT_TESTED: separate mutation approval required"
+  },
+  "edge_replay": {
+    "schema": 1,
+    "frames": 150,
+    "profile": "edge",
+    "config": {
+      "disparities": 32,
+      "max_points": 512,
+      "max_nodes": 20000,
+      "resolution": 0.12
+    },
+    "policy": "none",
+    "image_size": [
+      424,
+      400
+    ],
+    "checks": 0,
+    "backend": "opencv-sgbm-cpu/native-depth-cpu + octomap-cpu",
+    "calibration_hash": "5b603e3a8dde8b311d1d8244c6e9fddc7ad4f893a862528f861029f271252a0f",
+    "processing_median_ms": 44.87555450032232,
+    "processing_p95_ms": 51.83599200136086,
+    "mean_valid_fraction": 0.14137853773584902,
+    "integrated_frames": 135,
+    "occupied_cells_exported": 929,
+    "gui_ms": 760.3590890066698,
+    "gui_bytes": 6691067,
+    "sensor_to_output_latency": "NOT_MEASURED; clocks not synchronized",
+    "processing_plus_resize_median_ms": 45.18294899753528
+  },
+  "limitations": [
+    "Same-camera calibration and map API checks do not establish accuracy.",
+    "Wheel fusion has no measured external input.",
+    "Pose initial warmup left15of150stereo pairs without aligned pose.",
+    "Static-node set/get/remove passed after confidence3; post-import relocalization not yet observed."
+  ],
+  "sdk_replay": {
+    "status": "PASS",
+    "cycles": [
+      {
+        "Accel:0": 320,
+        "Fisheye:1": 149,
+        "Fisheye:2": 149,
+        "Gyro:0": 997,
+        "Pose:0": 898
+      },
+      {
+        "Accel:0": 320,
+        "Fisheye:1": 149,
+        "Fisheye:2": 149,
+        "Gyro:0": 997,
+        "Pose:0": 898
+      },
+      {
+        "Accel:0": 320,
+        "Fisheye:1": 149,
+        "Fisheye:2": 149,
+        "Gyro:0": 997,
+        "Pose:0": 898
+      }
+    ],
+    "matches_live_callback_counts": true
+  },
+  "modern_sdk_replay": {
+    "sdk": "2.58.4",
+    "status": "FAIL",
+    "cycles": [
+      {
+        "Accel:0": 320,
+        "Fisheye:1": 149,
+        "Fisheye:2": 149,
+        "Gyro:0": 997,
+        "Pose:0": 898
+      },
+      {
+        "Accel:0": 640,
+        "Fisheye:1": 298,
+        "Fisheye:2": 298,
+        "Gyro:0": 1994,
+        "Pose:0": 1796
+      },
+      {
+        "Accel:0": 960,
+        "Fisheye:1": 447,
+        "Fisheye:2": 447,
+        "Gyro:0": 2991,
+        "Pose:0": 2694
+      }
+    ],
+    "scope": "Unmodified separate SDK recording input; not native T265 discovery"
+  },
+  "modern_sdk_replay_fixed": {
+    "status": "PASS",
+    "sdk": "2.58.4 + shared patch0006",
+    "cycles": [
+      {
+        "Accel:0": 320,
+        "Fisheye:1": 149,
+        "Fisheye:2": 149,
+        "Gyro:0": 997,
+        "Pose:0": 898
+      },
+      {
+        "Accel:0": 320,
+        "Fisheye:1": 149,
+        "Fisheye:2": 149,
+        "Gyro:0": 997,
+        "Pose:0": 898
+      },
+      {
+        "Accel:0": 320,
+        "Fisheye:1": 149,
+        "Fisheye:2": 149,
+        "Gyro:0": 997,
+        "Pose:0": 898
+      }
+    ],
+    "matches_legacy_replay": true,
+    "library_sha256": "084903cf31615dc9f8c40497bae2efadc123468eda95c6634f47c8ca5c12edba"
+  },
+  "original_api_roundtrip": {
+    "status": "PARTIAL",
+    "checks": {
+      "pose_extension": true,
+      "wheel_extension": true,
+      "static_node": "BLOCKED: tracker confidence did not reach3",
+      "map_export": {
+        "bytes": 12695,
+        "sha256": "f925f19cc8d4af8d40cd64af17484a47329317331234bdad68c323d8751dca08"
+      },
+      "map_import_same_bytes": true,
+      "post_import_pose_count": 703,
+      "relocalization_notification_observed": false
+    },
+    "confidence_counts": {
+      "2": 276
+    },
+    "imported_map_sha256": "e5225c6df0c70635a89e68b5a8228257d2c6e8c8402a9e8e88c45dc30a626974",
+    "cleanup": "PASS root detach0 / worker0",
+    "raw_evidence": "private/winusb-transport/wsl-api-roundtrip-1/"
+  },
+  "original_api_motion": {
+    "checks": {
+      "pose_extension": true,
+      "wheel_extension": true,
+      "static_node": {
+        "set": true,
+        "get": true,
+        "position_max_abs_error": 1.5228986740001282e-06,
+        "finite_orientation": true,
+        "remove": true
+      },
+      "map_export": {
+        "bytes": 270049,
+        "sha256": "1dbf757552ba4012d235a7b59b7cc7cd03c8c3778c86e51a9436182de3dbe541"
+      },
+      "map_import_verified_file": true,
+      "post_import_pose_count": 704,
+      "relocalization_notification_observed": false
+    },
+    "confidence_counts": {
+      "2": 502,
+      "3": 805
+    },
+    "observation_seconds": 45.01149004799663,
+    "dropped": 0,
+    "callback_max_ms": 5.355672001314815,
+    "received_counts": {
+      "stream.accel:0": 2886,
+      "stream.gyro:0": 8996,
+      "stream.fisheye:1": 1348,
+      "stream.fisheye:2": 1348,
+      "stream.pose:0": 8898
+    },
+    "discontinuities": [],
+    "imported_map_sha256": "e5225c6df0c70635a89e68b5a8228257d2c6e8c8402a9e8e88c45dc30a626974",
+    "scope": "User-assisted motion: API set/get/remove agreement is not position accuracy.",
+    "raw_evidence": "private/winusb-transport/wsl-api-motion-1/"
+  },
+  "relocalization_mapped_trial": {
+    "checks": {
+      "pose_extension": true,
+      "wheel_extension": true,
+      "static_node": "BLOCKED: tracker confidence did not reach3",
+      "map_export": {
+        "bytes": 10951,
+        "sha256": "b8e1fab476cf42bcdf639af5f973608050f2c952cb2576b7f81a00e4308aa05c"
+      },
+      "map_import_verified_file": true,
+      "post_import_pose_count": 5900,
+      "relocalization_notification_observed": false
+    },
+    "post_import_confidence_counts": {
+      "2": 5900
+    },
+    "post_import_observation_seconds": 30,
+    "notifications": [],
+    "imported_map_sha256": "1dbf757552ba4012d235a7b59b7cc7cd03c8c3778c86e51a9436182de3dbe541",
+    "raw_evidence": "private/winusb-transport/wsl-relocalization-mapped-1/",
+    "conclusion": "NOT_OBSERVED;30s/5900poses at confidence2, no localization-quality or non-support claim"
+  }
+}

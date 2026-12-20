@@ -1,0 +1,455 @@
+{
+ "schema": "t265-reborn dependency lock v1",
+ "purpose": "v0.2 D6 deep stereo OFFLINE REFERENCE only; not a production dependency",
+ "fetched": "2026-10-04",
+ "location": "<project>/.venv-deep (project-local separate venv; sources/weights under .venv-deep/deep-stereo)",
+ "python": "3.12.3 (venv of /usr/bin/python3)",
+ "install": "pip install --no-deps --require-hashes --only-binary=:all: -r <hashed list>; torch dependency triton==3.2.0 intentionally omitted (only needed for torch.compile); pip check reports it missing",
+ "host_driver": "nvidia-smi 615.78.02, KMD 617.14, CUDA UMD 13.4 (WSL2); torch 2.6.0+cu126 runtime works (sm_86, cuDNN 9.5.1)",
+ "totals": {
+  "bytes_all_artifacts": 3188836884,
+  "bytes_newly_transferred": 3119492606,
+  "disk_note": "first pip install ran without --no-cache-dir, so the downloaded wheels were also stored in the shared user pip HTTP cache ~/.cache/pip (~2.7 GB extra disk, not extra download)"
+ },
+ "runtime_stubs": [
+  "scipy: module stub injected at runtime (core.utils.utils imports scipy.interpolate only for training-time forward_interpolate)",
+  "timm.create_model pretrained forced False (ImageNet backbone download avoided; weights overwritten by IGEV checkpoint, strict load)"
+ ],
+ "wheels": [
+  {
+   "name": "torch",
+   "version": "2.6.0+cu126",
+   "filename": "torch-2.6.0+cu126-cp312-cp312-manylinux_2_28_x86_64.whl",
+   "url": "https://download-r2.pytorch.org/whl/cu126/torch-2.6.0%2Bcu126-cp312-cp312-manylinux_2_28_x86_64.whl",
+   "size": 764445435,
+   "sha256": "6bc5b9126daa3ac1e4d920b731da9f9503ff1f56204796de124e080f5cc3570e",
+   "license": "BSD-3-Clause",
+   "source_index": "download.pytorch.org/whl/cu126",
+   "transfer": "downloaded",
+   "license_status": "from package/index metadata; not legally reviewed"
+  },
+  {
+   "name": "nvidia-cuda-nvrtc-cu12",
+   "version": "12.6.77",
+   "filename": "nvidia_cuda_nvrtc_cu12-12.6.77-py3-none-manylinux2014_x86_64.whl",
+   "url": "https://files.pythonhosted.org/packages/75/2e/46030320b5a80661e88039f59060d1790298b4718944a65a7f2aeda3d9e9/nvidia_cuda_nvrtc_cu12-12.6.77-py3-none-manylinux2014_x86_64.whl",
+   "size": 23650380,
+   "sha256": "35b0cc6ee3a9636d5409133e79273ce1f3fd087abb0532d2d2e8fff1fe9efc53",
+   "source_index": "pypi.org",
+   "transfer": "downloaded",
+   "license": "NVIDIA proprietary EULA (redistributable CUDA/cuDNN/NCCL wheels)",
+   "license_status": "from package/index metadata; not legally reviewed"
+  },
+  {
+   "name": "nvidia-cuda-runtime-cu12",
+   "version": "12.6.77",
+   "filename": "nvidia_cuda_runtime_cu12-12.6.77-py3-none-manylinux2014_x86_64.whl",
+   "url": "https://files.pythonhosted.org/packages/f0/62/65c05e161eeddbafeca24dc461f47de550d9fa8a7e04eb213e32b55cfd99/nvidia_cuda_runtime_cu12-12.6.77-py3-none-manylinux2014_x86_64.whl",
+   "size": 897678,
+   "sha256": "a84d15d5e1da416dd4774cb42edf5e954a3e60cc945698dc1d5be02321c44dc8",
+   "source_index": "pypi.org",
+   "transfer": "downloaded",
+   "license": "NVIDIA proprietary EULA (redistributable CUDA/cuDNN/NCCL wheels)",
+   "license_status": "from package/index metadata; not legally reviewed"
+  },
+  {
+   "name": "nvidia-cuda-cupti-cu12",
+   "version": "12.6.80",
+   "filename": "nvidia_cuda_cupti_cu12-12.6.80-py3-none-manylinux2014_x86_64.whl",
+   "url": "https://files.pythonhosted.org/packages/a5/24/120ee57b218d9952c379d1e026c4479c9ece9997a4fb46303611ee48f038/nvidia_cuda_cupti_cu12-12.6.80-py3-none-manylinux2014_x86_64.whl",
+   "size": 8917972,
+   "sha256": "a3eff6cdfcc6a4c35db968a06fcadb061cbc7d6dde548609a941ff8701b98b73",
+   "source_index": "pypi.org",
+   "transfer": "downloaded",
+   "license": "NVIDIA proprietary EULA (redistributable CUDA/cuDNN/NCCL wheels)",
+   "license_status": "from package/index metadata; not legally reviewed"
+  },
+  {
+   "name": "nvidia-cudnn-cu12",
+   "version": "9.5.1.17",
+   "filename": "nvidia_cudnn_cu12-9.5.1.17-py3-none-manylinux_2_28_x86_64.whl",
+   "url": "https://files.pythonhosted.org/packages/2a/78/4535c9c7f859a64781e43c969a3a7e84c54634e319a996d43ef32ce46f83/nvidia_cudnn_cu12-9.5.1.17-py3-none-manylinux_2_28_x86_64.whl",
+   "size": 570988386,
+   "sha256": "30ac3869f6db17d170e0e556dd6cc5eee02647abc31ca856634d5a40f82c15b2",
+   "source_index": "pypi.org",
+   "transfer": "downloaded",
+   "license": "NVIDIA proprietary EULA (redistributable CUDA/cuDNN/NCCL wheels)",
+   "license_status": "from package/index metadata; not legally reviewed"
+  },
+  {
+   "name": "nvidia-cublas-cu12",
+   "version": "12.6.4.1",
+   "filename": "nvidia_cublas_cu12-12.6.4.1-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+   "url": "https://files.pythonhosted.org/packages/af/eb/ff4b8c503fa1f1796679dce648854d58751982426e4e4b37d6fce49d259c/nvidia_cublas_cu12-12.6.4.1-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+   "size": 393138322,
+   "sha256": "08ed2686e9875d01b58e3cb379c6896df8e76c75e0d4a7f7dace3d7b6d9ef8eb",
+   "source_index": "pypi.org",
+   "transfer": "downloaded",
+   "license": "NVIDIA proprietary EULA (redistributable CUDA/cuDNN/NCCL wheels)",
+   "license_status": "from package/index metadata; not legally reviewed"
+  },
+  {
+   "name": "nvidia-cufft-cu12",
+   "version": "11.3.0.4",
+   "filename": "nvidia_cufft_cu12-11.3.0.4-py3-none-manylinux2014_x86_64.whl",
+   "url": "https://files.pythonhosted.org/packages/60/de/99ec247a07ea40c969d904fc14f3a356b3e2a704121675b75c366b694ee1/nvidia_cufft_cu12-11.3.0.4-py3-none-manylinux2014_x86_64.whl",
+   "size": 200221622,
+   "sha256": "768160ac89f6f7b459bee747e8d175dbf53619cfe74b2a5636264163138013ca",
+   "source_index": "pypi.org",
+   "transfer": "downloaded",
+   "license": "NVIDIA proprietary EULA (redistributable CUDA/cuDNN/NCCL wheels)",
+   "license_status": "from package/index metadata; not legally reviewed"
+  },
+  {
+   "name": "nvidia-curand-cu12",
+   "version": "10.3.7.77",
+   "filename": "nvidia_curand_cu12-10.3.7.77-py3-none-manylinux2014_x86_64.whl",
+   "url": "https://files.pythonhosted.org/packages/4a/aa/2c7ff0b5ee02eaef890c0ce7d4f74bc30901871c5e45dee1ae6d0083cd80/nvidia_curand_cu12-10.3.7.77-py3-none-manylinux2014_x86_64.whl",
+   "size": 56279000,
+   "sha256": "99f1a32f1ac2bd134897fc7a203f779303261268a65762a623bf30cc9fe79117",
+   "source_index": "pypi.org",
+   "transfer": "downloaded",
+   "license": "NVIDIA proprietary EULA (redistributable CUDA/cuDNN/NCCL wheels)",
+   "license_status": "from package/index metadata; not legally reviewed"
+  },
+  {
+   "name": "nvidia-cusolver-cu12",
+   "version": "11.7.1.2",
+   "filename": "nvidia_cusolver_cu12-11.7.1.2-py3-none-manylinux2014_x86_64.whl",
+   "url": "https://files.pythonhosted.org/packages/9f/81/baba53585da791d043c10084cf9553e074548408e04ae884cfe9193bd484/nvidia_cusolver_cu12-11.7.1.2-py3-none-manylinux2014_x86_64.whl",
+   "size": 158229780,
+   "sha256": "6cf28f17f64107a0c4d7802be5ff5537b2130bfc112f25d5a30df227058ca0e6",
+   "source_index": "pypi.org",
+   "transfer": "downloaded",
+   "license": "NVIDIA proprietary EULA (redistributable CUDA/cuDNN/NCCL wheels)",
+   "license_status": "from package/index metadata; not legally reviewed"
+  },
+  {
+   "name": "nvidia-cusparse-cu12",
+   "version": "12.5.4.2",
+   "filename": "nvidia_cusparse_cu12-12.5.4.2-py3-none-manylinux2014_x86_64.whl",
+   "url": "https://files.pythonhosted.org/packages/43/ac/64c4316ba163e8217a99680c7605f779accffc6a4bcd0c778c12948d3707/nvidia_cusparse_cu12-12.5.4.2-py3-none-manylinux2014_x86_64.whl",
+   "size": 216561357,
+   "sha256": "23749a6571191a215cb74d1cdbff4a86e7b19f1200c071b3fcf844a5bea23a2f",
+   "source_index": "pypi.org",
+   "transfer": "downloaded",
+   "license": "NVIDIA proprietary EULA (redistributable CUDA/cuDNN/NCCL wheels)",
+   "license_status": "from package/index metadata; not legally reviewed"
+  },
+  {
+   "name": "nvidia-cusparselt-cu12",
+   "version": "0.6.3",
+   "filename": "nvidia_cusparselt_cu12-0.6.3-py3-none-manylinux2014_x86_64.whl",
+   "url": "https://files.pythonhosted.org/packages/3b/9a/72ef35b399b0e183bc2e8f6f558036922d453c4d8237dab26c666a04244b/nvidia_cusparselt_cu12-0.6.3-py3-none-manylinux2014_x86_64.whl",
+   "size": 156785796,
+   "sha256": "e5c8a26c36445dd2e6812f1177978a24e2d37cacce7e090f297a688d1ec44f46",
+   "source_index": "pypi.org",
+   "transfer": "downloaded",
+   "license": "NVIDIA proprietary EULA (redistributable CUDA/cuDNN/NCCL wheels)",
+   "license_status": "from package/index metadata; not legally reviewed"
+  },
+  {
+   "name": "nvidia-nccl-cu12",
+   "version": "2.21.5",
+   "filename": "nvidia_nccl_cu12-2.21.5-py3-none-manylinux2014_x86_64.whl",
+   "url": "https://files.pythonhosted.org/packages/df/99/12cd266d6233f47d00daf3a72739872bdc10267d0383508b0b9c84a18bb6/nvidia_nccl_cu12-2.21.5-py3-none-manylinux2014_x86_64.whl",
+   "size": 188654414,
+   "sha256": "8579076d30a8c24988834445f8d633c697d42397e92ffc3f63fa26766d25e0a0",
+   "source_index": "pypi.org",
+   "transfer": "downloaded",
+   "license": "NVIDIA proprietary EULA (redistributable CUDA/cuDNN/NCCL wheels)",
+   "license_status": "from package/index metadata; not legally reviewed"
+  },
+  {
+   "name": "nvidia-nvtx-cu12",
+   "version": "12.6.77",
+   "filename": "nvidia_nvtx_cu12-12.6.77-py3-none-manylinux2014_x86_64.whl",
+   "url": "https://files.pythonhosted.org/packages/9e/4e/0d0c945463719429b7bd21dece907ad0bde437a2ff12b9b12fee94722ab0/nvidia_nvtx_cu12-12.6.77-py3-none-manylinux2014_x86_64.whl",
+   "size": 89265,
+   "sha256": "6574241a3ec5fdc9334353ab8c479fe75841dbe8f4532a8fc97ce63503330ba1",
+   "source_index": "pypi.org",
+   "transfer": "downloaded",
+   "license": "NVIDIA proprietary EULA (redistributable CUDA/cuDNN/NCCL wheels)",
+   "license_status": "from package/index metadata; not legally reviewed"
+  },
+  {
+   "name": "nvidia-nvjitlink-cu12",
+   "version": "12.6.85",
+   "filename": "nvidia_nvjitlink_cu12-12.6.85-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl",
+   "url": "https://files.pythonhosted.org/packages/9d/d7/c5383e47c7e9bf1c99d5bd2a8c935af2b6d705ad831a7ec5c97db4d82f4f/nvidia_nvjitlink_cu12-12.6.85-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl",
+   "size": 19744971,
+   "sha256": "eedc36df9e88b682efe4309aa16b5b4e78c2407eac59e8c10a6a47535164369a",
+   "source_index": "pypi.org",
+   "transfer": "downloaded",
+   "license": "NVIDIA proprietary EULA (redistributable CUDA/cuDNN/NCCL wheels)",
+   "license_status": "from package/index metadata; not legally reviewed"
+  },
+  {
+   "name": "sympy",
+   "version": "1.13.1",
+   "filename": "sympy-1.13.1-py3-none-any.whl",
+   "url": "https://files.pythonhosted.org/packages/b2/fe/81695a1aa331a842b582453b605175f419fe8540355886031328089d840a/sympy-1.13.1-py3-none-any.whl",
+   "size": 6189177,
+   "sha256": "db36cdc64bf61b9b24578b6f7bab1ecdd2452cf008f34faa33776680c26d66f8",
+   "source_index": "pypi.org",
+   "transfer": "downloaded",
+   "license": "BSD-3-Clause",
+   "license_status": "from package/index metadata; not legally reviewed"
+  },
+  {
+   "name": "networkx",
+   "version": "3.7",
+   "filename": "networkx-3.7-py3-none-any.whl",
+   "url": "https://files.pythonhosted.org/packages/7e/cd/fe58041e9011f307c490e3e17dd48cc516448f7c698a3f2d9d9d65d7e6a8/networkx-3.7-py3-none-any.whl",
+   "size": 2142205,
+   "sha256": "e3fd2c13a7814cee3746340d8d7f8598a67f16a58bf47fb7f8793fab6efca1b0",
+   "source_index": "pypi.org",
+   "transfer": "downloaded",
+   "license": "BSD-3-Clause",
+   "license_status": "from package/index metadata; not legally reviewed"
+  },
+  {
+   "name": "jinja2",
+   "version": "3.1.6",
+   "filename": "jinja2-3.1.6-py3-none-any.whl",
+   "url": "https://files.pythonhosted.org/packages/62/a1/3d680cbfd5f4b8f15abc1d571870c5fc3e594bb582bc3b64ea099db13e56/jinja2-3.1.6-py3-none-any.whl",
+   "size": 134899,
+   "sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67",
+   "source_index": "pypi.org",
+   "transfer": "pip-cache-hit (no new transfer)",
+   "license": "BSD-3-Clause",
+   "license_status": "from package/index metadata; not legally reviewed"
+  },
+  {
+   "name": "fsspec",
+   "version": "2026.9.0",
+   "filename": "fsspec-2026.9.0-py3-none-any.whl",
+   "url": "https://files.pythonhosted.org/packages/6c/c0/a98505f18594f1bce828bb159cec0fcf9860562f1a2c85913409fc8f3d9e/fsspec-2026.9.0-py3-none-any.whl",
+   "size": 221738,
+   "sha256": "8dd6e646e99ea382bd85f97a45e6b526a442d79423a7dc673f1e2756d05fcb5f",
+   "source_index": "pypi.org",
+   "transfer": "downloaded",
+   "license": "BSD-3-Clause",
+   "license_status": "from package/index metadata; not legally reviewed"
+  },
+  {
+   "name": "filelock",
+   "version": "4.0.10",
+   "filename": "filelock-4.0.10-py3-none-any.whl",
+   "url": "https://files.pythonhosted.org/packages/5b/2a/4b1ea3f2180be251a5cff1e70c8a5b7994ffa5c8eab8937901f8a9db58fe/filelock-4.0.10-py3-none-any.whl",
+   "size": 111193,
+   "sha256": "698048d158dc3c9e18cc5e88b3efdd4bd0e77d76686b22adb4511cc4b2c2f0db",
+   "source_index": "pypi.org",
+   "transfer": "downloaded",
+   "license": "Unlicense",
+   "license_status": "from package/index metadata; not legally reviewed"
+  },
+  {
+   "name": "typing-extensions",
+   "version": "4.16.0",
+   "filename": "typing_extensions-4.16.0-py3-none-any.whl",
+   "url": "https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl",
+   "size": 45571,
+   "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+   "source_index": "pypi.org",
+   "transfer": "pip-cache-hit (no new transfer)",
+   "license": "PSF-2.0",
+   "license_status": "from package/index metadata; not legally reviewed"
+  },
+  {
+   "name": "mpmath",
+   "version": "1.3.0",
+   "filename": "mpmath-1.3.0-py3-none-any.whl",
+   "url": "https://files.pythonhosted.org/packages/43/e3/7d92a15f894aa0c9c4b49b8ee9ac9850d6e63b03c9c32c0367a13ae62209/mpmath-1.3.0-py3-none-any.whl",
+   "size": 536198,
+   "sha256": "a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c",
+   "source_index": "pypi.org",
+   "transfer": "pip-cache-hit (no new transfer)",
+   "license": "BSD-3-Clause",
+   "license_status": "from package/index metadata; not legally reviewed"
+  },
+  {
+   "name": "markupsafe",
+   "version": "3.0.4",
+   "filename": "markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+   "url": "https://files.pythonhosted.org/packages/4f/a7/aeedb5140afa41fc74c225e9184ab96723a6e873b6ee1c9fede7283456d8/markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+   "size": 22985,
+   "sha256": "8e124f974786f831d6043728e38296969d3579db8896fe004682f5758e613581",
+   "source_index": "pypi.org",
+   "transfer": "downloaded",
+   "license": "BSD-3-Clause",
+   "license_status": "from package/index metadata; not legally reviewed"
+  },
+  {
+   "name": "setuptools",
+   "version": "84.0.0",
+   "filename": "setuptools-84.0.0-py3-none-any.whl",
+   "url": "https://files.pythonhosted.org/packages/95/9c/c510029fc6ef33a6275cd2c5d3cecd6613dfd6aa401d57c54f1c18852ccf/setuptools-84.0.0-py3-none-any.whl",
+   "size": 818216,
+   "sha256": "51a52592b3b99e102b609654876bd65f19f999935166d1352678931132b0c670",
+   "source_index": "pypi.org",
+   "transfer": "pip-cache-hit (no new transfer)",
+   "license": "MIT",
+   "license_status": "from package/index metadata; not legally reviewed"
+  },
+  {
+   "name": "numpy",
+   "version": "1.26.4",
+   "filename": "numpy-1.26.4-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+   "url": "https://files.pythonhosted.org/packages/0f/50/de23fde84e45f5c4fda2488c759b69990fd4512387a8632860f3ac9cd225/numpy-1.26.4-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+   "size": 17950613,
+   "sha256": "675d61ffbfa78604709862923189bad94014bef562cc35cf61d3a07bba02a7ed",
+   "source_index": "pypi.org",
+   "transfer": "pip-cache-hit (no new transfer)",
+   "license": "BSD-3-Clause",
+   "license_status": "from package/index metadata; not legally reviewed"
+  },
+  {
+   "name": "opencv-python-headless",
+   "version": "4.10.0.84",
+   "filename": "opencv_python_headless-4.10.0.84-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+   "url": "https://files.pythonhosted.org/packages/d1/09/248f86a404567303cdf120e4a301f389b68e3b18e5c0cc428de327da609c/opencv_python_headless-4.10.0.84-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+   "size": 49858781,
+   "sha256": "377d08a7e48a1405b5e84afcbe4798464ce7ee17081c1c23619c8b398ff18295",
+   "source_index": "pypi.org",
+   "transfer": "pip-cache-hit (no new transfer)",
+   "license": "Apache-2.0 (wrapper MIT)",
+   "license_status": "from package/index metadata; not legally reviewed"
+  },
+  {
+   "name": "torchvision",
+   "version": "0.21.0+cu126",
+   "url": "https://download-r2.pytorch.org/whl/cu126/torchvision-0.21.0%2Bcu126-cp312-cp312-linux_x86_64.whl",
+   "size": 7267087,
+   "sha256": "ec1887ed3c842aa48308ea00f1442c683f7d351fb14e94b76c2072678d06ac92",
+   "license": "BSD-3-Clause",
+   "source_index": "download-r2.pytorch.org",
+   "transfer": "downloaded (--no-cache-dir)",
+   "license_status": "from package/index metadata; not legally reviewed"
+  },
+  {
+   "name": "opt-einsum",
+   "version": "3.4.0",
+   "url": "https://pypi.org/project/opt-einsum/3.4.0/ (opt_einsum-3.4.0-py3-none-any.whl)",
+   "size": 71932,
+   "sha256": "69bb92469f86a1565195ece4ac0323943e83477171b91d24c35afe028a90d7cd",
+   "license": "MIT",
+   "source_index": "pypi.org",
+   "transfer": "downloaded (--no-cache-dir)",
+   "license_status": "from package/index metadata; not legally reviewed"
+  },
+  {
+   "name": "timm",
+   "version": "0.5.4",
+   "url": "https://pypi.org/project/timm/0.5.4/ (timm-0.5.4-py3-none-any.whl)",
+   "size": 431537,
+   "sha256": "0592c8fd2d46d0769c0b7e954b3dacea93769eee40dabb4bd7f2acb85243b588",
+   "license": "Apache-2.0",
+   "source_index": "pypi.org",
+   "transfer": "downloaded (--no-cache-dir)",
+   "license_status": "from package/index metadata; not legally reviewed"
+  },
+  {
+   "name": "pillow",
+   "version": "11.3.0",
+   "url": "https://pypi.org/project/pillow/11.3.0/ (pillow-11.3.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl)",
+   "size": 6645236,
+   "sha256": "676b2815362456b5b3216b4fd5bd89d362100dc6f4945154ff172e206a22c024",
+   "license": "MIT-CMU (HPND)",
+   "source_index": "pypi.org",
+   "transfer": "downloaded (--no-cache-dir)",
+   "license_status": "from package/index metadata; not legally reviewed"
+  }
+ ],
+ "sources_and_weights": [
+  {
+   "name": "RAFT-Stereo source",
+   "repo": "https://github.com/princeton-vl/RAFT-Stereo",
+   "commit": "6e93ed2169bd858dbb43033988563f3b0bb49506",
+   "commit_date": "2026-08-03T19:53:10Z",
+   "url": "https://codeload.github.com/princeton-vl/RAFT-Stereo/zip/6e93ed2169bd858dbb43033988563f3b0bb49506",
+   "file": "downloads/RAFT-Stereo-6e93ed2.zip",
+   "license": "MIT (LICENSE: Copyright (c) 2021 Princeton Vision & Learning Lab; GitHub API spdx MIT)",
+   "size": 706815,
+   "sha256": "9dcba629a7670444a7b0db7e65c0c06e076da33cff8bbe1ec9116c4edeace865",
+   "transfer": "downloaded"
+  },
+  {
+   "name": "IGEV source (IGEV-Stereo + IGEV-MVS)",
+   "repo": "https://github.com/gangweiX/IGEV",
+   "commit": "4a3d937aab788b3ff3ed49b7b5c81340ab46a5eb",
+   "commit_date": "2025-06-03T06:33:40Z",
+   "url": "https://codeload.github.com/gangweiX/IGEV/zip/4a3d937aab788b3ff3ed49b7b5c81340ab46a5eb",
+   "file": "downloads/IGEV-4a3d937.zip",
+   "license": "MIT (LICENSE: Copyright (c) 2023 Gangwei Xu; GitHub API spdx MIT)",
+   "size": 33658146,
+   "sha256": "50c3c0f010e781a81cb926f35bee4ff68fe3c1ad7a4f0ee95f43db467724ea13",
+   "transfer": "downloaded"
+  },
+  {
+   "name": "RAFT-Stereo released weights models.zip",
+   "url": "https://github.com/princeton-vl/RAFT-Stereo/blob/6e93ed2169bd858dbb43033988563f3b0bb49506/download_models.sh",
+   "url_kind": "Upstream instructions only. Original direct link omitted.",
+   "referenced_by": "RAFT-Stereo README and download_models.sh at the commit above",
+   "file": "downloads/raft-stereo-models.zip",
+   "license": "distributed from the MIT repository README; no separate weight license stated (training data licenses not reviewed)",
+   "size": 201799175,
+   "sha256": "95c5dbbbbb6dd49e71c3fbe42d9e2252f9898666cfffb7ae2c9b68e5e8aa6455",
+   "transfer": "downloaded"
+  },
+  {
+   "name": "IGEV-Stereo sceneflow.pth",
+   "url": "https://github.com/gangweiX/IGEV/tree/4a3d937aab788b3ff3ed49b7b5c81340ab46a5eb",
+   "referenced_by": "IGEV README Google Drive link",
+   "file": "downloads/igev-sceneflow.pth",
+   "url_kind": "Upstream project only. Direct model links omitted.",
+   "license": "distributed from the MIT repository README; no separate weight license stated",
+   "size": 50808741,
+   "sha256": "ce482e600c5c08f647b2728553bec73e212ed965be43f7ec41ac6cfd2b11916d",
+   "transfer": "downloaded"
+  },
+  {
+   "name": "IGEV-Stereo middlebury.pth",
+   "url": "https://github.com/gangweiX/IGEV/tree/4a3d937aab788b3ff3ed49b7b5c81340ab46a5eb",
+   "referenced_by": "IGEV README Google Drive link",
+   "file": "downloads/igev-middlebury.pth",
+   "url_kind": "Upstream project only. Direct model links omitted.",
+   "license": "distributed from the MIT repository README; no separate weight license stated",
+   "size": 50812261,
+   "sha256": "018b6788a3c2d998aa6384d19fa2f511004c1b46c83b100125a0af26ac445dc5",
+   "transfer": "downloaded"
+  }
+ ],
+ "extracted_weights": [
+  {
+   "file": "RAFT-Stereo/models/iraftstereo_rvc.pth",
+   "size": 44498183,
+   "sha256": "7962ad5946287bebeb4630dafbd862babcd6d90ac5ebfa53bfe375bf285e26e2",
+   "extracted_from": "raft-stereo-models.zip"
+  },
+  {
+   "file": "RAFT-Stereo/models/raftstereo-eth3d.pth",
+   "size": 44617748,
+   "sha256": "9ea862904b5bf097a5265ca0469d06a7c3ad33c27e94cb45935109562e0a80ec",
+   "extracted_from": "raft-stereo-models.zip"
+  },
+  {
+   "file": "RAFT-Stereo/models/raftstereo-middlebury.pth",
+   "size": 44617876,
+   "sha256": "d22e84c0e431bf31d7cc66902c40601859eb40b35ef7f4399ea81276c2915819",
+   "extracted_from": "raft-stereo-models.zip"
+  },
+  {
+   "file": "RAFT-Stereo/models/raftstereo-realtime.pth",
+   "size": 39603288,
+   "sha256": "bf296740354438cdb318e3873117d2c742de1f95881e42047c7d608368930489",
+   "extracted_from": "raft-stereo-models.zip"
+  },
+  {
+   "file": "RAFT-Stereo/models/raftstereo-sceneflow.pth",
+   "size": 44617876,
+   "sha256": "ba75bdcb379b4c3942d1e714565d0e66e6b2450a3da8129f54073302d67e0a6d",
+   "extracted_from": "raft-stereo-models.zip"
+  }
+ ]
+}

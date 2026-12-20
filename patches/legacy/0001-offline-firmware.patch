@@ -1,0 +1,18 @@
+T265 Reborn modification to librealsense v2.50.0 (2026-10-02): offline firmware.
+See patches/README.md for original notices and scope.
+
+--- a/CMake/connectivity_check.cmake
++++ b/CMake/connectivity_check.cmake
+@@ -1,5 +1,12 @@
+ # License: Apache 2.0. See LICENSE file in root directory.
+ # Copyright(c) 2019 Intel Corporation. All Rights Reserved.
++# An explicitly supplied local cache is verified by common/fw/CMakeLists.txt.
++# Do not silently disable TM2 merely because the network probe is unavailable.
++if(REALSENSE_FIRMWARE_URL MATCHES "^file://")
++    message(STATUS "Using local firmware cache; retaining requested TM2 support")
++    set(INTERNET_CONNECTION ON)
++    return()
++endif()
+ message(STATUS "Checking internet connection...")
+ file(DOWNLOAD "https://librealsense.intel.com/Releases/connectivity_check" "${CMAKE_CURRENT_SOURCE_DIR}/connectivity_check" SHOW_PROGRESS TIMEOUT 5 STATUS status)
+ list (FIND status "\"No error\"" _index)

@@ -1,0 +1,141 @@
+T265 Reborn modification to usbipd-win v5.3.0 (2026-10-02): t265 port cycle diagnostic.
+See patches/README.md for original notices and scope.
+
+--- a/Usbipd/RestartingDevice.cs
++++ b/Usbipd/RestartingDevice.cs
+@@ -60,11 +60,17 @@
+ 
+             Thread.Sleep(TimeSpan.FromMilliseconds(100));
+ 
+-            using var hubFile = Device.OpenHubInterface();
+-
+-            var data = new USB_CYCLE_PORT_PARAMS() { ConnectionIndex = Device.BusId.Port };
+-            var buf = Tools.StructToBytes(data);
+-            hubFile.IoControlAsync(PInvoke.IOCTL_USB_HUB_CYCLE_PORT, buf, buf).Wait();
++            // Local diagnostic only: one runtime VID/PID, explicitly selected per process.
++            var skipCycle = Device.InstanceId.StartsWith(@"USB\VID_8087&PID_0B37\", StringComparison.Ordinal)
++                && Environment.GetEnvironmentVariable("REBORN_T265_SKIP_PORT_CYCLE") == "1";
++            Console.Error.WriteLine($"T265 diagnostic: skip port cycle = {skipCycle}");
++            if (!skipCycle)
++            {
++                using var hubFile = Device.OpenHubInterface();
++                var data = new USB_CYCLE_PORT_PARAMS() { ConnectionIndex = Device.BusId.Port };
++                var buf = Tools.StructToBytes(data);
++                hubFile.IoControlAsync(PInvoke.IOCTL_USB_HUB_CYCLE_PORT, buf, buf).Wait();
++            }
+ 
+             // This is the reverse of what the constructor accomplished.
+             _ = PInvoke.CM_Setup_DevNode(Device.Node, PInvoke.CM_SETUP_DEVNODE_READY);
+--- a/Usbipd/Server.cs
++++ b/Usbipd/Server.cs
+@@ -25,13 +25,23 @@
+             port = USBIP_PORT;
+         }
+         Logger.Debug($"usbipd:Port = {port}");
+-        TcpListener = TcpListener.Create(port);
++        // This diagnostic build must never listen on a wildcard or accept other hosts.
++        var listen = IPAddress.Parse(Configuration["usbipd:DiagnosticListenAddress"]
++            ?? throw new InvalidOperationException("Explicit diagnostic listen address required"));
++        DiagnosticClient = IPAddress.Parse(Configuration["usbipd:DiagnosticClientAddress"]
++            ?? throw new InvalidOperationException("Explicit diagnostic client address required"));
++        if (listen.Equals(IPAddress.Any) || listen.Equals(IPAddress.IPv6Any))
++        {
++            throw new InvalidOperationException("Wildcard diagnostic listener is forbidden");
++        }
++        TcpListener = new TcpListener(listen, port);
+     }
+ 
+     readonly ILogger Logger;
+     readonly IConfiguration Configuration;
+     readonly IServiceScopeFactory ServiceScopeFactory;
+     readonly TcpListener TcpListener;
++    readonly IPAddress DiagnosticClient;
+ 
+     public override void Dispose()
+     {
+@@ -104,6 +114,11 @@
+             {
+                 clientAddress = clientAddress.MapToIPv4();
+             }
++            if (!clientAddress.Equals(DiagnosticClient))
++            {
++                tcpClient.Dispose();
++                continue;
++            }
+             if (clientAddress.Equals(IPAddress.Loopback))
+             {
+                 // HACK: workaround for https://github.com/microsoft/WSL/issues/10741
+--- a/Usbipd/ConnectedClient.cs
++++ b/Usbipd/ConnectedClient.cs
+@@ -58,11 +58,16 @@
+         }
+     }
+ 
++    // The diagnostic server can export only the two T265 identities.
++    static bool IsT265(UsbDevice device) =>
++        device.InstanceId.StartsWith(@"USB\VID_8087&PID_0B37\", StringComparison.OrdinalIgnoreCase)
++        || device.InstanceId.StartsWith(@"USB\VID_03E7&PID_2150\", StringComparison.OrdinalIgnoreCase);
++
+     static IEnumerable<UsbDevice> GetDevicesAvailableForClient(IPAddress ipAddress)
+     {
+         return UsbDevice.GetAll().Where(device =>
+         {
+-            if (!device.BusId.HasValue)
++            if (!IsT265(device) || !device.BusId.HasValue)
+             {
+                 // The device is not currently plugged in.
+                 return false;
+@@ -143,7 +148,7 @@
+             }
+ 
+             var usbDevice = UsbipdRegistry.Instance.GetBoundDevices().SingleOrDefault(d => d.BusId.HasValue && d.BusId.Value == busId);
+-            if (usbDevice is null)
++            if (usbDevice is null || !IsT265(usbDevice))
+             {
+                 await SendOpCodeAsync(OpCode.OP_REP_IMPORT, Status.ST_NODEV);
+                 return;
+--- a/Usbipd/CommandHandlersServer.cs
++++ b/Usbipd/CommandHandlersServer.cs
+@@ -69,7 +69,27 @@
+             })
+             .Build();
+ 
+-        await host.RunAsync(cancellationToken);
++        var config = host.Services.GetRequiredService<IConfiguration>();
++        var seconds = Math.Clamp(int.Parse(config["usbipd:DiagnosticSeconds"] ?? "600",
++            System.Globalization.CultureInfo.InvariantCulture), 30, 600);
++        using var bounded = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
++        bounded.CancelAfter(TimeSpan.FromSeconds(seconds));
++        var stopFile = config["usbipd:DiagnosticStopFile"]
++            ?? throw new InvalidOperationException("Diagnostic stop file required");
++        var watcher = Task.Run(async () =>
++        {
++            try
++            {
++                while (!bounded.IsCancellationRequested)
++                {
++                    if (File.Exists(stopFile)) { await bounded.CancelAsync(); break; }
++                    await Task.Delay(200, bounded.Token);
++                }
++            }
++            catch (OperationCanceledException) { }
++        }, CancellationToken.None);
++        try { await host.RunAsync(bounded.Token); }
++        finally { await bounded.CancelAsync(); await watcher; }
+         return ExitCode.Success;
+     }
+ }
+--- a/Usbipd/DriverDetails.cs
++++ b/Usbipd/DriverDetails.cs
+@@ -22,7 +22,10 @@
+ 
+     DriverDetails()
+     {
+-        DriverPath = Path.Combine(Path.GetDirectoryName(Environment.ProcessPath)!, "Drivers", "VBoxUSB.inf");
++        // Read the existing, hash-checked installed INF. SetupAPI rejects the
++        // otherwise identical INF in a WSL UNC path. No driver is installed here.
++        DriverPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),
++            "usbipd-win", "Drivers", "VBoxUSB.inf");
+ 
+         unsafe // DevSkim: ignore DS172412
+         {

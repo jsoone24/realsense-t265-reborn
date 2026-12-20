@@ -1,0 +1,393 @@
+{
+  "schema_version": 1,
+  "status": "PASS_BOUNDED_HEADLESS",
+  "backend": "WSL SDK2.50.0 through Windows WinUSB/libusb raw USB stdio and loopback USB/IP",
+  "kernel_attach": "PASS",
+  "usb_node_read_write": "PASS",
+  "five_stream_presence": "PASS",
+  "three_start_stop_cycles": "PASS",
+  "stream_quality": "PASS_THREE_FIVE_SECOND_CYCLES",
+  "live_viewer_human_confirmation": "PASS_IMAGES_POSE_BOTH_WARNINGS_ABSENT",
+  "limits": "Short observation only; no accuracy, long soak, Nano live or complete original-feature parity claim.",
+  "baseline": [
+    {
+      "cycle": 0,
+      "clean_shutdown": true,
+      "streams": {
+        "Accel:0": {
+          "count": 164,
+          "observed_sensor_hz": 32.8113189929281,
+          "sequence_gaps": 156,
+          "reordered": 0,
+          "nonfinite": 0
+        },
+        "Fisheye:1": {
+          "count": 76,
+          "observed_sensor_hz": 15.1831076855982,
+          "sequence_gaps": 73,
+          "reordered": 0,
+          "nonfinite": 0
+        },
+        "Fisheye:2": {
+          "count": 75,
+          "observed_sensor_hz": 14.9806662497902,
+          "sequence_gaps": 74,
+          "reordered": 0,
+          "nonfinite": 0
+        },
+        "Gyro:0": {
+          "count": 511,
+          "observed_sensor_hz": 102.64511552956,
+          "sequence_gaps": 485,
+          "reordered": 0,
+          "nonfinite": 0
+        },
+        "Pose:0": {
+          "count": 403,
+          "observed_sensor_hz": 89.7397523637324,
+          "sequence_gaps": 0,
+          "reordered": 3,
+          "nonfinite": 0
+        }
+      }
+    },
+    {
+      "cycle": 1,
+      "clean_shutdown": true,
+      "streams": {
+        "Accel:0": {
+          "count": 156,
+          "observed_sensor_hz": 31.2015133284394,
+          "sequence_gaps": 164,
+          "reordered": 0,
+          "nonfinite": 0
+        },
+        "Fisheye:1": {
+          "count": 74,
+          "observed_sensor_hz": 14.6791693187059,
+          "sequence_gaps": 76,
+          "reordered": 0,
+          "nonfinite": 0
+        },
+        "Fisheye:2": {
+          "count": 73,
+          "observed_sensor_hz": 14.4780848074908,
+          "sequence_gaps": 77,
+          "reordered": 0,
+          "nonfinite": 0
+        },
+        "Gyro:0": {
+          "count": 488,
+          "observed_sensor_hz": 97.7118333846772,
+          "sequence_gaps": 511,
+          "reordered": 0,
+          "nonfinite": 0
+        },
+        "Pose:0": {
+          "count": 399,
+          "observed_sensor_hz": 102.304340300897,
+          "sequence_gaps": 0,
+          "reordered": 7,
+          "nonfinite": 0
+        }
+      }
+    },
+    {
+      "cycle": 2,
+      "clean_shutdown": true,
+      "streams": {
+        "Accel:0": {
+          "count": 149,
+          "observed_sensor_hz": 29.6946589751559,
+          "sequence_gaps": 172,
+          "reordered": 0,
+          "nonfinite": 0
+        },
+        "Fisheye:1": {
+          "count": 71,
+          "observed_sensor_hz": 14.075916476088,
+          "sequence_gaps": 79,
+          "reordered": 0,
+          "nonfinite": 0
+        },
+        "Fisheye:2": {
+          "count": 68,
+          "observed_sensor_hz": 13.4726629128271,
+          "sequence_gaps": 82,
+          "reordered": 0,
+          "nonfinite": 0
+        },
+        "Gyro:0": {
+          "count": 466,
+          "observed_sensor_hz": 93.3057997355493,
+          "sequence_gaps": 533,
+          "reordered": 0,
+          "nonfinite": 0
+        },
+        "Pose:0": {
+          "count": 383,
+          "observed_sensor_hz": 98.1911223646316,
+          "sequence_gaps": 0,
+          "reordered": 5,
+          "nonfinite": 0
+        }
+      }
+    }
+  ],
+  "udev_warning_fix": "PASS_ACTUAL_NODE_ACCESS_LOG",
+  "runtime_restart": "One official SDK volatile reset recovered fisheye output after both WSL and Windows had stopped receiving images",
+  "restored": [
+    {
+      "cycle": 0,
+      "clean_shutdown": true,
+      "streams": {
+        "Accel:0": {
+          "count": 321,
+          "observed_sensor_hz": 64.2075238587295,
+          "sequence_gaps": 0,
+          "reordered": 0,
+          "nonfinite": 0
+        },
+        "Fisheye:1": {
+          "count": 150,
+          "observed_sensor_hz": 29.9615921710573,
+          "sequence_gaps": 0,
+          "reordered": 0,
+          "nonfinite": 0
+        },
+        "Fisheye:2": {
+          "count": 150,
+          "observed_sensor_hz": 29.9615921710573,
+          "sequence_gaps": 0,
+          "reordered": 0,
+          "nonfinite": 0
+        },
+        "Gyro:0": {
+          "count": 1000,
+          "observed_sensor_hz": 200.238540001694,
+          "sequence_gaps": 0,
+          "reordered": 0,
+          "nonfinite": 0
+        },
+        "Pose:0": {
+          "count": 902,
+          "observed_sensor_hz": 200.238495945471,
+          "sequence_gaps": 0,
+          "reordered": 0,
+          "nonfinite": 0
+        }
+      }
+    },
+    {
+      "cycle": 1,
+      "clean_shutdown": true,
+      "streams": {
+        "Accel:0": {
+          "count": 321,
+          "observed_sensor_hz": 64.2037874611285,
+          "sequence_gaps": 0,
+          "reordered": 0,
+          "nonfinite": 0
+        },
+        "Fisheye:1": {
+          "count": 150,
+          "observed_sensor_hz": 29.9615921710573,
+          "sequence_gaps": 0,
+          "reordered": 0,
+          "nonfinite": 0
+        },
+        "Fisheye:2": {
+          "count": 150,
+          "observed_sensor_hz": 29.9615921710573,
+          "sequence_gaps": 0,
+          "reordered": 0,
+          "nonfinite": 0
+        },
+        "Gyro:0": {
+          "count": 1003,
+          "observed_sensor_hz": 200.455046835127,
+          "sequence_gaps": 0,
+          "reordered": 0,
+          "nonfinite": 0
+        },
+        "Pose:0": {
+          "count": 904,
+          "observed_sensor_hz": 200.237349186063,
+          "sequence_gaps": 0,
+          "reordered": 0,
+          "nonfinite": 0
+        }
+      }
+    },
+    {
+      "cycle": 2,
+      "clean_shutdown": true,
+      "streams": {
+        "Accel:0": {
+          "count": 321,
+          "observed_sensor_hz": 64.2036459394642,
+          "sequence_gaps": 0,
+          "reordered": 0,
+          "nonfinite": 0
+        },
+        "Fisheye:1": {
+          "count": 150,
+          "observed_sensor_hz": 29.9615921710573,
+          "sequence_gaps": 0,
+          "reordered": 0,
+          "nonfinite": 0
+        },
+        "Fisheye:2": {
+          "count": 150,
+          "observed_sensor_hz": 29.9615921710573,
+          "sequence_gaps": 0,
+          "reordered": 0,
+          "nonfinite": 0
+        },
+        "Gyro:0": {
+          "count": 1003,
+          "observed_sensor_hz": 200.236457264616,
+          "sequence_gaps": 0,
+          "reordered": 0,
+          "nonfinite": 0
+        },
+        "Pose:0": {
+          "count": 905,
+          "observed_sensor_hz": 200.23642579572,
+          "sequence_gaps": 0,
+          "reordered": 0,
+          "nonfinite": 0
+        }
+      }
+    }
+  ],
+  "source_sha256": {
+    "scripts/run_wsl_live_trial.py": "180e43967da94d0eeae38e05e89d0055b38ab9bbfe043e14f9ff05a7142f7b29",
+    "scripts/run_winusb_transport.py": "f715778b7c9818322527b4776938cacdd37467f6cd02db0b296a15d16a3ba00b",
+    "scripts/local_usbip_attach.py": "4f7cf90d5a52b11e7b13a1c88be0bfeae9cbd2abf5aedd8792f6bac9b806f22e",
+    "scripts/viewer_smoke.py": "d5c04f8bc4900d8d6f371c5068ec28d2c9934b1ad4cfeebdc4b6371cc39fc6c9",
+    "tools/windows_usbip_worker.py": "61bf73201c9bde71e7b4323a370796f62646641dbb6e21a15c1d2506d52e37a4",
+    "tools/usbip_protocol.py": "61223934a2f51fc1ff470eac5d56eff6bd38e231248f71e1c525bfde442baa93",
+    "build/tools/t265-smoke": "3226fc8444da074895105929eac94359bf830ca255b0cc6328594b458deb43dd"
+  },
+  "raw_measurement_sha256": "393768ebd59507a10474178802c435e4a28e86ee0b02b721d35e8cc02b4fe251",
+  "tcp_nodelay": true,
+  "interpretation": "Keeping WinUSB avoids the failing usbipd driver-transition path. TCP_NODELAY removed observed scheduling gaps in pose/IMU. Fisheye recovery also required an SDK runtime restart, so this is not a reset-free controlled throughput A/B.",
+  "supported_interpreter_regression": {
+    "python": "3.14.8",
+    "status": "PASS",
+    "cycles": [
+      {
+        "clean_shutdown": true,
+        "streams": {
+          "Accel:0": {
+            "count": 322,
+            "sequence_gaps": 0,
+            "reordered": 0,
+            "nonfinite": 0
+          },
+          "Fisheye:1": {
+            "count": 150,
+            "sequence_gaps": 0,
+            "reordered": 0,
+            "nonfinite": 0
+          },
+          "Fisheye:2": {
+            "count": 150,
+            "sequence_gaps": 0,
+            "reordered": 0,
+            "nonfinite": 0
+          },
+          "Gyro:0": {
+            "count": 1001,
+            "sequence_gaps": 0,
+            "reordered": 0,
+            "nonfinite": 0
+          },
+          "Pose:0": {
+            "count": 903,
+            "sequence_gaps": 0,
+            "reordered": 0,
+            "nonfinite": 0
+          }
+        }
+      },
+      {
+        "clean_shutdown": true,
+        "streams": {
+          "Accel:0": {
+            "count": 322,
+            "sequence_gaps": 0,
+            "reordered": 0,
+            "nonfinite": 0
+          },
+          "Fisheye:1": {
+            "count": 150,
+            "sequence_gaps": 0,
+            "reordered": 0,
+            "nonfinite": 0
+          },
+          "Fisheye:2": {
+            "count": 150,
+            "sequence_gaps": 0,
+            "reordered": 0,
+            "nonfinite": 0
+          },
+          "Gyro:0": {
+            "count": 1002,
+            "sequence_gaps": 0,
+            "reordered": 0,
+            "nonfinite": 0
+          },
+          "Pose:0": {
+            "count": 904,
+            "sequence_gaps": 0,
+            "reordered": 0,
+            "nonfinite": 0
+          }
+        }
+      },
+      {
+        "clean_shutdown": true,
+        "streams": {
+          "Accel:0": {
+            "count": 320,
+            "sequence_gaps": 0,
+            "reordered": 0,
+            "nonfinite": 0
+          },
+          "Fisheye:1": {
+            "count": 150,
+            "sequence_gaps": 0,
+            "reordered": 0,
+            "nonfinite": 0
+          },
+          "Fisheye:2": {
+            "count": 150,
+            "sequence_gaps": 0,
+            "reordered": 0,
+            "nonfinite": 0
+          },
+          "Gyro:0": {
+            "count": 1002,
+            "sequence_gaps": 0,
+            "reordered": 0,
+            "nonfinite": 0
+          },
+          "Pose:0": {
+            "count": 904,
+            "sequence_gaps": 0,
+            "reordered": 0,
+            "nonfinite": 0
+          }
+        }
+      }
+    ],
+    "worker_rejected": 0,
+    "worker_event_errors": [],
+    "worker_exit": 0,
+    "detach_exit": 0,
+    "raw_evidence": "private/winusb-transport/wsl-python3148-regression/",
+    "dependency_manifest_sha256": "8545cbda74d258da0405a406674d2fd1c1bb6cd9141732d9d99c4f0e88b0c731"
+  }
+}

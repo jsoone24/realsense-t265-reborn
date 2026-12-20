@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "frame_step": 6,
+  "validation_pairs": 8,
+  "repeats": 2,
+  "budget_base_multipliers": [
+    1.25,
+    2.0
+  ],
+  "pricing_percentile": 95,
+  "pricing_margin": 1.5,
+  "base_size": [
+    212,
+    200
+  ],
+  "extra_depth_size": [
+    424,
+    400
+  ],
+  "disparities": 32,
+  "residual_threshold_px": 2.0,
+  "fixed_period": 4,
+  "fixed_phase": 2,
+  "rule_motion_m": 0.08,
+  "rule_confidence_max": 1,
+  "pose_error_label_m": 0.1,
+  "map_resolution_m": 0.12,
+  "map_max_points": 512,
+  "map_max_nodes": 20000,
+  "max_gt_gap_s": 0.025,
+  "minimum_span_s": 30,
+  "work_deadline_seconds": 110,
+  "process_seconds": 120,
+  "memory_bytes": 1073741824,
+  "output_bytes": 33554432,
+  "scenarios": [
+    "natural_new_firmware_pose"
+  ],
+  "rationale": "Fixed inherited policy/residual/labels; five-Hz long public observations, clean prefix pricing, identical complete-processing ceilings; no outcome-based tuning"
+}

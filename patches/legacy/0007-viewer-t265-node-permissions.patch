@@ -1,0 +1,68 @@
+T265 Reborn modification to librealsense v2.50.0 (2026-10-02): viewer t265 node permissions.
+See patches/README.md for original notices and scope.
+
+--- a/common/viewer.cpp
++++ b/common/viewer.cpp
+@@ -8,6 +8,10 @@
+ #endif
+ 
+ #include <regex>
++#ifdef __linux__
++#include <unistd.h>
++#include <iomanip>
++#endif
+ 
+ #include "viewer.h"
+ #include "os.h"
+@@ -783,6 +787,51 @@
+             const std::string udev_rules_deb("/lib/udev/rules.d/60-librealsense2-udev-rules.rules");
+             std::ifstream f_man(udev_rules_man);
+             std::ifstream f_deb(udev_rules_deb);
++
++            // A custom rule filename is valid. Check the actual T265 USB nodes
++            // before warning about the absence of upstream's two filenames.
++            // Other device types and inaccessible/unknown nodes keep the checks.
++            if (!f_man.good() && !f_deb.good())
++            {
++                bool accessible_t265 = false;
++                try
++                {
++                    auto devices = ctx.query_devices();
++                    accessible_t265 = devices.size() > 0;
++                    for (auto dev : devices)
++                    {
++                        if (dev.is<playback>() || !dev.supports(RS2_CAMERA_INFO_PRODUCT_ID)
++                            || std::string(dev.get_info(RS2_CAMERA_INFO_PRODUCT_ID)) != "0B37"
++                            || !dev.supports(RS2_CAMERA_INFO_PHYSICAL_PORT))
++                        {
++                            accessible_t265 = false;
++                            break;
++                        }
++                        std::string port = dev.get_info(RS2_CAMERA_INFO_PHYSICAL_PORT);
++                        std::smatch match;
++                        if (!std::regex_match(port, match, std::regex("([0-9]+)-[0-9.]+-([0-9]+)")))
++                        {
++                            accessible_t265 = false;
++                            break;
++                        }
++                        std::ostringstream node;
++                        node << "/dev/bus/usb/" << std::setfill('0') << std::setw(3)
++                             << std::stoi(match[1].str()) << "/" << std::setw(3)
++                             << std::stoi(match[2].str());
++                        if (::access(node.str().c_str(), R_OK | W_OK) != 0)
++                        {
++                            accessible_t265 = false;
++                            break;
++                        }
++                    }
++                }
++                catch (...) { accessible_t265 = false; }
++                if (accessible_t265)
++                {
++                    LOG_INFO("T265 USB node read/write access verified; custom udev filename accepted");
++                    return;
++                }
++            }
+ 
+             std::string message = "UDEV-Rules permissions configuration \n for RealSense devices.`\n"
+                         "Missing/outdated UDEV-Rules will cause 'Permissions Denied' errors\nunless the application is running under 'sudo' (not recommended)\n"

@@ -1,0 +1,46 @@
+T265 Reborn modification to librealsense v2.50.0 (2026-10-02): t265 chunked boot.
+See patches/README.md for original notices and scope.
+
+--- a/src/tm2/tm-boot.h
++++ b/src/tm2/tm-boot.h
+@@ -6,6 +6,9 @@
+ #include "../usb/usb-device.h"
+ #include "../usb/usb-enumerator.h"
+ #include "../types.h"
++#include <algorithm>
++#include <chrono>
++#include <cstdlib>
+ 
+ #ifdef WITH_TRACKING
+ #include "common/fw/target.h"
+@@ -33,10 +36,26 @@
+ 
+                         auto iface = dev->get_interface(0);
+                         auto endpoint = iface->first_endpoint(RS2_USB_ENDPOINT_DIRECTION_WRITE);
+-                        uint32_t transfered = 0;
+-                        auto status = m->bulk_transfer(endpoint, const_cast<uint8_t*>(target_hex), static_cast<uint32_t>(size), transfered, 1000);
+-                        if(status != RS2_USB_STATUS_SUCCESS)
+-                            LOG_ERROR("Error booting T265");
++                        uint32_t transferred = 0;
++                        const auto chunked = std::getenv("T265_REBORN_CHUNKED_BOOT") != nullptr;
++                        const uint32_t chunk_size = chunked ? 64 * 1024 : static_cast<uint32_t>(size);
++                        const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(15);
++                        auto status = RS2_USB_STATUS_SUCCESS;
++                        while (transferred < static_cast<uint32_t>(size))
++                        {
++                            const auto length = std::min(chunk_size, static_cast<uint32_t>(size) - transferred);
++                            uint32_t actual = 0;
++                            status = m->bulk_transfer(endpoint, const_cast<uint8_t*>(target_hex) + transferred, length, actual, 1000);
++                            if (status != RS2_USB_STATUS_SUCCESS || actual != length)
++                                break; // Never resend a partially transferred firmware prefix.
++                            transferred += actual;
++                            if (std::chrono::steady_clock::now() > deadline)
++                                break;
++                        }
++                        if(status != RS2_USB_STATUS_SUCCESS || transferred != static_cast<uint32_t>(size))
++                            LOG_ERROR("Error booting T265: status=" << int(status) << " completed_bytes=" << transferred);
++                        else
++                            LOG_INFO("T265 runtime image transferred: bytes=" << transferred << " chunked=" << chunked);
+                     }
+                     else
+                         LOG_ERROR("Failed to open T265 zero interface");

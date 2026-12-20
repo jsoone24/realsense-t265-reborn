@@ -1,0 +1,239 @@
+{
+  "trial_status": "FINISHED",
+  "live_mapper_exit": 1,
+  "elapsed_s": 3676.0170272119867,
+  "errors": [],
+  "threads_alive_after_stop": [],
+  "sdk": {
+    "sdk_dropped": 1,
+    "callback_max_ms": 105.92986700066831,
+    "errors": [],
+    "discontinuities": [],
+    "pose_channel_dropped": 733354,
+    "pose_reordered_dropped": 10,
+    "pose_reorder_max_s": 0.4295530319213867,
+    "device_removed_ns": null
+  },
+  "streams": {
+    "stream.accel:0": {
+      "count": 236096,
+      "rate_hz": 64.22603547597357,
+      "nominal_hz": 62.5
+    },
+    "stream.gyro:0": {
+      "count": 735503,
+      "rate_hz": 200.08149977418083,
+      "nominal_hz": 200
+    },
+    "stream.fisheye:1": {
+      "count": 110224,
+      "rate_hz": 29.98462716142464,
+      "nominal_hz": 30
+    },
+    "stream.fisheye:2": {
+      "count": 110223,
+      "rate_hz": 29.98435512786424,
+      "nominal_hz": 30
+    },
+    "stream.pose:0": {
+      "count": 735412,
+      "rate_hz": 200.05674472018453,
+      "nominal_hz": 200
+    }
+  },
+  "pose_sensor_gap_ms": {
+    "n": 50000,
+    "min": 4.993915557861328,
+    "p50": 4.995107650756836,
+    "p95": 4.996061325073242,
+    "max": 4.996061325073242
+  },
+  "frame_sensor_gap_ms": {
+    "n": 20000,
+    "min": 33.33282470703125,
+    "p50": 33.33306312561035,
+    "p95": 33.33401679992676,
+    "max": 133.3329677581787
+  },
+  "counters": {
+    "frames_in": 110223,
+    "decimated": 0,
+    "queue_dropped": 35882,
+    "processed": 74340,
+    "integrated": 74282,
+    "map_published": 3574,
+    "poses_published": 735402,
+    "poses_rate_limited": 0,
+    "pose_epoch_changes": 0,
+    "pose_reversals": 0,
+    "frame_reversals": 0,
+    "frames_without_pose": 58,
+    "capacity_resets": 0,
+    "map_epoch_resets": 0,
+    "queue_max": 1,
+    "pose_gaps_over_10ms": 15,
+    "frame_gaps_over_50ms": 12
+  },
+  "processed_hz_overall": 20.222974880065212,
+  "processed_hz_per_minute": {
+    "min": 16.27112718764531,
+    "max": 22.054060732606093,
+    "first": 20.115051574868904,
+    "last": 20.364190174442093
+  },
+  "host_age_ms": {
+    "n": 20000,
+    "min": 48.551711,
+    "p50": 74.89505199999999,
+    "p95": 94.28634364999998,
+    "max": 385.41528
+  },
+  "worker_ms": {
+    "n": 20000,
+    "min": 40.457654,
+    "p50": 48.9062955,
+    "p95": 66.36174374999999,
+    "max": 275.126031
+  },
+  "pose_publish_host_latency_ms": {
+    "n": 50000,
+    "min": 0.638247,
+    "p50": 1.2914875,
+    "p95": 2.06875725,
+    "max": 22.273904
+  },
+  "rss_kib": {
+    "first": 136908,
+    "last": 147148,
+    "max": 171220,
+    "slope_kib_per_hour": -1440.386028697439,
+    "slope_last_half_kib_per_hour": -22226.882354121684
+  },
+  "peak_rss_kib": 171072,
+  "temperatures_c": {
+    "asic_temperature": {
+      "first": 45.4988899230957,
+      "last": 49.766456604003906,
+      "min": 45.4988899230957,
+      "max": 51.567813873291016,
+      "samples": 736
+    },
+    "motion_module_temperature": {
+      "first": 35.0,
+      "last": 39.5,
+      "min": 35.0,
+      "max": 41.0,
+      "samples": 736
+    }
+  },
+  "map": {
+    "final_cells": 15509,
+    "growth": [
+      [
+        3611.4336189999885,
+        15697
+      ],
+      [
+        3619.7335992739972,
+        15553
+      ],
+      [
+        3627.957764437,
+        15567
+      ],
+      [
+        3636.212268172996,
+        15469
+      ],
+      [
+        3644.3439805479866,
+        15586
+      ],
+      [
+        3652.576387794994,
+        15533
+      ],
+      [
+        3660.7666447159863,
+        15502
+      ],
+      [
+        3668.987179909993,
+        15602
+      ]
+    ],
+    "last_nodes": "89736",
+    "last_memory_bytes": "2304320"
+  },
+  "clock": {
+    "mode": "auto",
+    "selected": "min-offset",
+    "clock": "device_hardware",
+    "offset_s": -0.05359983444213867,
+    "offset_changes": 4496,
+    "receive_lag_ms": {
+      "n": 20000,
+      "min": -53.59983444213867,
+      "p50": -52.04331874847412,
+      "p95": -34.41399335861206,
+      "max": -3.7958621978759766
+    },
+    "samples": 20000,
+    "lag_trend_ms_per_min": -0.9521200630665307,
+    "trend_points": 3661
+  },
+  "ros_published": {
+    "tf": 735402,
+    "tf_static": 1,
+    "pose": 735402,
+    "trajectory": 3676,
+    "depth": 74340,
+    "camera_info": 74340,
+    "points": 74340,
+    "map": 3574,
+    "status": 3676
+  },
+  "pose_time_coverage": {
+    "seen": 735402,
+    "expected_at_median_interval": 735814.0132690563,
+    "coverage": 0.9994400578656747,
+    "note": "meaningful with the device clock; global_time jumps distort it"
+  },
+  "whole_run_gap_counters": {
+    "pose_gaps_over_10ms": 15,
+    "frame_gaps_over_50ms": 12
+  },
+  "max_sensor_gap_ms_whole_run": {
+    "pose": 644.3297863006592,
+    "frame": 566.6680335998535
+  },
+  "stall_restarts": null,
+  "pose_reordered_dropped": 10,
+  "pose_log_completeness": [
+    {
+      "file": "artifacts",
+      "rows": 735402,
+      "span_s": 3675.4652121067047,
+      "clock": "device_hardware",
+      "device_time_slot_coverage": 0.9994816989391833,
+      "rate_hz": 200.08378737408387,
+      "sequence_missing": 15,
+      "sequence_gap_events": 3,
+      "max_time_gap_ms": 644.3297863006592
+    }
+  ],
+  "gpu_whole_device": {
+    "samples": 125,
+    "util_pct_median": 96.0,
+    "mem_mib_min": 1808.0,
+    "mem_mib_max": 3487.0,
+    "temp_c_max": 61.0,
+    "note": "whole-GPU, includes foreign workloads; live mapper used no CUDA"
+  },
+  "host_loadavg_1min": {
+    "samples": 125,
+    "median": 2.95,
+    "max": 4.04,
+    "cpus": 12
+  }
+}

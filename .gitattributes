@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.zip binary
+# Unified-diff context must retain the upstream file's exact whitespace.
+*.patch -whitespace

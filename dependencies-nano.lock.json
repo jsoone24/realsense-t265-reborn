@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "accessed_at": "2026-10-02",
+  "dependencies": [
+    {
+      "name": "numpy-arm64",
+      "version": "1.26.4",
+      "url": "https://files.pythonhosted.org/packages/79/f8/97f10e6755e2a7d027ca783f63044d5b1bc1ae7acb12afe6a9b4286eac17/numpy-1.26.4-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+      "sha256": "9fad7dcb1aac3c7f0584a5a8133e3a43eeb2fe127f47e3632d43d677c66c102b",
+      "bytes": 13925109,
+      "path": ".deps/nano/downloads/numpy-1.26.4-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+      "kind": "wheel",
+      "extract_to": ".deps/nano/python"
+    },
+    {
+      "name": "opencv-python-headless-arm64",
+      "version": "4.10.0.84",
+      "url": "https://files.pythonhosted.org/packages/91/61/f838ce2046f3ec3591ea59ea3549085e399525d3b4558c4ed60b55ed88c0/opencv_python_headless-4.10.0.84-cp37-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+      "sha256": "46071015ff9ab40fccd8a163da0ee14ce9846349f06c6c8c0f2870856ffa45db",
+      "bytes": 29329705,
+      "path": ".deps/nano/downloads/opencv_python_headless-4.10.0.84-cp37-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+      "kind": "wheel",
+      "extract_to": ".deps/nano/python"
+    },
+    {
+      "name": "libpython3.12-dev-arm64",
+      "version": "3.12.3-1ubuntu0.17",
+      "url": "https://ports.ubuntu.com/ubuntu-ports/pool/main/p/python3.12/libpython3.12-dev_3.12.3-1ubuntu0.17_arm64.deb",
+      "sha256": "945ad3f651f683c11e72d19d804b1cff097308dcffa01057635cba038f875164",
+      "bytes": 5538952,
+      "path": ".deps/nano/downloads/libpython3.12-dev_3.12.3-1ubuntu0.17_arm64.deb",
+      "kind": "deb",
+      "extract_to": ".deps/nano/sysroot",
+      "index_url": "https://ports.ubuntu.com/ubuntu-ports/dists/noble-updates/main/binary-arm64/Packages.xz",
+      "index_sha256": "1ebf0d11d539b380c504fa4c7216f8aaa834d27b1abd43183de321564b50b72e"
+    },
+    {
+      "name": "liboctomap-dev-arm64",
+      "version": "1.9.7+dfsg-3.1build3",
+      "url": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/o/octomap/liboctomap-dev_1.9.7+dfsg-3.1build3_arm64.deb",
+      "sha256": "173d20ad2b3fbd6e0dc35ac6cd79652ac6827f1d6f28c11ca517da60b34923ca",
+      "bytes": 1161650,
+      "path": ".deps/nano/downloads/liboctomap-dev_1.9.7+dfsg-3.1build3_arm64.deb",
+      "kind": "deb",
+      "extract_to": ".deps/nano/sysroot",
+      "index_url": "https://ports.ubuntu.com/ubuntu-ports/dists/noble/universe/binary-arm64/Packages.xz",
+      "index_sha256": "6df230cf5cfebcbd59e4e2713b8eed07dc0aaed66fb471ebf046cb70ccb07275"
+    },
+    {
+      "name": "liboctomap1.9t64-arm64",
+      "version": "1.9.7+dfsg-3.1build3",
+      "url": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/o/octomap/liboctomap1.9t64_1.9.7+dfsg-3.1build3_arm64.deb",
+      "sha256": "ff845b3330d3940362b2403f18100791301c094f92c875e801bc006cb2b03fab",
+      "bytes": 78304,
+      "path": ".deps/nano/downloads/liboctomap1.9t64_1.9.7+dfsg-3.1build3_arm64.deb",
+      "kind": "deb",
+      "extract_to": ".deps/nano/sysroot",
+      "index_url": "https://ports.ubuntu.com/ubuntu-ports/dists/noble/universe/binary-arm64/Packages.xz",
+      "index_sha256": "6df230cf5cfebcbd59e4e2713b8eed07dc0aaed66fb471ebf046cb70ccb07275"
+    }
+  ]
+}

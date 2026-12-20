@@ -1,0 +1,77 @@
+{
+  "status": "PASS_GPU_GEOMETRY_ONLY",
+  "runtime": {
+    "backend": "cuda-driver-depth",
+    "device": "NVIDIA Tegra X1",
+    "driver_api": 10020,
+    "compute_capability": [
+      5,
+      3
+    ],
+    "device_buffer_bytes": 5427200,
+    "cubin_sha256": "7b52c8c3250ed846714244e714343ae063cc4e8ff1f8d693eede1b0319a5bd6d",
+    "initialization_ms": 85.86988800016115
+  },
+  "cases": [
+    {
+      "shape": [
+        128,
+        192
+      ],
+      "measured_repeats": 30,
+      "cpu_median_ms": 0.5383470015658531,
+      "gpu_copy_inclusive_median_ms": 1.4078745007282123,
+      "gpu_p95_ms": 2.229160650131234,
+      "stage_medians_ms": {
+        "prepare_h2d": 0.18909299978986382,
+        "launch_sync": 0.9303360002377303,
+        "d2h": 0.2856065002561081,
+        "total": 1.4078745007282123
+      },
+      "max_abs_z_error_m": 0.0
+    },
+    {
+      "shape": [
+        800,
+        848
+      ],
+      "measured_repeats": 30,
+      "cpu_median_ms": 13.890456501030712,
+      "gpu_copy_inclusive_median_ms": 10.742330001448863,
+      "gpu_p95_ms": 14.130942001247602,
+      "stage_medians_ms": {
+        "prepare_h2d": 3.0324735016620252,
+        "launch_sync": 4.1217970010620775,
+        "d2h": 3.3549809995747637,
+        "total": 10.742330001448863
+      },
+      "max_abs_z_error_m": 0.0
+    }
+  ],
+  "pipeline": {
+    "schema": 1,
+    "frames": 30,
+    "profile": "edge",
+    "config": {
+      "disparities": 32,
+      "max_points": 512,
+      "max_nodes": 20000,
+      "resolution": 0.12
+    },
+    "policy": "none",
+    "checks": 0,
+    "backend": "opencv-sgbm-cpu/cuda-driver-depth + octomap-cpu",
+    "calibration_hash": "62690f122f75e68700769f31dcdb9ce676e79f078ed188e3563909c9ec4dd89c",
+    "processing_median_ms": 35.62082600001304,
+    "processing_p95_ms": 39.639103000263276,
+    "mean_valid_fraction": 0.7135416666666669,
+    "integrated_frames": 30,
+    "occupied_cells_exported": 111,
+    "gui_ms": 0.0,
+    "gui_bytes": 0,
+    "sensor_to_output_latency": "NOT_MEASURED; clocks not synchronized"
+  },
+  "limits": "Stereo, validation masks and OctoMap stay on CPU. No CUDA runtime upgrade or power saving claim.",
+  "evidence_class": "REAL_NANO",
+  "raw_directory": "private/nano-gpu/20261002T023249Z"
+}

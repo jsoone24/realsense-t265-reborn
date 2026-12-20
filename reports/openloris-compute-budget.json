@@ -1,0 +1,2763 @@
+{
+  "status": "PASS_EXPERIMENT_EXECUTED_WITH_NEGATIVE_AND_INSUFFICIENT_RESULTS",
+  "date_kst": "2026-10-03",
+  "input": "39 public Office1-1 stereo pairs with new raw-only physical firmware poses; independent OptiTrack offline labels",
+  "initial_attempt": {
+    "status": "PASS_EXPERIMENT_EXECUTED",
+    "protocol": {
+      "pricing_pairs": 8,
+      "test_pairs": 31,
+      "base_size": [
+        212,
+        200
+      ],
+      "extra_depth_size": [
+        424,
+        400
+      ],
+      "base_extra_disparities": [
+        32,
+        32
+      ],
+      "cost_estimate": "First8 clean pairs only; p95 times1.5; no outcome tuning",
+      "budget_fractions": [
+        0.25,
+        0.75
+      ],
+      "optional_limit_ms": [
+        648.8603176017931,
+        1946.5809528053792
+      ],
+      "policy_settings": {
+        "fixed_period": 4,
+        "fixed_phase": 2,
+        "rule_motion_m": 0.08,
+        "confidence_max": 1,
+        "residual_threshold_px": 2.0
+      },
+      "map_settings": {
+        "resolution_m": 0.12,
+        "max_points": 512,
+        "max_nodes": 20000
+      },
+      "repeats": 2,
+      "pose_label_m": 0.1,
+      "gt_alignment": "First-clean-pose SE3 fixed once before perturbation; no scale/refit",
+      "faults": "Host-only synthetic .18m jumps at original indices10/19/28/37; drift .02m per test index",
+      "initial_decode_resize_s": 1.0002352309966227,
+      "record_manifest_sha256": "943009cf958830697e8a7d033c705aef098aebd8d1e4174201a084fc9453639e",
+      "groundtruth_sha256": "6c2211646a700b5b1899be1e21fee8bf85ae52700835d0f9d32854f5dea76a1e",
+      "limits": {
+        "seconds": 120,
+        "memory_bytes": 1073741824,
+        "new_disk_bytes": 536870912
+      }
+    },
+    "cost_samples_ms": {
+      "depth": [
+        59.603082001558505,
+        48.782679994474165,
+        38.70902500057127,
+        39.76701499777846,
+        40.966962988022715,
+        46.09042599622626,
+        39.491940013249405,
+        40.118826989782974
+      ],
+      "check": [
+        8.014380000531673,
+        2.4818149977363646,
+        2.691243003937416,
+        2.5852539984043688,
+        2.397203992586583,
+        3.0092429951764643,
+        2.3683129984419793
+      ]
+    },
+    "estimated_action_ms": {
+      "depth": 83.72391194861846,
+      "check": 9.76925834838766
+    },
+    "runtime_s": 53.533749805996194,
+    "max_rss_kib": 108676,
+    "backend": "opencv-SGBM/LK-cpu, native/NumPy-depth-cpu, OctoMap-cpu",
+    "scope": "Common optional admission ceilings; measured spending/overruns; not equal whole-pipeline latency",
+    "source_sha256": {
+      "experiments/openloris_compute_budget.py": "fda30718198870bc559e38e6f93a71dfefcad321d1089c8e088cb81be19298e7",
+      "src/t265_reborn/verification.py": "da6eb059d2210bff67b6e594adabb450dd514c70326246eb1a02afbb162a1715",
+      "src/t265_reborn/depth.py": "bfb68b1c6f8a29d17121e78f25e90b5d561bc9ce4cac18e3eddd9c9fd1815c26",
+      "src/t265_reborn/mapping.py": "152a6540c962b8f7984170fe0a1d51ab9cfe3be7a63ef147caebaf5fc74c33fa"
+    },
+    "evidence_sha256": "f088839a311e7a341531d6cfe1df662eb9c44369ed43d38bd86d9673ec634cf9",
+    "evidence_path": "private/openloris-geometric/compute-budget-1/results.json",
+    "results": [
+      {
+        "policy": "base",
+        "frames": 31,
+        "optional_limit_ms": 0.0,
+        "optional_spent_ms": 0.0,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 0,
+          "check": 0
+        },
+        "denied": {
+          "depth": 0,
+          "check": 0
+        },
+        "processing_total_ms": 347.60123094019946,
+        "mean_valid_fraction": 0.4045336275106513,
+        "map_exclusions": {},
+        "geometric_rejections": 0,
+        "unavailable_checks": 0,
+        "scenario": "clean",
+        "repeat": 0,
+        "bad_integrated": 0,
+        "bad_total": 0,
+        "good_integrated": 31,
+        "good_total": 31,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "none",
+        "frames": 31,
+        "optional_limit_ms": 648.8603176017931,
+        "optional_spent_ms": 587.9659239726607,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 15,
+          "check": 0
+        },
+        "denied": {
+          "depth": 16,
+          "check": 0
+        },
+        "processing_total_ms": 962.7126480772858,
+        "mean_valid_fraction": 0.4226784083992696,
+        "map_exclusions": {},
+        "geometric_rejections": 0,
+        "unavailable_checks": 0,
+        "scenario": "clean",
+        "repeat": 0,
+        "bad_integrated": 0,
+        "bad_total": 0,
+        "good_integrated": 31,
+        "good_total": 31,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "fixed",
+        "frames": 31,
+        "optional_limit_ms": 648.8603176017931,
+        "optional_spent_ms": 584.0347199991811,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 14,
+          "check": 8
+        },
+        "denied": {
+          "depth": 9,
+          "check": 0
+        },
+        "processing_total_ms": 960.5752680363366,
+        "mean_valid_fraction": 0.4260546637248935,
+        "map_exclusions": {
+          "verification-rejected": 8
+        },
+        "geometric_rejections": 7,
+        "unavailable_checks": 1,
+        "scenario": "clean",
+        "repeat": 0,
+        "bad_integrated": 0,
+        "bad_total": 0,
+        "good_integrated": 23,
+        "good_total": 31,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "rule",
+        "frames": 31,
+        "optional_limit_ms": 648.8603176017931,
+        "optional_spent_ms": 601.9198289432097,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 14,
+          "check": 0
+        },
+        "denied": {
+          "depth": 17,
+          "check": 0
+        },
+        "processing_total_ms": 1045.2640730072744,
+        "mean_valid_fraction": 0.4233325091296409,
+        "map_exclusions": {},
+        "geometric_rejections": 0,
+        "unavailable_checks": 0,
+        "scenario": "clean",
+        "repeat": 0,
+        "bad_integrated": 0,
+        "bad_total": 0,
+        "good_integrated": 31,
+        "good_total": 31,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "always",
+        "frames": 31,
+        "optional_limit_ms": 648.8603176017931,
+        "optional_spent_ms": 76.20388505165465,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 1,
+          "check": 30
+        },
+        "denied": {
+          "depth": 0,
+          "check": 0
+        },
+        "processing_total_ms": 410.06270101934206,
+        "mean_valid_fraction": 0.4064090079123554,
+        "map_exclusions": {
+          "verification-rejected": 29
+        },
+        "geometric_rejections": 2,
+        "unavailable_checks": 27,
+        "scenario": "clean",
+        "repeat": 0,
+        "bad_integrated": 0,
+        "bad_total": 0,
+        "good_integrated": 2,
+        "good_total": 31,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "base",
+        "frames": 31,
+        "optional_limit_ms": 0.0,
+        "optional_spent_ms": 0.0,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 0,
+          "check": 0
+        },
+        "denied": {
+          "depth": 0,
+          "check": 0
+        },
+        "processing_total_ms": 350.37285096768755,
+        "mean_valid_fraction": 0.4045336275106513,
+        "map_exclusions": {},
+        "geometric_rejections": 0,
+        "unavailable_checks": 0,
+        "scenario": "synthetic_jumps",
+        "repeat": 0,
+        "bad_integrated": 4,
+        "bad_total": 4,
+        "good_integrated": 27,
+        "good_total": 27,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "always",
+        "frames": 31,
+        "optional_limit_ms": 648.8603176017931,
+        "optional_spent_ms": 61.575278028612956,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 1,
+          "check": 30
+        },
+        "denied": {
+          "depth": 0,
+          "check": 0
+        },
+        "processing_total_ms": 407.6124660059577,
+        "mean_valid_fraction": 0.4064090079123554,
+        "map_exclusions": {
+          "verification-rejected": 29
+        },
+        "geometric_rejections": 2,
+        "unavailable_checks": 27,
+        "scenario": "synthetic_jumps",
+        "repeat": 0,
+        "bad_integrated": 0,
+        "bad_total": 4,
+        "good_integrated": 2,
+        "good_total": 27,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "none",
+        "frames": 31,
+        "optional_limit_ms": 648.8603176017931,
+        "optional_spent_ms": 566.532968019601,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 15,
+          "check": 0
+        },
+        "denied": {
+          "depth": 16,
+          "check": 0
+        },
+        "processing_total_ms": 915.5093940062216,
+        "mean_valid_fraction": 0.4226784083992696,
+        "map_exclusions": {},
+        "geometric_rejections": 0,
+        "unavailable_checks": 0,
+        "scenario": "synthetic_jumps",
+        "repeat": 0,
+        "bad_integrated": 4,
+        "bad_total": 4,
+        "good_integrated": 27,
+        "good_total": 27,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "fixed",
+        "frames": 31,
+        "optional_limit_ms": 648.8603176017931,
+        "optional_spent_ms": 596.72219606,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 14,
+          "check": 8
+        },
+        "denied": {
+          "depth": 9,
+          "check": 0
+        },
+        "processing_total_ms": 1005.1797369960696,
+        "mean_valid_fraction": 0.4260546637248935,
+        "map_exclusions": {
+          "verification-rejected": 8
+        },
+        "geometric_rejections": 7,
+        "unavailable_checks": 1,
+        "scenario": "synthetic_jumps",
+        "repeat": 0,
+        "bad_integrated": 3,
+        "bad_total": 4,
+        "good_integrated": 20,
+        "good_total": 27,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "rule",
+        "frames": 31,
+        "optional_limit_ms": 648.8603176017931,
+        "optional_spent_ms": 419.6414199832361,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 10,
+          "check": 21
+        },
+        "denied": {
+          "depth": 0,
+          "check": 0
+        },
+        "processing_total_ms": 776.4376739942236,
+        "mean_valid_fraction": 0.418662317407182,
+        "map_exclusions": {
+          "verification-rejected": 21
+        },
+        "geometric_rejections": 2,
+        "unavailable_checks": 19,
+        "scenario": "synthetic_jumps",
+        "repeat": 0,
+        "bad_integrated": 0,
+        "bad_total": 4,
+        "good_integrated": 10,
+        "good_total": 27,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "base",
+        "frames": 31,
+        "optional_limit_ms": 0.0,
+        "optional_spent_ms": 0.0,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 0,
+          "check": 0
+        },
+        "denied": {
+          "depth": 0,
+          "check": 0
+        },
+        "processing_total_ms": 350.9010660491185,
+        "mean_valid_fraction": 0.4045336275106513,
+        "map_exclusions": {},
+        "geometric_rejections": 0,
+        "unavailable_checks": 0,
+        "scenario": "synthetic_drift",
+        "repeat": 0,
+        "bad_integrated": 25,
+        "bad_total": 25,
+        "good_integrated": 6,
+        "good_total": 6,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "rule",
+        "frames": 31,
+        "optional_limit_ms": 648.8603176017931,
+        "optional_spent_ms": 586.9181640446186,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 15,
+          "check": 0
+        },
+        "denied": {
+          "depth": 16,
+          "check": 0
+        },
+        "processing_total_ms": 966.6436900006374,
+        "mean_valid_fraction": 0.4226784083992696,
+        "map_exclusions": {},
+        "geometric_rejections": 0,
+        "unavailable_checks": 0,
+        "scenario": "synthetic_drift",
+        "repeat": 0,
+        "bad_integrated": 25,
+        "bad_total": 25,
+        "good_integrated": 6,
+        "good_total": 6,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "always",
+        "frames": 31,
+        "optional_limit_ms": 648.8603176017931,
+        "optional_spent_ms": 72.4468479747884,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 1,
+          "check": 30
+        },
+        "denied": {
+          "depth": 0,
+          "check": 0
+        },
+        "processing_total_ms": 383.58843700552825,
+        "mean_valid_fraction": 0.4064090079123554,
+        "map_exclusions": {
+          "verification-rejected": 30
+        },
+        "geometric_rejections": 2,
+        "unavailable_checks": 28,
+        "scenario": "synthetic_drift",
+        "repeat": 0,
+        "bad_integrated": 0,
+        "bad_total": 25,
+        "good_integrated": 1,
+        "good_total": 6,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "none",
+        "frames": 31,
+        "optional_limit_ms": 648.8603176017931,
+        "optional_spent_ms": 590.2954440098256,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 15,
+          "check": 0
+        },
+        "denied": {
+          "depth": 16,
+          "check": 0
+        },
+        "processing_total_ms": 984.3322509696009,
+        "mean_valid_fraction": 0.4226784083992696,
+        "map_exclusions": {},
+        "geometric_rejections": 0,
+        "unavailable_checks": 0,
+        "scenario": "synthetic_drift",
+        "repeat": 0,
+        "bad_integrated": 25,
+        "bad_total": 25,
+        "good_integrated": 6,
+        "good_total": 6,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "fixed",
+        "frames": 31,
+        "optional_limit_ms": 648.8603176017931,
+        "optional_spent_ms": 607.2851659846492,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 12,
+          "check": 8
+        },
+        "denied": {
+          "depth": 11,
+          "check": 0
+        },
+        "processing_total_ms": 1065.8645640360191,
+        "mean_valid_fraction": 0.42053902921485087,
+        "map_exclusions": {
+          "verification-rejected": 8
+        },
+        "geometric_rejections": 7,
+        "unavailable_checks": 1,
+        "scenario": "synthetic_drift",
+        "repeat": 0,
+        "bad_integrated": 18,
+        "bad_total": 25,
+        "good_integrated": 5,
+        "good_total": 6,
+        "labels_used_by_algorithm": false
+      }
+    ]
+  },
+  "primary_before": {
+    "status": "PASS_EXPERIMENT_EXECUTED",
+    "protocol": {
+      "pricing_pairs": 8,
+      "test_pairs": 31,
+      "base_size": [
+        212,
+        200
+      ],
+      "extra_depth_size": [
+        424,
+        400
+      ],
+      "base_extra_disparities": [
+        32,
+        32
+      ],
+      "cost_estimate": "First8 clean pairs only; p95 times1.5; no outcome tuning",
+      "budget_fractions": [
+        0.25,
+        0.75
+      ],
+      "optional_limit_ms": [
+        670.1402201229029,
+        2010.4206603687085
+      ],
+      "policy_settings": {
+        "fixed_period": 4,
+        "fixed_phase": 2,
+        "rule_motion_m": 0.08,
+        "confidence_max": 1,
+        "residual_threshold_px": 2.0
+      },
+      "map_settings": {
+        "resolution_m": 0.12,
+        "max_points": 512,
+        "max_nodes": 20000
+      },
+      "repeats": 2,
+      "pose_label_m": 0.1,
+      "gt_alignment": "First-clean-pose SE3 fixed once before perturbation; no scale/refit",
+      "faults": "Host-only synthetic .18m jumps at original indices10/19/28/37; drift .02m per test index",
+      "setup_including_decode_gt_pricing_s": 0.9592684689996531,
+      "record_manifest_sha256": "943009cf958830697e8a7d033c705aef098aebd8d1e4174201a084fc9453639e",
+      "groundtruth_sha256": "6c2211646a700b5b1899be1e21fee8bf85ae52700835d0f9d32854f5dea76a1e",
+      "limits": {
+        "seconds": 120,
+        "memory_bytes": 1073741824,
+        "new_disk_bytes": 536870912
+      }
+    },
+    "cost_samples_ms": {
+      "depth": [
+        47.82776298816316,
+        41.31168399180751,
+        43.493010991369374,
+        49.16715799481608,
+        49.691984997480176,
+        60.1355050021084,
+        53.0239779909607,
+        47.364426995045505
+      ],
+      "check": [
+        3.062691990635358,
+        4.274935010471381,
+        2.6128459867322817,
+        2.8264850116102025,
+        3.285960992798209,
+        2.6625249884091318,
+        3.120673994999379
+      ]
+    },
+    "estimated_action_ms": {
+      "depth": 86.46970582231005,
+      "check": 5.967364207754143
+    },
+    "runtime_s": 62.118767747990205,
+    "max_rss_kib": 108036,
+    "backend": "opencv-SGBM/LK-cpu, native/NumPy-depth-cpu, OctoMap-cpu",
+    "scope": "Common optional admission ceilings; measured spending/overruns; not equal whole-pipeline latency",
+    "source_sha256": {
+      "experiments/openloris_compute_budget.py": "edc601f7863c1fc801d8b8e0e1453f53286b3f9fe1eb6c0c40e2bafa8b108582",
+      "src/t265_reborn/verification.py": "da6eb059d2210bff67b6e594adabb450dd514c70326246eb1a02afbb162a1715",
+      "src/t265_reborn/depth.py": "bfb68b1c6f8a29d17121e78f25e90b5d561bc9ce4cac18e3eddd9c9fd1815c26",
+      "src/t265_reborn/mapping.py": "152a6540c962b8f7984170fe0a1d51ab9cfe3be7a63ef147caebaf5fc74c33fa"
+    },
+    "evidence_sha256": "2de3610fdc9ff83f52d8cb6495edca70a0995f47483968798396282eb071a8fc",
+    "evidence_path": "private/openloris-geometric/compute-budget-2-label-fixed/results.json",
+    "results": [
+      {
+        "policy": "base",
+        "frames": 31,
+        "optional_limit_ms": 0.0,
+        "optional_spent_ms": 0.0,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 0,
+          "check": 0
+        },
+        "denied": {
+          "depth": 0,
+          "check": 0
+        },
+        "processing_total_ms": 386.4940030471189,
+        "mean_valid_fraction": 0.4045336275106513,
+        "map_exclusions": {},
+        "geometric_rejections": 0,
+        "unavailable_checks": 0,
+        "scenario": "clean",
+        "repeat": 0,
+        "bad_integrated": 0,
+        "bad_total": 0,
+        "good_integrated": 31,
+        "good_total": 31,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "none",
+        "frames": 31,
+        "optional_limit_ms": 670.1402201229029,
+        "optional_spent_ms": 591.5292789431987,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 14,
+          "check": 0
+        },
+        "denied": {
+          "depth": 17,
+          "check": 0
+        },
+        "processing_total_ms": 1000.5638999427902,
+        "mean_valid_fraction": 0.4233325091296409,
+        "map_exclusions": {},
+        "geometric_rejections": 0,
+        "unavailable_checks": 0,
+        "scenario": "clean",
+        "repeat": 0,
+        "bad_integrated": 0,
+        "bad_total": 0,
+        "good_integrated": 31,
+        "good_total": 31,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "fixed",
+        "frames": 31,
+        "optional_limit_ms": 670.1402201229029,
+        "optional_spent_ms": 623.5214060579892,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 13,
+          "check": 8
+        },
+        "denied": {
+          "depth": 10,
+          "check": 0
+        },
+        "processing_total_ms": 1054.9042800266761,
+        "mean_valid_fraction": 0.423168936396835,
+        "map_exclusions": {
+          "verification-rejected": 8
+        },
+        "geometric_rejections": 7,
+        "unavailable_checks": 1,
+        "scenario": "clean",
+        "repeat": 0,
+        "bad_integrated": 0,
+        "bad_total": 0,
+        "good_integrated": 23,
+        "good_total": 31,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "rule",
+        "frames": 31,
+        "optional_limit_ms": 670.1402201229029,
+        "optional_spent_ms": 612.272216952988,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 13,
+          "check": 0
+        },
+        "denied": {
+          "depth": 18,
+          "check": 0
+        },
+        "processing_total_ms": 1058.9237219828647,
+        "mean_valid_fraction": 0.42325966220328665,
+        "map_exclusions": {},
+        "geometric_rejections": 0,
+        "unavailable_checks": 0,
+        "scenario": "clean",
+        "repeat": 0,
+        "bad_integrated": 0,
+        "bad_total": 0,
+        "good_integrated": 31,
+        "good_total": 31,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "always",
+        "frames": 31,
+        "optional_limit_ms": 670.1402201229029,
+        "optional_spent_ms": 77.62346402159892,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 1,
+          "check": 30
+        },
+        "denied": {
+          "depth": 0,
+          "check": 0
+        },
+        "processing_total_ms": 429.551361958147,
+        "mean_valid_fraction": 0.4064090079123554,
+        "map_exclusions": {
+          "verification-rejected": 29
+        },
+        "geometric_rejections": 2,
+        "unavailable_checks": 27,
+        "scenario": "clean",
+        "repeat": 0,
+        "bad_integrated": 0,
+        "bad_total": 0,
+        "good_integrated": 2,
+        "good_total": 31,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "none",
+        "frames": 31,
+        "optional_limit_ms": 2010.4206603687085,
+        "optional_spent_ms": 1590.7349880144466,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 31,
+          "check": 0
+        },
+        "denied": {
+          "depth": 0,
+          "check": 0
+        },
+        "processing_total_ms": 2199.2595029441873,
+        "mean_valid_fraction": 0.4691990642118076,
+        "map_exclusions": {
+          "capacity-reset": 1
+        },
+        "geometric_rejections": 0,
+        "unavailable_checks": 0,
+        "scenario": "clean",
+        "repeat": 0,
+        "bad_integrated": 0,
+        "bad_total": 0,
+        "good_integrated": 30,
+        "good_total": 31,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "fixed",
+        "frames": 31,
+        "optional_limit_ms": 2010.4206603687085,
+        "optional_spent_ms": 1341.1325629713247,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 23,
+          "check": 8
+        },
+        "denied": {
+          "depth": 0,
+          "check": 0
+        },
+        "processing_total_ms": 1954.1477029561065,
+        "mean_valid_fraction": 0.4512250836883749,
+        "map_exclusions": {
+          "verification-rejected": 8,
+          "capacity-reset": 1
+        },
+        "geometric_rejections": 7,
+        "unavailable_checks": 1,
+        "scenario": "clean",
+        "repeat": 0,
+        "bad_integrated": 0,
+        "bad_total": 0,
+        "good_integrated": 22,
+        "good_total": 31,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "rule",
+        "frames": 31,
+        "optional_limit_ms": 2010.4206603687085,
+        "optional_spent_ms": 1737.8751729993382,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 31,
+          "check": 0
+        },
+        "denied": {
+          "depth": 0,
+          "check": 0
+        },
+        "processing_total_ms": 2405.9156799630728,
+        "mean_valid_fraction": 0.4691990642118076,
+        "map_exclusions": {
+          "capacity-reset": 1
+        },
+        "geometric_rejections": 0,
+        "unavailable_checks": 0,
+        "scenario": "clean",
+        "repeat": 0,
+        "bad_integrated": 0,
+        "bad_total": 0,
+        "good_integrated": 30,
+        "good_total": 31,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "always",
+        "frames": 31,
+        "optional_limit_ms": 2010.4206603687085,
+        "optional_spent_ms": 96.34862100938335,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 1,
+          "check": 30
+        },
+        "denied": {
+          "depth": 0,
+          "check": 0
+        },
+        "processing_total_ms": 568.1585129495943,
+        "mean_valid_fraction": 0.4064090079123554,
+        "map_exclusions": {
+          "verification-rejected": 29
+        },
+        "geometric_rejections": 2,
+        "unavailable_checks": 27,
+        "scenario": "clean",
+        "repeat": 0,
+        "bad_integrated": 0,
+        "bad_total": 0,
+        "good_integrated": 2,
+        "good_total": 31,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "always",
+        "frames": 31,
+        "optional_limit_ms": 670.1402201229029,
+        "optional_spent_ms": 89.6612000069581,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 1,
+          "check": 30
+        },
+        "denied": {
+          "depth": 0,
+          "check": 0
+        },
+        "processing_total_ms": 563.572139973985,
+        "mean_valid_fraction": 0.4064090079123554,
+        "map_exclusions": {
+          "verification-rejected": 29
+        },
+        "geometric_rejections": 2,
+        "unavailable_checks": 27,
+        "scenario": "clean",
+        "repeat": 1,
+        "bad_integrated": 0,
+        "bad_total": 0,
+        "good_integrated": 2,
+        "good_total": 31,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "none",
+        "frames": 31,
+        "optional_limit_ms": 670.1402201229029,
+        "optional_spent_ms": 617.4441530019976,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 11,
+          "check": 0
+        },
+        "denied": {
+          "depth": 20,
+          "check": 0
+        },
+        "processing_total_ms": 1195.7346989656799,
+        "mean_valid_fraction": 0.4197812690200852,
+        "map_exclusions": {},
+        "geometric_rejections": 0,
+        "unavailable_checks": 0,
+        "scenario": "clean",
+        "repeat": 1,
+        "bad_integrated": 0,
+        "bad_total": 0,
+        "good_integrated": 31,
+        "good_total": 31,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "fixed",
+        "frames": 31,
+        "optional_limit_ms": 670.1402201229029,
+        "optional_spent_ms": 658.8089450087864,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 11,
+          "check": 8
+        },
+        "denied": {
+          "depth": 12,
+          "check": 0
+        },
+        "processing_total_ms": 1220.1126569852931,
+        "mean_valid_fraction": 0.41969301582471086,
+        "map_exclusions": {
+          "verification-rejected": 8
+        },
+        "geometric_rejections": 7,
+        "unavailable_checks": 1,
+        "scenario": "clean",
+        "repeat": 1,
+        "bad_integrated": 0,
+        "bad_total": 0,
+        "good_integrated": 23,
+        "good_total": 31,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "rule",
+        "frames": 31,
+        "optional_limit_ms": 670.1402201229029,
+        "optional_spent_ms": 632.7356620022329,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 11,
+          "check": 0
+        },
+        "denied": {
+          "depth": 20,
+          "check": 0
+        },
+        "processing_total_ms": 1224.2747619748116,
+        "mean_valid_fraction": 0.4197812690200852,
+        "map_exclusions": {},
+        "geometric_rejections": 0,
+        "unavailable_checks": 0,
+        "scenario": "clean",
+        "repeat": 1,
+        "bad_integrated": 0,
+        "bad_total": 0,
+        "good_integrated": 31,
+        "good_total": 31,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "always",
+        "frames": 31,
+        "optional_limit_ms": 2010.4206603687085,
+        "optional_spent_ms": 111.82532005477697,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 1,
+          "check": 30
+        },
+        "denied": {
+          "depth": 0,
+          "check": 0
+        },
+        "processing_total_ms": 656.730401024106,
+        "mean_valid_fraction": 0.4064090079123554,
+        "map_exclusions": {
+          "verification-rejected": 29
+        },
+        "geometric_rejections": 2,
+        "unavailable_checks": 27,
+        "scenario": "clean",
+        "repeat": 1,
+        "bad_integrated": 0,
+        "bad_total": 0,
+        "good_integrated": 2,
+        "good_total": 31,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "none",
+        "frames": 31,
+        "optional_limit_ms": 2010.4206603687085,
+        "optional_spent_ms": 1630.521968996618,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 31,
+          "check": 0
+        },
+        "denied": {
+          "depth": 0,
+          "check": 0
+        },
+        "processing_total_ms": 2251.7361299542245,
+        "mean_valid_fraction": 0.4691990642118076,
+        "map_exclusions": {
+          "capacity-reset": 1
+        },
+        "geometric_rejections": 0,
+        "unavailable_checks": 0,
+        "scenario": "clean",
+        "repeat": 1,
+        "bad_integrated": 0,
+        "bad_total": 0,
+        "good_integrated": 30,
+        "good_total": 31,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "fixed",
+        "frames": 31,
+        "optional_limit_ms": 2010.4206603687085,
+        "optional_spent_ms": 1122.8741070372052,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 23,
+          "check": 8
+        },
+        "denied": {
+          "depth": 0,
+          "check": 0
+        },
+        "processing_total_ms": 1638.5692890180508,
+        "mean_valid_fraction": 0.4512250836883749,
+        "map_exclusions": {
+          "verification-rejected": 8,
+          "capacity-reset": 1
+        },
+        "geometric_rejections": 7,
+        "unavailable_checks": 1,
+        "scenario": "clean",
+        "repeat": 1,
+        "bad_integrated": 0,
+        "bad_total": 0,
+        "good_integrated": 22,
+        "good_total": 31,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "rule",
+        "frames": 31,
+        "optional_limit_ms": 2010.4206603687085,
+        "optional_spent_ms": 1850.8531599945854,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 31,
+          "check": 0
+        },
+        "denied": {
+          "depth": 0,
+          "check": 0
+        },
+        "processing_total_ms": 2557.081772974925,
+        "mean_valid_fraction": 0.4691990642118076,
+        "map_exclusions": {
+          "capacity-reset": 1
+        },
+        "geometric_rejections": 0,
+        "unavailable_checks": 0,
+        "scenario": "clean",
+        "repeat": 1,
+        "bad_integrated": 0,
+        "bad_total": 0,
+        "good_integrated": 30,
+        "good_total": 31,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "base",
+        "frames": 31,
+        "optional_limit_ms": 0.0,
+        "optional_spent_ms": 0.0,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 0,
+          "check": 0
+        },
+        "denied": {
+          "depth": 0,
+          "check": 0
+        },
+        "processing_total_ms": 630.981653026538,
+        "mean_valid_fraction": 0.4045336275106513,
+        "map_exclusions": {},
+        "geometric_rejections": 0,
+        "unavailable_checks": 0,
+        "scenario": "synthetic_jumps",
+        "repeat": 0,
+        "bad_integrated": 4,
+        "bad_total": 4,
+        "good_integrated": 27,
+        "good_total": 27,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "always",
+        "frames": 31,
+        "optional_limit_ms": 670.1402201229029,
+        "optional_spent_ms": 97.28874609572813,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 1,
+          "check": 30
+        },
+        "denied": {
+          "depth": 0,
+          "check": 0
+        },
+        "processing_total_ms": 600.9017880278407,
+        "mean_valid_fraction": 0.4064090079123554,
+        "map_exclusions": {
+          "verification-rejected": 29
+        },
+        "geometric_rejections": 2,
+        "unavailable_checks": 27,
+        "scenario": "synthetic_jumps",
+        "repeat": 0,
+        "bad_integrated": 0,
+        "bad_total": 4,
+        "good_integrated": 2,
+        "good_total": 27,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "none",
+        "frames": 31,
+        "optional_limit_ms": 670.1402201229029,
+        "optional_spent_ms": 626.0151679744013,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 10,
+          "check": 0
+        },
+        "denied": {
+          "depth": 21,
+          "check": 0
+        },
+        "processing_total_ms": 1160.321176997968,
+        "mean_valid_fraction": 0.4174454123554473,
+        "map_exclusions": {},
+        "geometric_rejections": 0,
+        "unavailable_checks": 0,
+        "scenario": "synthetic_jumps",
+        "repeat": 0,
+        "bad_integrated": 4,
+        "bad_total": 4,
+        "good_integrated": 27,
+        "good_total": 27,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "fixed",
+        "frames": 31,
+        "optional_limit_ms": 670.1402201229029,
+        "optional_spent_ms": 637.6225419808179,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 12,
+          "check": 8
+        },
+        "denied": {
+          "depth": 11,
+          "check": 0
+        },
+        "processing_total_ms": 1122.7278009901056,
+        "mean_valid_fraction": 0.42053902921485087,
+        "map_exclusions": {
+          "verification-rejected": 8
+        },
+        "geometric_rejections": 7,
+        "unavailable_checks": 1,
+        "scenario": "synthetic_jumps",
+        "repeat": 0,
+        "bad_integrated": 3,
+        "bad_total": 4,
+        "good_integrated": 20,
+        "good_total": 27,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "rule",
+        "frames": 31,
+        "optional_limit_ms": 670.1402201229029,
+        "optional_spent_ms": 483.18883396859746,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 10,
+          "check": 21
+        },
+        "denied": {
+          "depth": 0,
+          "check": 0
+        },
+        "processing_total_ms": 924.0837540128268,
+        "mean_valid_fraction": 0.418662317407182,
+        "map_exclusions": {
+          "verification-rejected": 21
+        },
+        "geometric_rejections": 2,
+        "unavailable_checks": 19,
+        "scenario": "synthetic_jumps",
+        "repeat": 0,
+        "bad_integrated": 0,
+        "bad_total": 4,
+        "good_integrated": 10,
+        "good_total": 27,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "always",
+        "frames": 31,
+        "optional_limit_ms": 2010.4206603687085,
+        "optional_spent_ms": 75.91882202541456,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 1,
+          "check": 30
+        },
+        "denied": {
+          "depth": 0,
+          "check": 0
+        },
+        "processing_total_ms": 472.6675870188046,
+        "mean_valid_fraction": 0.4064090079123554,
+        "map_exclusions": {
+          "verification-rejected": 29
+        },
+        "geometric_rejections": 2,
+        "unavailable_checks": 27,
+        "scenario": "synthetic_jumps",
+        "repeat": 0,
+        "bad_integrated": 0,
+        "bad_total": 4,
+        "good_integrated": 2,
+        "good_total": 27,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "none",
+        "frames": 31,
+        "optional_limit_ms": 2010.4206603687085,
+        "optional_spent_ms": 1460.0572690105764,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 31,
+          "check": 0
+        },
+        "denied": {
+          "depth": 0,
+          "check": 0
+        },
+        "processing_total_ms": 1989.2242449423065,
+        "mean_valid_fraction": 0.4691990642118076,
+        "map_exclusions": {
+          "capacity-reset": 1
+        },
+        "geometric_rejections": 0,
+        "unavailable_checks": 0,
+        "scenario": "synthetic_jumps",
+        "repeat": 0,
+        "bad_integrated": 3,
+        "bad_total": 4,
+        "good_integrated": 27,
+        "good_total": 27,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "fixed",
+        "frames": 31,
+        "optional_limit_ms": 2010.4206603687085,
+        "optional_spent_ms": 1043.7753609439824,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 23,
+          "check": 8
+        },
+        "denied": {
+          "depth": 0,
+          "check": 0
+        },
+        "processing_total_ms": 1508.3628589782165,
+        "mean_valid_fraction": 0.4512250836883749,
+        "map_exclusions": {
+          "verification-rejected": 8,
+          "capacity-reset": 1
+        },
+        "geometric_rejections": 7,
+        "unavailable_checks": 1,
+        "scenario": "synthetic_jumps",
+        "repeat": 0,
+        "bad_integrated": 3,
+        "bad_total": 4,
+        "good_integrated": 19,
+        "good_total": 27,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "rule",
+        "frames": 31,
+        "optional_limit_ms": 2010.4206603687085,
+        "optional_spent_ms": 465.9314010787057,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 10,
+          "check": 21
+        },
+        "denied": {
+          "depth": 0,
+          "check": 0
+        },
+        "processing_total_ms": 862.5131140288431,
+        "mean_valid_fraction": 0.418662317407182,
+        "map_exclusions": {
+          "verification-rejected": 21
+        },
+        "geometric_rejections": 2,
+        "unavailable_checks": 19,
+        "scenario": "synthetic_jumps",
+        "repeat": 0,
+        "bad_integrated": 0,
+        "bad_total": 4,
+        "good_integrated": 10,
+        "good_total": 27,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "rule",
+        "frames": 31,
+        "optional_limit_ms": 670.1402201229029,
+        "optional_spent_ms": 529.2414910363732,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 10,
+          "check": 21
+        },
+        "denied": {
+          "depth": 0,
+          "check": 0
+        },
+        "processing_total_ms": 969.8361289774766,
+        "mean_valid_fraction": 0.418662317407182,
+        "map_exclusions": {
+          "verification-rejected": 21
+        },
+        "geometric_rejections": 2,
+        "unavailable_checks": 19,
+        "scenario": "synthetic_jumps",
+        "repeat": 1,
+        "bad_integrated": 0,
+        "bad_total": 4,
+        "good_integrated": 10,
+        "good_total": 27,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "always",
+        "frames": 31,
+        "optional_limit_ms": 670.1402201229029,
+        "optional_spent_ms": 87.37288299016654,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 1,
+          "check": 30
+        },
+        "denied": {
+          "depth": 0,
+          "check": 0
+        },
+        "processing_total_ms": 493.8515819812892,
+        "mean_valid_fraction": 0.4064090079123554,
+        "map_exclusions": {
+          "verification-rejected": 29
+        },
+        "geometric_rejections": 2,
+        "unavailable_checks": 27,
+        "scenario": "synthetic_jumps",
+        "repeat": 1,
+        "bad_integrated": 0,
+        "bad_total": 4,
+        "good_integrated": 2,
+        "good_total": 27,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "none",
+        "frames": 31,
+        "optional_limit_ms": 670.1402201229029,
+        "optional_spent_ms": 601.3934970833361,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 14,
+          "check": 0
+        },
+        "denied": {
+          "depth": 17,
+          "check": 0
+        },
+        "processing_total_ms": 1011.2333199358545,
+        "mean_valid_fraction": 0.4233325091296409,
+        "map_exclusions": {},
+        "geometric_rejections": 0,
+        "unavailable_checks": 0,
+        "scenario": "synthetic_jumps",
+        "repeat": 1,
+        "bad_integrated": 4,
+        "bad_total": 4,
+        "good_integrated": 27,
+        "good_total": 27,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "fixed",
+        "frames": 31,
+        "optional_limit_ms": 670.1402201229029,
+        "optional_spent_ms": 606.345544962096,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 13,
+          "check": 8
+        },
+        "denied": {
+          "depth": 10,
+          "check": 0
+        },
+        "processing_total_ms": 1011.916436968022,
+        "mean_valid_fraction": 0.423168936396835,
+        "map_exclusions": {
+          "verification-rejected": 8
+        },
+        "geometric_rejections": 7,
+        "unavailable_checks": 1,
+        "scenario": "synthetic_jumps",
+        "repeat": 1,
+        "bad_integrated": 3,
+        "bad_total": 4,
+        "good_integrated": 20,
+        "good_total": 27,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "rule",
+        "frames": 31,
+        "optional_limit_ms": 2010.4206603687085,
+        "optional_spent_ms": 483.598831036943,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 10,
+          "check": 21
+        },
+        "denied": {
+          "depth": 0,
+          "check": 0
+        },
+        "processing_total_ms": 859.1490699327551,
+        "mean_valid_fraction": 0.418662317407182,
+        "map_exclusions": {
+          "verification-rejected": 21
+        },
+        "geometric_rejections": 2,
+        "unavailable_checks": 19,
+        "scenario": "synthetic_jumps",
+        "repeat": 1,
+        "bad_integrated": 0,
+        "bad_total": 4,
+        "good_integrated": 10,
+        "good_total": 27,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "always",
+        "frames": 31,
+        "optional_limit_ms": 2010.4206603687085,
+        "optional_spent_ms": 64.98225504765287,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 1,
+          "check": 30
+        },
+        "denied": {
+          "depth": 0,
+          "check": 0
+        },
+        "processing_total_ms": 377.1575070131803,
+        "mean_valid_fraction": 0.4064090079123554,
+        "map_exclusions": {
+          "verification-rejected": 29
+        },
+        "geometric_rejections": 2,
+        "unavailable_checks": 27,
+        "scenario": "synthetic_jumps",
+        "repeat": 1,
+        "bad_integrated": 0,
+        "bad_total": 4,
+        "good_integrated": 2,
+        "good_total": 27,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "none",
+        "frames": 31,
+        "optional_limit_ms": 2010.4206603687085,
+        "optional_spent_ms": 1215.8906960248714,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 31,
+          "check": 0
+        },
+        "denied": {
+          "depth": 0,
+          "check": 0
+        },
+        "processing_total_ms": 1640.0211079599103,
+        "mean_valid_fraction": 0.4691990642118076,
+        "map_exclusions": {
+          "capacity-reset": 1
+        },
+        "geometric_rejections": 0,
+        "unavailable_checks": 0,
+        "scenario": "synthetic_jumps",
+        "repeat": 1,
+        "bad_integrated": 3,
+        "bad_total": 4,
+        "good_integrated": 27,
+        "good_total": 27,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "fixed",
+        "frames": 31,
+        "optional_limit_ms": 2010.4206603687085,
+        "optional_spent_ms": 992.7678420208395,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 23,
+          "check": 8
+        },
+        "denied": {
+          "depth": 0,
+          "check": 0
+        },
+        "processing_total_ms": 1439.1714530211175,
+        "mean_valid_fraction": 0.4512250836883749,
+        "map_exclusions": {
+          "verification-rejected": 8,
+          "capacity-reset": 1
+        },
+        "geometric_rejections": 7,
+        "unavailable_checks": 1,
+        "scenario": "synthetic_jumps",
+        "repeat": 1,
+        "bad_integrated": 3,
+        "bad_total": 4,
+        "good_integrated": 19,
+        "good_total": 27,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "base",
+        "frames": 31,
+        "optional_limit_ms": 0.0,
+        "optional_spent_ms": 0.0,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 0,
+          "check": 0
+        },
+        "denied": {
+          "depth": 0,
+          "check": 0
+        },
+        "processing_total_ms": 327.6396920118714,
+        "mean_valid_fraction": 0.4045336275106513,
+        "map_exclusions": {},
+        "geometric_rejections": 0,
+        "unavailable_checks": 0,
+        "scenario": "synthetic_drift",
+        "repeat": 0,
+        "bad_integrated": 25,
+        "bad_total": 25,
+        "good_integrated": 6,
+        "good_total": 6,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "rule",
+        "frames": 31,
+        "optional_limit_ms": 670.1402201229029,
+        "optional_spent_ms": 617.2757659369381,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 16,
+          "check": 0
+        },
+        "denied": {
+          "depth": 15,
+          "check": 0
+        },
+        "processing_total_ms": 1000.4282420122763,
+        "mean_valid_fraction": 0.4235244217894096,
+        "map_exclusions": {},
+        "geometric_rejections": 0,
+        "unavailable_checks": 0,
+        "scenario": "synthetic_drift",
+        "repeat": 0,
+        "bad_integrated": 25,
+        "bad_total": 25,
+        "good_integrated": 6,
+        "good_total": 6,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "always",
+        "frames": 31,
+        "optional_limit_ms": 670.1402201229029,
+        "optional_spent_ms": 74.27662900590803,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 1,
+          "check": 30
+        },
+        "denied": {
+          "depth": 0,
+          "check": 0
+        },
+        "processing_total_ms": 396.8218649679329,
+        "mean_valid_fraction": 0.4064090079123554,
+        "map_exclusions": {
+          "verification-rejected": 30
+        },
+        "geometric_rejections": 2,
+        "unavailable_checks": 28,
+        "scenario": "synthetic_drift",
+        "repeat": 0,
+        "bad_integrated": 0,
+        "bad_total": 25,
+        "good_integrated": 1,
+        "good_total": 6,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "none",
+        "frames": 31,
+        "optional_limit_ms": 670.1402201229029,
+        "optional_spent_ms": 594.6057160326745,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 15,
+          "check": 0
+        },
+        "denied": {
+          "depth": 16,
+          "check": 0
+        },
+        "processing_total_ms": 1009.1502990544541,
+        "mean_valid_fraction": 0.4226784083992696,
+        "map_exclusions": {},
+        "geometric_rejections": 0,
+        "unavailable_checks": 0,
+        "scenario": "synthetic_drift",
+        "repeat": 0,
+        "bad_integrated": 25,
+        "bad_total": 25,
+        "good_integrated": 6,
+        "good_total": 6,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "fixed",
+        "frames": 31,
+        "optional_limit_ms": 670.1402201229029,
+        "optional_spent_ms": 608.5852029209491,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 13,
+          "check": 8
+        },
+        "denied": {
+          "depth": 10,
+          "check": 0
+        },
+        "processing_total_ms": 1005.0655730155995,
+        "mean_valid_fraction": 0.423168936396835,
+        "map_exclusions": {
+          "verification-rejected": 8
+        },
+        "geometric_rejections": 7,
+        "unavailable_checks": 1,
+        "scenario": "synthetic_drift",
+        "repeat": 0,
+        "bad_integrated": 18,
+        "bad_total": 25,
+        "good_integrated": 5,
+        "good_total": 6,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "rule",
+        "frames": 31,
+        "optional_limit_ms": 2010.4206603687085,
+        "optional_spent_ms": 1237.647050031228,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 31,
+          "check": 0
+        },
+        "denied": {
+          "depth": 0,
+          "check": 0
+        },
+        "processing_total_ms": 1680.8111969439778,
+        "mean_valid_fraction": 0.4691990642118076,
+        "map_exclusions": {
+          "capacity-reset": 1
+        },
+        "geometric_rejections": 0,
+        "unavailable_checks": 0,
+        "scenario": "synthetic_drift",
+        "repeat": 0,
+        "bad_integrated": 24,
+        "bad_total": 25,
+        "good_integrated": 6,
+        "good_total": 6,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "always",
+        "frames": 31,
+        "optional_limit_ms": 2010.4206603687085,
+        "optional_spent_ms": 84.97382300265599,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 1,
+          "check": 30
+        },
+        "denied": {
+          "depth": 0,
+          "check": 0
+        },
+        "processing_total_ms": 450.6380529201124,
+        "mean_valid_fraction": 0.4064090079123554,
+        "map_exclusions": {
+          "verification-rejected": 30
+        },
+        "geometric_rejections": 2,
+        "unavailable_checks": 28,
+        "scenario": "synthetic_drift",
+        "repeat": 0,
+        "bad_integrated": 0,
+        "bad_total": 25,
+        "good_integrated": 1,
+        "good_total": 6,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "none",
+        "frames": 31,
+        "optional_limit_ms": 2010.4206603687085,
+        "optional_spent_ms": 1930.7778310321737,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 22,
+          "check": 0
+        },
+        "denied": {
+          "depth": 9,
+          "check": 0
+        },
+        "processing_total_ms": 2775.1199320046,
+        "mean_valid_fraction": 0.43892460438222763,
+        "map_exclusions": {
+          "capacity-reset": 1
+        },
+        "geometric_rejections": 0,
+        "unavailable_checks": 0,
+        "scenario": "synthetic_drift",
+        "repeat": 0,
+        "bad_integrated": 24,
+        "bad_total": 25,
+        "good_integrated": 6,
+        "good_total": 6,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "fixed",
+        "frames": 31,
+        "optional_limit_ms": 2010.4206603687085,
+        "optional_spent_ms": 1107.4003979883855,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 23,
+          "check": 8
+        },
+        "denied": {
+          "depth": 0,
+          "check": 0
+        },
+        "processing_total_ms": 1614.671992007061,
+        "mean_valid_fraction": 0.4512250836883749,
+        "map_exclusions": {
+          "verification-rejected": 8,
+          "capacity-reset": 1
+        },
+        "geometric_rejections": 7,
+        "unavailable_checks": 1,
+        "scenario": "synthetic_drift",
+        "repeat": 0,
+        "bad_integrated": 17,
+        "bad_total": 25,
+        "good_integrated": 5,
+        "good_total": 6,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "fixed",
+        "frames": 31,
+        "optional_limit_ms": 670.1402201229029,
+        "optional_spent_ms": 615.4894770443207,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 16,
+          "check": 8
+        },
+        "denied": {
+          "depth": 7,
+          "check": 0
+        },
+        "processing_total_ms": 959.4061949901516,
+        "mean_valid_fraction": 0.43016471393791844,
+        "map_exclusions": {
+          "verification-rejected": 8,
+          "capacity-reset": 1
+        },
+        "geometric_rejections": 7,
+        "unavailable_checks": 1,
+        "scenario": "synthetic_drift",
+        "repeat": 1,
+        "bad_integrated": 17,
+        "bad_total": 25,
+        "good_integrated": 5,
+        "good_total": 6,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "rule",
+        "frames": 31,
+        "optional_limit_ms": 670.1402201229029,
+        "optional_spent_ms": 614.9486570502631,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 18,
+          "check": 0
+        },
+        "denied": {
+          "depth": 13,
+          "check": 0
+        },
+        "processing_total_ms": 949.146754006506,
+        "mean_valid_fraction": 0.42904005629945224,
+        "map_exclusions": {},
+        "geometric_rejections": 0,
+        "unavailable_checks": 0,
+        "scenario": "synthetic_drift",
+        "repeat": 1,
+        "bad_integrated": 25,
+        "bad_total": 25,
+        "good_integrated": 6,
+        "good_total": 6,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "always",
+        "frames": 31,
+        "optional_limit_ms": 670.1402201229029,
+        "optional_spent_ms": 53.500000038184226,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 1,
+          "check": 30
+        },
+        "denied": {
+          "depth": 0,
+          "check": 0
+        },
+        "processing_total_ms": 339.93144003034104,
+        "mean_valid_fraction": 0.4064090079123554,
+        "map_exclusions": {
+          "verification-rejected": 30
+        },
+        "geometric_rejections": 2,
+        "unavailable_checks": 28,
+        "scenario": "synthetic_drift",
+        "repeat": 1,
+        "bad_integrated": 0,
+        "bad_total": 25,
+        "good_integrated": 1,
+        "good_total": 6,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "none",
+        "frames": 31,
+        "optional_limit_ms": 670.1402201229029,
+        "optional_spent_ms": 602.7228500606725,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 18,
+          "check": 0
+        },
+        "denied": {
+          "depth": 13,
+          "check": 0
+        },
+        "processing_total_ms": 925.0187830184586,
+        "mean_valid_fraction": 0.42904005629945224,
+        "map_exclusions": {},
+        "geometric_rejections": 0,
+        "unavailable_checks": 0,
+        "scenario": "synthetic_drift",
+        "repeat": 1,
+        "bad_integrated": 25,
+        "bad_total": 25,
+        "good_integrated": 6,
+        "good_total": 6,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "fixed",
+        "frames": 31,
+        "optional_limit_ms": 2010.4206603687085,
+        "optional_spent_ms": 1025.3740129846847,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 23,
+          "check": 8
+        },
+        "denied": {
+          "depth": 0,
+          "check": 0
+        },
+        "processing_total_ms": 1514.870840983349,
+        "mean_valid_fraction": 0.4512250836883749,
+        "map_exclusions": {
+          "verification-rejected": 8,
+          "capacity-reset": 1
+        },
+        "geometric_rejections": 7,
+        "unavailable_checks": 1,
+        "scenario": "synthetic_drift",
+        "repeat": 1,
+        "bad_integrated": 17,
+        "bad_total": 25,
+        "good_integrated": 5,
+        "good_total": 6,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "rule",
+        "frames": 31,
+        "optional_limit_ms": 2010.4206603687085,
+        "optional_spent_ms": 1793.70908299461,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 31,
+          "check": 0
+        },
+        "denied": {
+          "depth": 0,
+          "check": 0
+        },
+        "processing_total_ms": 2422.124049931881,
+        "mean_valid_fraction": 0.4691990642118076,
+        "map_exclusions": {
+          "capacity-reset": 1
+        },
+        "geometric_rejections": 0,
+        "unavailable_checks": 0,
+        "scenario": "synthetic_drift",
+        "repeat": 1,
+        "bad_integrated": 24,
+        "bad_total": 25,
+        "good_integrated": 6,
+        "good_total": 6,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "always",
+        "frames": 31,
+        "optional_limit_ms": 2010.4206603687085,
+        "optional_spent_ms": 93.74059697438497,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 1,
+          "check": 30
+        },
+        "denied": {
+          "depth": 0,
+          "check": 0
+        },
+        "processing_total_ms": 749.139794963412,
+        "mean_valid_fraction": 0.4064090079123554,
+        "map_exclusions": {
+          "verification-rejected": 30
+        },
+        "geometric_rejections": 2,
+        "unavailable_checks": 28,
+        "scenario": "synthetic_drift",
+        "repeat": 1,
+        "bad_integrated": 0,
+        "bad_total": 25,
+        "good_integrated": 1,
+        "good_total": 6,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "none",
+        "frames": 31,
+        "optional_limit_ms": 2010.4206603687085,
+        "optional_spent_ms": 1928.4671540517593,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 30,
+          "check": 0
+        },
+        "denied": {
+          "depth": 1,
+          "check": 0
+        },
+        "processing_total_ms": 2608.2452310220106,
+        "mean_valid_fraction": 0.4647489348752282,
+        "map_exclusions": {
+          "capacity-reset": 1
+        },
+        "geometric_rejections": 0,
+        "unavailable_checks": 0,
+        "scenario": "synthetic_drift",
+        "repeat": 1,
+        "bad_integrated": 24,
+        "bad_total": 25,
+        "good_integrated": 6,
+        "good_total": 6,
+        "labels_used_by_algorithm": false
+      }
+    ]
+  },
+  "frozen_price_after": {
+    "status": "PASS_EXPERIMENT_EXECUTED",
+    "protocol": {
+      "pricing_pairs": 8,
+      "test_pairs": 31,
+      "base_size": [
+        212,
+        200
+      ],
+      "extra_depth_size": [
+        424,
+        400
+      ],
+      "base_extra_disparities": [
+        32,
+        32
+      ],
+      "cost_estimate": "First8 clean pairs only; p95 times1.5; no outcome tuning",
+      "budget_fractions": [
+        0.25
+      ],
+      "optional_limit_ms": [
+        670.1402201229029
+      ],
+      "policy_settings": {
+        "fixed_period": 4,
+        "fixed_phase": 2,
+        "rule_motion_m": 0.08,
+        "confidence_max": 1,
+        "residual_threshold_px": 2.0
+      },
+      "map_settings": {
+        "resolution_m": 0.12,
+        "max_points": 512,
+        "max_nodes": 20000
+      },
+      "repeats": 1,
+      "pose_label_m": 0.1,
+      "frozen_pricing_evidence_sha256": "2de3610fdc9ff83f52d8cb6495edca70a0995f47483968798396282eb071a8fc",
+      "gt_alignment": "First-clean-pose SE3 fixed once before perturbation; no scale/refit",
+      "faults": "Host-only synthetic .18m jumps at original indices10/19/28/37; drift .02m per test index",
+      "setup_including_decode_gt_pricing_s": 0.42732577199990374,
+      "record_manifest_sha256": "943009cf958830697e8a7d033c705aef098aebd8d1e4174201a084fc9453639e",
+      "groundtruth_sha256": "6c2211646a700b5b1899be1e21fee8bf85ae52700835d0f9d32854f5dea76a1e",
+      "limits": {
+        "seconds": 120,
+        "memory_bytes": 1073741824,
+        "new_disk_bytes": 536870912
+      }
+    },
+    "cost_samples_ms": {
+      "depth": [
+        47.82776298816316,
+        41.31168399180751,
+        43.493010991369374,
+        49.16715799481608,
+        49.691984997480176,
+        60.1355050021084,
+        53.0239779909607,
+        47.364426995045505
+      ],
+      "check": [
+        3.062691990635358,
+        4.274935010471381,
+        2.6128459867322817,
+        2.8264850116102025,
+        3.285960992798209,
+        2.6625249884091318,
+        3.120673994999379
+      ]
+    },
+    "estimated_action_ms": {
+      "depth": 86.46970582231005,
+      "check": 5.967364207754143
+    },
+    "runtime_s": 10.825303743999939,
+    "max_rss_kib": 109108,
+    "backend": "opencv-SGBM/LK-cpu, native/NumPy-depth-cpu, OctoMap-cpu",
+    "scope": "Common optional admission ceilings; measured spending/overruns; not equal whole-pipeline latency",
+    "source_sha256": {
+      "experiments/openloris_compute_budget.py": "c4f92192a93eb0e945a502077022ad3eeda84d957e2dafd6cbb50ef812b41597",
+      "src/t265_reborn/verification.py": "d7088170327a3c28260e3196230d6109aca8dce1db26ab6a950473b96396aacf",
+      "src/t265_reborn/depth.py": "bfb68b1c6f8a29d17121e78f25e90b5d561bc9ce4cac18e3eddd9c9fd1815c26",
+      "src/t265_reborn/mapping.py": "152a6540c962b8f7984170fe0a1d51ab9cfe3be7a63ef147caebaf5fc74c33fa"
+    },
+    "evidence_sha256": "11748afc73b7432b126578814fdec48661ecb2fc0b81dfd28ae9a4f4b59715de",
+    "evidence_path": "private/openloris-geometric/reference-recovery-audit-1/results.json",
+    "results": [
+      {
+        "policy": "base",
+        "frames": 31,
+        "optional_limit_ms": 0.0,
+        "optional_spent_ms": 0.0,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 0,
+          "check": 0
+        },
+        "denied": {
+          "depth": 0,
+          "check": 0
+        },
+        "reference_reseeds": 0,
+        "processing_total_ms": 298.85535700009314,
+        "mean_valid_fraction": 0.4045336275106513,
+        "map_exclusions": {},
+        "geometric_rejections": 0,
+        "unavailable_checks": 0,
+        "scenario": "clean",
+        "repeat": 0,
+        "bad_integrated": 0,
+        "bad_total": 0,
+        "good_integrated": 31,
+        "good_total": 31,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "none",
+        "frames": 31,
+        "optional_limit_ms": 670.1402201229029,
+        "optional_spent_ms": 585.3061150003214,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 17,
+          "check": 0
+        },
+        "denied": {
+          "depth": 14,
+          "check": 0
+        },
+        "reference_reseeds": 0,
+        "processing_total_ms": 943.3115009996982,
+        "mean_valid_fraction": 0.42615432897139377,
+        "map_exclusions": {},
+        "geometric_rejections": 0,
+        "unavailable_checks": 0,
+        "scenario": "clean",
+        "repeat": 0,
+        "bad_integrated": 0,
+        "bad_total": 0,
+        "good_integrated": 31,
+        "good_total": 31,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "fixed",
+        "frames": 31,
+        "optional_limit_ms": 670.1402201229029,
+        "optional_spent_ms": 607.27510300012,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 17,
+          "check": 8
+        },
+        "denied": {
+          "depth": 6,
+          "check": 0
+        },
+        "reference_reseeds": 0,
+        "processing_total_ms": 934.8551410007531,
+        "mean_valid_fraction": 0.4328693700547778,
+        "map_exclusions": {
+          "verification-rejected": 8,
+          "capacity-reset": 1
+        },
+        "geometric_rejections": 7,
+        "unavailable_checks": 1,
+        "scenario": "clean",
+        "repeat": 0,
+        "bad_integrated": 0,
+        "bad_total": 0,
+        "good_integrated": 22,
+        "good_total": 31,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "rule",
+        "frames": 31,
+        "optional_limit_ms": 670.1402201229029,
+        "optional_spent_ms": 609.4571820005967,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 18,
+          "check": 0
+        },
+        "denied": {
+          "depth": 13,
+          "check": 0
+        },
+        "reference_reseeds": 0,
+        "processing_total_ms": 924.9710759995651,
+        "mean_valid_fraction": 0.42904005629945224,
+        "map_exclusions": {},
+        "geometric_rejections": 0,
+        "unavailable_checks": 0,
+        "scenario": "clean",
+        "repeat": 0,
+        "bad_integrated": 0,
+        "bad_total": 0,
+        "good_integrated": 31,
+        "good_total": 31,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "always",
+        "frames": 31,
+        "optional_limit_ms": 670.1402201229029,
+        "optional_spent_ms": 95.18193199983216,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 1,
+          "check": 30
+        },
+        "denied": {
+          "depth": 0,
+          "check": 0
+        },
+        "reference_reseeds": 3,
+        "processing_total_ms": 348.7445790010497,
+        "mean_valid_fraction": 0.4064090079123554,
+        "map_exclusions": {
+          "verification-rejected": 29
+        },
+        "geometric_rejections": 8,
+        "unavailable_checks": 21,
+        "scenario": "clean",
+        "repeat": 0,
+        "bad_integrated": 0,
+        "bad_total": 0,
+        "good_integrated": 2,
+        "good_total": 31,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "base",
+        "frames": 31,
+        "optional_limit_ms": 0.0,
+        "optional_spent_ms": 0.0,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 0,
+          "check": 0
+        },
+        "denied": {
+          "depth": 0,
+          "check": 0
+        },
+        "reference_reseeds": 0,
+        "processing_total_ms": 270.2055809995727,
+        "mean_valid_fraction": 0.4045336275106513,
+        "map_exclusions": {},
+        "geometric_rejections": 0,
+        "unavailable_checks": 0,
+        "scenario": "synthetic_jumps",
+        "repeat": 0,
+        "bad_integrated": 4,
+        "bad_total": 4,
+        "good_integrated": 27,
+        "good_total": 27,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "always",
+        "frames": 31,
+        "optional_limit_ms": 670.1402201229029,
+        "optional_spent_ms": 88.3226770008605,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 1,
+          "check": 30
+        },
+        "denied": {
+          "depth": 0,
+          "check": 0
+        },
+        "reference_reseeds": 3,
+        "processing_total_ms": 333.2788269997309,
+        "mean_valid_fraction": 0.4064090079123554,
+        "map_exclusions": {
+          "verification-rejected": 29
+        },
+        "geometric_rejections": 8,
+        "unavailable_checks": 21,
+        "scenario": "synthetic_jumps",
+        "repeat": 0,
+        "bad_integrated": 0,
+        "bad_total": 4,
+        "good_integrated": 2,
+        "good_total": 27,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "none",
+        "frames": 31,
+        "optional_limit_ms": 670.1402201229029,
+        "optional_spent_ms": 605.6942710001749,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 19,
+          "check": 0
+        },
+        "denied": {
+          "depth": 12,
+          "check": 0
+        },
+        "reference_reseeds": 0,
+        "processing_total_ms": 925.6132189996151,
+        "mean_valid_fraction": 0.4321098980523433,
+        "map_exclusions": {
+          "capacity-reset": 1
+        },
+        "geometric_rejections": 0,
+        "unavailable_checks": 0,
+        "scenario": "synthetic_jumps",
+        "repeat": 0,
+        "bad_integrated": 3,
+        "bad_total": 4,
+        "good_integrated": 27,
+        "good_total": 27,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "fixed",
+        "frames": 31,
+        "optional_limit_ms": 670.1402201229029,
+        "optional_spent_ms": 596.0515769988888,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 18,
+          "check": 8
+        },
+        "denied": {
+          "depth": 5,
+          "check": 0
+        },
+        "reference_reseeds": 0,
+        "processing_total_ms": 912.8832670005522,
+        "mean_valid_fraction": 0.43671827449786976,
+        "map_exclusions": {
+          "verification-rejected": 8,
+          "capacity-reset": 1
+        },
+        "geometric_rejections": 7,
+        "unavailable_checks": 1,
+        "scenario": "synthetic_jumps",
+        "repeat": 0,
+        "bad_integrated": 3,
+        "bad_total": 4,
+        "good_integrated": 19,
+        "good_total": 27,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "rule",
+        "frames": 31,
+        "optional_limit_ms": 670.1402201229029,
+        "optional_spent_ms": 606.9375889992443,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 18,
+          "check": 11
+        },
+        "denied": {
+          "depth": 2,
+          "check": 0
+        },
+        "reference_reseeds": 1,
+        "processing_total_ms": 914.6881399999529,
+        "mean_valid_fraction": 0.44241631162507605,
+        "map_exclusions": {
+          "verification-rejected": 11,
+          "capacity-reset": 1
+        },
+        "geometric_rejections": 4,
+        "unavailable_checks": 7,
+        "scenario": "synthetic_jumps",
+        "repeat": 0,
+        "bad_integrated": 0,
+        "bad_total": 4,
+        "good_integrated": 19,
+        "good_total": 27,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "base",
+        "frames": 31,
+        "optional_limit_ms": 0.0,
+        "optional_spent_ms": 0.0,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 0,
+          "check": 0
+        },
+        "denied": {
+          "depth": 0,
+          "check": 0
+        },
+        "reference_reseeds": 0,
+        "processing_total_ms": 276.2536769992039,
+        "mean_valid_fraction": 0.4045336275106513,
+        "map_exclusions": {},
+        "geometric_rejections": 0,
+        "unavailable_checks": 0,
+        "scenario": "synthetic_drift",
+        "repeat": 0,
+        "bad_integrated": 25,
+        "bad_total": 25,
+        "good_integrated": 6,
+        "good_total": 6,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "rule",
+        "frames": 31,
+        "optional_limit_ms": 670.1402201229029,
+        "optional_spent_ms": 611.1459100000047,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 19,
+          "check": 0
+        },
+        "denied": {
+          "depth": 12,
+          "check": 0
+        },
+        "reference_reseeds": 0,
+        "processing_total_ms": 922.4604529999851,
+        "mean_valid_fraction": 0.4321098980523433,
+        "map_exclusions": {
+          "capacity-reset": 1
+        },
+        "geometric_rejections": 0,
+        "unavailable_checks": 0,
+        "scenario": "synthetic_drift",
+        "repeat": 0,
+        "bad_integrated": 24,
+        "bad_total": 25,
+        "good_integrated": 6,
+        "good_total": 6,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "always",
+        "frames": 31,
+        "optional_limit_ms": 670.1402201229029,
+        "optional_spent_ms": 91.46907299941631,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 1,
+          "check": 30
+        },
+        "denied": {
+          "depth": 0,
+          "check": 0
+        },
+        "reference_reseeds": 3,
+        "processing_total_ms": 340.09286399964367,
+        "mean_valid_fraction": 0.4064090079123554,
+        "map_exclusions": {
+          "verification-rejected": 30
+        },
+        "geometric_rejections": 9,
+        "unavailable_checks": 21,
+        "scenario": "synthetic_drift",
+        "repeat": 0,
+        "bad_integrated": 0,
+        "bad_total": 25,
+        "good_integrated": 1,
+        "good_total": 6,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "none",
+        "frames": 31,
+        "optional_limit_ms": 670.1402201229029,
+        "optional_spent_ms": 609.0705569995407,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 19,
+          "check": 0
+        },
+        "denied": {
+          "depth": 12,
+          "check": 0
+        },
+        "reference_reseeds": 0,
+        "processing_total_ms": 925.1188440009628,
+        "mean_valid_fraction": 0.4321098980523433,
+        "map_exclusions": {
+          "capacity-reset": 1
+        },
+        "geometric_rejections": 0,
+        "unavailable_checks": 0,
+        "scenario": "synthetic_drift",
+        "repeat": 0,
+        "bad_integrated": 24,
+        "bad_total": 25,
+        "good_integrated": 6,
+        "good_total": 6,
+        "labels_used_by_algorithm": false
+      },
+      {
+        "policy": "fixed",
+        "frames": 31,
+        "optional_limit_ms": 670.1402201229029,
+        "optional_spent_ms": 601.6057399990586,
+        "optional_overrun_ms": 0.0,
+        "overrun_actions": 0,
+        "executed": {
+          "depth": 17,
+          "check": 8
+        },
+        "denied": {
+          "depth": 6,
+          "check": 0
+        },
+        "reference_reseeds": 0,
+        "processing_total_ms": 919.8188910002045,
+        "mean_valid_fraction": 0.4328693700547778,
+        "map_exclusions": {
+          "verification-rejected": 8,
+          "capacity-reset": 1
+        },
+        "geometric_rejections": 7,
+        "unavailable_checks": 1,
+        "scenario": "synthetic_drift",
+        "repeat": 0,
+        "bad_integrated": 17,
+        "bad_total": 25,
+        "good_integrated": 5,
+        "good_total": 6,
+        "labels_used_by_algorithm": false
+      }
+    ]
+  },
+  "clean_diagnostics": [
+    {
+      "pattern_sha256": "64c9cbabe051b054cd72c7d175c6ada23716906ae84435cbce1186354129f20f",
+      "rejections": 2,
+      "unavailable": 27,
+      "exclusions": {
+        "verification-rejected": 29
+      }
+    },
+    {
+      "pattern_sha256": "64c9cbabe051b054cd72c7d175c6ada23716906ae84435cbce1186354129f20f",
+      "rejections": 2,
+      "unavailable": 27,
+      "exclusions": {
+        "verification-rejected": 29
+      }
+    },
+    {
+      "pattern_sha256": "64c9cbabe051b054cd72c7d175c6ada23716906ae84435cbce1186354129f20f",
+      "rejections": 2,
+      "unavailable": 27,
+      "exclusions": {
+        "verification-rejected": 29
+      }
+    }
+  ],
+  "reseeded_rows_all_excluded": true,
+  "reseeded_row_count": 10,
+  "regressions": {
+    "wsl_tests": 66,
+    "wsl_skipped": 0,
+    "nano_cpu_tests": 30,
+    "nano_skipped": 0,
+    "nano_synthetic_cpp_cycles": 3,
+    "nano_python_samples_per_stream": 12,
+    "nano_execution_exit": 0,
+    "nano_evidence": "private/nano-final/20261003T025448Z/result.json",
+    "nano_source_sha256": {
+      "src/t265_reborn/recording.py": "e24b3dac84d5f46d1d07dcc6a597e2afe7057cfe4013e954706bbea21f7bffff",
+      "src/t265_reborn/ros.py": "2ce17e71cfe8451bc8968a3eecdc1c238ddf7d394ffa1f026f6050a45a75902a",
+      "src/t265_reborn/mapping.py": "152a6540c962b8f7984170fe0a1d51ab9cfe3be7a63ef147caebaf5fc74c33fa",
+      "src/t265_reborn/depth.py": "bfb68b1c6f8a29d17121e78f25e90b5d561bc9ce4cac18e3eddd9c9fd1815c26",
+      "src/t265_reborn/__init__.py": "972b5da035a23cae0738962b9d17222cc083f30debe7f60a86a5db10a6748226",
+      "src/t265_reborn/verification.py": "d7088170327a3c28260e3196230d6109aca8dce1db26ab6a950473b96396aacf",
+      "src/t265_reborn/viewer.py": "e102aaf01f269daea12d7c130f1a9a5f974cea273d94f8f8925e945b294815e6",
+      "src/t265_reborn/cuda_depth.py": "f7d0288489233fd81cb76788ec82205dbd947ed048ce046a8347e89730fcb082",
+      "src/t265_reborn/sources.py": "0f0bec7c312362164386520d2e447290ea73df953fff3905d1a0420cbfe9439a",
+      "src/t265_reborn/sdk.py": "7cb0ecb4300568771b7736b0782186e11eb9d92fc2ac32b84607453ddc4be445",
+      "src/t265_reborn/geometry.py": "ff055cc0e7fcf2924736bccf047ac9643b9bf464b94136d749a22b312c72fd70",
+      "src/t265_reborn/pipeline.py": "83868437771b543d9486ad1ea3397b08079f3784d85279b359452b386a93a009",
+      "src/t265_reborn/model.py": "1d9493ec5c3ffe1f74f2d54aaca0957472418dad5976b91211c0397f5001bc21",
+      "src/t265_reborn/wheel.py": "f041cfd0c1554b4f172edb078cb1c88601a6f991f018ebf9a516ffc674add652",
+      "tests/test_pipeline.py": "30d0351c1ded48351b819a2da53ca79a731a03784bc2bca12395388e9237f4a5",
+      "tests/test_compute_budget.py": "bc55e2f6ff967392b88b936e23ab5d1aef41ad492628116de73b4caaadd7df2b",
+      "tests/check_sdk_python.py": "71dd5348fc170951db6d5b2707ee0f55f46f13b11dac67b8120ce0c95f774257"
+    }
+  },
+  "interpretation": {
+    "H1": "Limited to injected abrupt faults; UNAVAILABLE is not detection",
+    "H2": "No matched complete-resource or accuracy benefit established",
+    "H3": "Coarse always-check suppresses useful observations; drift not solved",
+    "H4_RL": "Not justified; not started"
+  },
+  "limits": [
+    "Synthetic host pose faults, not natural firmware failures",
+    "Single short within-sequence window, not scene-disjoint validation",
+    "First-clean-pose SE3 position labels, not independent depth/map truth or pure geometric false-positive labels",
+    "Changing measured work counts/costs prevents before-after speedup claims",
+    "Optional action and selector costs exclude base depth/resize/map/export/reference-update; processing_total_ms runs through mapping before reference update",
+    "Native work cannot be preempted; common optional ceilings are not equal complete latency",
+    "UNAVAILABLE and capacity resets are not error detections",
+    "Reference seeds may have erroneous poses; relative checks cannot prove absolute localization",
+    "No new Nano timing/camera/wheel trial in this audit"
+  ],
+  "attribution": {
+    "dataset": "OpenLORIS-Scene, Office1-1",
+    "authors": "Xuesong Shi et al.",
+    "official": "https://lifelong-robotic-vision.github.io/dataset/scene.html",
+    "revision": "cbc03108723d08322b23d0338680bffa9404cce9",
+    "data_license": "CC-BY-ND-4.0",
+    "publication_scope": "Code and numerical aggregates only; source/derived images, trajectories/calibration remain private"
+  }
+}

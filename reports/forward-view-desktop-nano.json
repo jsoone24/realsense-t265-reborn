@@ -1,0 +1,94 @@
+{
+  "status": "PASS_IDENTICAL_INPUT_CPU_PROCESSING",
+  "proof": {
+    "selection_sha256": true,
+    "calibration_hash": true,
+    "source_sha256": true,
+    "capture": true
+  },
+  "profiles": {
+    "212x200": {
+      "array_hashes_and_valid_fraction_match": true,
+      "repeats_deterministic": true,
+      "valid_fraction": 0.6898356426886793,
+      "wsl_processing_with_resize_median_ms": [
+        7.673919499211479,
+        7.585354998809635,
+        7.668573498449405
+      ],
+      "nano_processing_with_resize_median_ms": [
+        53.68575900502037,
+        53.67456152453087,
+        53.563855501124635
+      ],
+      "nano_elapsed_s": 35.268522160011344,
+      "depth_sha256": "77a045cfd7ba8c5705b0d4c7c87e71af75facf505f4fd4e4008c48484d14bc53",
+      "valid_sha256": "a37a810b4c9202e6a7197d34d30786d43c90dc9639bf79ab78db0f7bf86b8202"
+    },
+    "424x400": {
+      "array_hashes_and_valid_fraction_match": true,
+      "repeats_deterministic": true,
+      "valid_fraction": 0.7630549823113207,
+      "wsl_processing_with_resize_median_ms": [
+        30.84140850114636,
+        30.895683499693405,
+        31.188689998089103
+      ],
+      "nano_processing_with_resize_median_ms": [
+        229.27800651814323,
+        228.926201001741,
+        228.64463152654935
+      ],
+      "nano_elapsed_s": 35.268522160011344,
+      "depth_sha256": "752a9da05d6b1f63ef3e60eaaa25d24ac4902127e43fb21cd576844051cc5a2a",
+      "valid_sha256": "ca1a511ca3e6168fd40f42bbc1853061295fa6a0baffd98120d39f60c5a4b014"
+    }
+  },
+  "nano_runtime": "actual original Nano with existing isolated Noble userspace",
+  "source_span_s": 33.4652915,
+  "samples": 32,
+  "camera_or_firmware_used": false,
+  "source_media_transferred": false,
+  "new_download_bytes": 0,
+  "scope": "CPU consistency/performance only, not wheel fusion or absolute depth/map accuracy",
+  "input_sha256": {
+    "wsl": "bfe9d92ac8f2cdc22c9282bdd8299b08cb2545e784fedfe5192f425249f503ca",
+    "nano": "b87583a005488e4318a8044e1553367dceb577872ebfc169e705d61bf025e8c9"
+  },
+  "date_utc": "2026-10-03",
+  "fixed_protocol": {
+    "profiles": [
+      [
+        212,
+        200
+      ],
+      [
+        424,
+        400
+      ]
+    ],
+    "repeats": 3,
+    "disparities": 32,
+    "block_size": 5,
+    "max_depth_m": 8,
+    "lr_check": true,
+    "vertical_fov_degrees": 90,
+    "remote_time_limit_s": 120,
+    "memory_limit_bytes": 1073741824
+  },
+  "own_ssh_closed": true,
+  "new_nano_peak_rss": "NOT_MEASURED; 1GiB address-space cap applied",
+  "wsl_unit_tests": {
+    "count": 80,
+    "skips": 0,
+    "elapsed_s": 0.919,
+    "status": "PASS"
+  },
+  "source_sha256": {
+    "experiments/openloris_depth_reference.py": "6bca294d9c7366a2acd92a7f1c0dfef9cd4fb84b8467c4e4a883f6a91a661a63",
+    "experiments/openloris_raw_depth_replay.py": "a4b4150cc5786c8cdd0f5a140245b8a5f48835bdb6dbb46a536e749058dc8cc8",
+    "src/t265_reborn/depth.py": "02f301b37854b8a44accda3e77ef94cb0ac4cadb6e9af0a700229bb0679d199b",
+    "src/t265_reborn/geometry.py": "3b5c097652a0d44b7cfc00e4c61d83f05c5d8467742da7193ea44c9fe8e6a81e",
+    "src/t265_reborn/sources.py": "0f0bec7c312362164386520d2e447290ea73df953fff3905d1a0420cbfe9439a"
+  }
+}

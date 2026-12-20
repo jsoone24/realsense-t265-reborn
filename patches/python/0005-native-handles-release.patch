@@ -1,0 +1,40 @@
+T265 Reborn modification to librealsense v2.50.0 (2026-10-03): native handles release.
+See patches/README.md for original notices and scope.
+
+--- a/wrappers/python/pyrs_device.cpp
++++ b/wrappers/python/pyrs_device.cpp
+@@ -26,6 +26,9 @@
+              "like versions of various internal components", "info"_a)
+         .def("hardware_reset", &rs2::device::hardware_reset, "Send hardware reset request to the device")
+         .def(py::init<>())
++        .def("release_native", [](rs2::device& self) { self = rs2::device(); },
++             "Release this owned wrapper with the GIL released. Stop/close streams first; other wrappers remain valid.",
++             py::call_guard<py::gil_scoped_release>())
+         .def("__nonzero__", &rs2::device::operator bool) // Called to implement truth value testing in Python 2
+         .def("__bool__", &rs2::device::operator bool) // Called to implement truth value testing in Python 3
+         .def(BIND_DOWNCAST(device, debug_protocol))
+--- a/wrappers/python/pyrs_sensor.cpp
++++ b/wrappers/python/pyrs_sensor.cpp
+@@ -77,6 +77,9 @@
+         .def(py::init<>())
+         .def("__nonzero__", &rs2::sensor::operator bool) // Called to implement truth value testing in Python 2
+         .def("__bool__", &rs2::sensor::operator bool)    // Called to implement truth value testing in Python 3
++        .def("release_native", [](rs2::sensor& self) { self = rs2::sensor(); },
++             "Release this owned wrapper with the GIL released. Stop/close streams first; other wrappers remain valid.",
++             py::call_guard<py::gil_scoped_release>())
+         .def(BIND_DOWNCAST(sensor, roi_sensor))
+         .def(BIND_DOWNCAST(sensor, depth_sensor))
+         .def(BIND_DOWNCAST(sensor, color_sensor))
+--- a/wrappers/python/pyrs_context.cpp
++++ b/wrappers/python/pyrs_context.cpp
+@@ -18,6 +18,10 @@
+ 
+     py::class_<rs2::context> context(m, "context", "Librealsense context class. Includes realsense API version.");
+     context.def(py::init<>())
++        .def("release_native", [](rs2::context& self) {
++            self = rs2::context(std::shared_ptr<rs2_context>());
++        }, "Release this context wrapper with the GIL released after closing its streams.",
++           py::call_guard<py::gil_scoped_release>())
+         .def("query_devices", (rs2::device_list(rs2::context::*)() const) &rs2::context::query_devices, "Create a static"
+              " snapshot of all connected devices at the time of the call.")
+         .def( "query_devices", ( rs2::device_list( rs2::context::* )(int) const ) & rs2::context::query_devices, "Create a static"

@@ -1,0 +1,29 @@
+T265 Reborn modification to librealsense v2.50.0 (2026-10-02): playback reopen deduplicate.
+See patches/README.md for original notices and scope.
+
+--- a/src/media/ros/ros_reader.cpp
++++ b/src/media/ros/ros_reader.cpp
+@@ -195,10 +195,21 @@
+             }
+         }
+ 
+-        //add already existing streams
++        // A seek after EOF restores cached topics before open() runs again.
++        // Keep each connection in only one query, otherwise every reopen
++        // duplicates its frames (rosbag::View does not reduce query overlap).
+         for (auto topic : currently_streaming)
+         {
+-            m_samples_view->addQuery(m_file, rosbag::TopicQuery(topic), start_time);
++            rosbag::ConnectionInfo connection;
++            connection.topic = topic;
++            const bool added = std::any_of(stream_ids.begin(), stream_ids.end(),
++                [&](const device_serializer::stream_identifier& stream_id) {
++                    return m_version == legacy_file_format::file_version()
++                        ? legacy_file_format::StreamQuery(stream_id)(&connection)
++                        : StreamQuery(stream_id)(&connection);
++                });
++            if (!added)
++                m_samples_view->addQuery(m_file, rosbag::TopicQuery(topic), start_time);
+         }
+         m_samples_itrator = m_samples_view->begin();
+         m_enabled_streams_topics = get_topics(m_samples_view);

@@ -1,0 +1,79 @@
+T265 Reborn modification to librealsense v2.50.0 (2026-10-03): notification release.
+See patches/README.md for original notices and scope.
+
+--- a/wrappers/python/pyrs_sensor.cpp
++++ b/wrappers/python/pyrs_sensor.cpp
+@@ -47,7 +47,15 @@
+              "like versions of various internal components.", "info"_a)
+         .def("set_notifications_callback", [](const rs2::sensor& self, std::function<void(rs2::notification)> callback) {
+             self.set_notifications_callback(callback);
+-        }, "Register Notifications callback", "callback"_a)
++        }, "Register Notifications callback", "callback"_a, py::call_guard<py::gil_scoped_release>())
++        .def("clear_notifications_callback", [](const rs2::sensor& self) {
++            // Replacing a callback stops/joins the dispatcher. A queued Python
++            // callback needs the GIL; allow it to finish before dropping it.
++            // The replacement itself must be native so future notifications
++            // cannot acquire Python's GIL during reset or object destruction.
++            self.set_notifications_callback([](rs2::notification) {});
++        }, "Release the Python notification callback before reset/teardown.",
++             py::call_guard<py::gil_scoped_release>())
+         .def("open", (void (rs2::sensor::*)(const std::vector<rs2::stream_profile>&) const) &rs2::sensor::open,
+              "Open sensor for exclusive access, by committing to a composite configuration, specifying one or "
+              "more stream profiles.", "profiles"_a)
+--- a/wrappers/python/pyrs_internal.cpp
++++ b/wrappers/python/pyrs_internal.cpp
+@@ -4,6 +4,22 @@
+ #include "python.hpp"
+ #include <librealsense2/hpp/rs_internal.hpp>
+ #include <cstring>
++
++// Python setters must own notification text. Binding const char* directly
++// leaves pointers into a temporary pybind11 string caster after the setter.
++struct py_software_notification
++{
++    rs2_notification_category category{};
++    int type{};
++    rs2_log_severity severity{};
++    std::string description;
++    std::string serialized_data;
++
++    rs2_software_notification native() const
++    {
++        return { category, type, severity, description.c_str(), serialized_data.c_str() };
++    }
++};
+ 
+ void init_internal(py::module &m) {
+     /** rs_internal.h **/
+@@ -162,14 +178,14 @@
+         .def_property("profile", [](const rs2_software_pose_frame& self) { return rs2::stream_profile(self.profile).as<rs2::pose_stream_profile>(); },
+                       [](rs2_software_pose_frame& self, rs2::pose_stream_profile profile) { self.profile = profile.get(); });
+ 
+-    py::class_<rs2_software_notification> software_notification(m, "software_notification", "All the parameters "
++    py::class_<py_software_notification> software_notification(m, "software_notification", "All the parameters "
+                                                                 "required to define a sensor notification.");
+     software_notification.def(py::init<>())
+-        .def_readwrite("category", &rs2_software_notification::category)
+-        .def_readwrite("type", &rs2_software_notification::type)
+-        .def_readwrite("severity", &rs2_software_notification::severity)
+-        .def_readwrite("description", &rs2_software_notification::description)
+-        .def_readwrite("serialized_data", &rs2_software_notification::serialized_data);
++        .def_readwrite("category", &py_software_notification::category)
++        .def_readwrite("type", &py_software_notification::type)
++        .def_readwrite("severity", &py_software_notification::severity)
++        .def_readwrite("description", &py_software_notification::description)
++        .def_readwrite("serialized_data", &py_software_notification::serialized_data);
+     /** end rs_internal.h **/
+     
+     /** rs_internal.hpp **/
+@@ -195,7 +211,9 @@
+              "read-only option", "option"_a, "val"_a)
+         .def("add_option", &rs2::software_sensor::add_option, "Register option that will be supported by the sensor",
+              "option"_a, "range"_a, "is_writable"_a=true)
+-        .def("on_notification", &rs2::software_sensor::on_notification, "notif"_a);
++        .def("on_notification", [](rs2::software_sensor& self, const py_software_notification& note) {
++            self.on_notification(note.native());
++        }, "notif"_a, py::call_guard<py::gil_scoped_release>());
+ 
+     // rs2::software_device
+     py::class_<rs2::software_device, rs2::device> software_device(m, "software_device");

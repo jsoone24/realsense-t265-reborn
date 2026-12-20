@@ -1,0 +1,134 @@
+T265 Reborn modification to librealsense v2.50.0 (2026-10-02): fix t265 runtime calibration.
+See patches/README.md for original notices and scope.
+
+--- a/src/tm2/tm-device.cpp
++++ b/src/tm2/tm-device.cpp
+@@ -884,7 +884,9 @@
+         bulk_message_request_get_camera_intrinsics request = {{ sizeof(request), DEV_GET_CAMERA_INTRINSICS }};
+         request.bCameraID = SET_SENSOR_ID(sensor_type, sensor_id);
+         bulk_message_response_get_camera_intrinsics response = {};
+-        _device->bulk_request_response(request, response);
++        if (_device->bulk_request_response(request, response) != platform::RS2_USB_STATUS_SUCCESS
++            || response.header.wStatus != SUCCESS)
++            throw io_exception("T265 camera calibration read failed");
+ 
+         rs2_intrinsics result;
+         result.width = response.intrinsics.dwWidth;
+@@ -913,7 +915,9 @@
+         bulk_message_request_get_motion_intrinsics request = {{ sizeof(request), DEV_GET_MOTION_INTRINSICS }};
+         request.bMotionID = SET_SENSOR_ID(sensor_type, sensor_id);
+         bulk_message_response_get_motion_intrinsics response = {};
+-        _device->bulk_request_response(request, response);
++        if (_device->bulk_request_response(request, response) != platform::RS2_USB_STATUS_SUCCESS
++            || response.header.wStatus != SUCCESS)
++            throw io_exception("T265 motion calibration read failed");
+ 
+         rs2_motion_device_intrinsic result{};
+         librealsense::copy_2darray<true>(result.data, response.intrinsics.flData);
+@@ -932,7 +936,9 @@
+         bulk_message_request_get_extrinsics request = {{ sizeof(request), DEV_GET_EXTRINSICS }};
+         request.bSensorID = SET_SENSOR_ID(sensor_type, sensor_id);
+         bulk_message_response_get_extrinsics response = {};
+-        _device->bulk_request_response(request, response);
++        if (_device->bulk_request_response(request, response) != platform::RS2_USB_STATUS_SUCCESS
++            || response.header.wStatus != SUCCESS)
++            throw io_exception("T265 extrinsics read failed");
+ 
+         if(response.extrinsics.bReferenceSensorID != SET_SENSOR_ID(SensorType::Pose, 0)) {
+             LOG_ERROR("Unexpected reference sensor id " << response.extrinsics.bReferenceSensorID);
+@@ -947,6 +953,12 @@
+ 
+     void tm2_sensor::set_intrinsics(const stream_profile_interface& stream_profile, const rs2_intrinsics& intr)
+     {
++        if (_is_opened || _is_streaming)
++            throw wrong_api_call_sequence_exception("Set T265 calibration before sensor open");
++        auto profile = dynamic_cast<video_stream_profile_interface*>(
++            const_cast<stream_profile_interface*>(&stream_profile));
++        if (!profile || stream_profile.get_stream_type() != RS2_STREAM_FISHEYE)
++            throw invalid_value_exception("Invalid fisheye stream");
+         bulk_message_request_set_camera_intrinsics request = {{ sizeof(request), DEV_SET_CAMERA_INTRINSICS }};
+ 
+         int stream_index =  stream_profile.get_stream_index() - 1;
+@@ -968,11 +980,22 @@
+         librealsense::copy_array(request.intrinsics.flCoeffs, intr.coeffs);
+ 
+         bulk_message_response_set_camera_intrinsics response = {};
+-        _device->bulk_request_response(request, response);
++        if (_device->bulk_request_response(request, response) != platform::RS2_USB_STATUS_SUCCESS
++            || response.header.wStatus != SUCCESS)
++            throw io_exception("T265 camera calibration write failed");
++        // Read actual volatile firmware state; the profile otherwise retains its
++        // initial factory snapshot and falsely reports success/restoration.
++        librealsense::stream_profile sp = { stream_profile.get_format(), stream_profile.get_stream_type(),
++            stream_profile.get_stream_index(), profile->get_width(), profile->get_height(),
++            stream_profile.get_framerate() };
++        auto actual = get_intrinsics(sp);
++        profile->set_intrinsics([actual]() { return actual; });
+     }
+ 
+     void tm2_sensor::set_extrinsics(const stream_profile_interface& from_profile, const stream_profile_interface& to_profile, const rs2_extrinsics& extr)
+     {
++        if (_is_opened || _is_streaming)
++            throw wrong_api_call_sequence_exception("Set T265 calibration before sensor open");
+         switch (to_profile.get_stream_type()) {
+         case RS2_STREAM_POSE:
+             set_extrinsics_to_ref(from_profile.get_stream_type(), from_profile.get_stream_index(), extr);
+@@ -1016,6 +1039,16 @@
+         default:
+             throw invalid_value_exception("Invalid stream type: set_extrinsics only support fisheye stream");
+         }
++        auto profiles = get_stream_profiles();
++        auto reference = std::find_if(profiles.begin(), profiles.end(), [](const std::shared_ptr<stream_profile_interface>& p) {
++            return p->get_stream_type() == RS2_STREAM_POSE;
++        });
++        if (reference == profiles.end())
++            throw io_exception("Missing T265 pose calibration reference");
++        for (auto& profile : profiles)
++            if (profile->get_stream_type() != RS2_STREAM_POSE)
++                environment::get_instance().get_extrinsics_graph().override_extrinsics(
++                    *profile, **reference, get_extrinsics(*profile, 0));
+     }
+ 
+     void tm2_sensor::set_extrinsics_to_ref(rs2_stream stream_type, int stream_index, const rs2_extrinsics& extr)
+@@ -1028,19 +1061,22 @@
+         librealsense::copy_array<true>(request.extrinsics.flRotation, extr.rotation);
+         librealsense::copy_array<true>(request.extrinsics.flTranslation, extr.translation);
+         bulk_message_response_set_extrinsics response = {};
+-
+-        _device->bulk_request_response(request, response);
++        if (_device->bulk_request_response(request, response) != platform::RS2_USB_STATUS_SUCCESS
++            || response.header.wStatus != SUCCESS)
++            throw io_exception("T265 extrinsics write failed");
+     }
+ 
+     void tm2_sensor::set_motion_device_intrinsics(const stream_profile_interface& stream_profile, const rs2_motion_device_intrinsic& intr)
+     {
++        if (_is_opened || _is_streaming)
++            throw wrong_api_call_sequence_exception("Set T265 calibration before sensor open");
++        auto profile = dynamic_cast<motion_stream_profile_interface*>(
++            const_cast<stream_profile_interface*>(&stream_profile));
+         int sensor_type = tm2_sensor_type(stream_profile.get_stream_type());
+         int sensor_id   = tm2_sensor_id(stream_profile.get_stream_type(), stream_profile.get_stream_index());
+ 
+-        if (sensor_id != 0 || (sensor_type != RS2_STREAM_GYRO && sensor_type != RS2_STREAM_ACCEL))
+-            throw invalid_value_exception("Invalid stream index");
+-
+-        if(sensor_type != SensorType::Gyro || sensor_type != SensorType::Accelerometer)
++        if (!profile || sensor_id != 0
++            || (sensor_type != SensorType::Gyro && sensor_type != SensorType::Accelerometer))
+             throw invalid_value_exception("Invalid stream type");
+ 
+         bulk_message_request_set_motion_intrinsics request = {{ sizeof(request), DEV_SET_MOTION_INTRINSICS }};
+@@ -1050,7 +1086,11 @@
+         librealsense::copy_array<true>(request.intrinsics.flBiasVariances, intr.bias_variances);
+ 
+         bulk_message_response_set_motion_intrinsics response = {};
+-        _device->bulk_request_response(request, response);
++        if (_device->bulk_request_response(request, response) != platform::RS2_USB_STATUS_SUCCESS
++            || response.header.wStatus != SUCCESS)
++            throw io_exception("T265 motion calibration write failed");
++        auto actual = get_motion_intrinsics(*profile);
++        profile->set_intrinsics([actual]() { return actual; });
+     }
+ 
+     void tm2_sensor::write_calibration()

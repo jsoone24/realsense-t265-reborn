@@ -1,0 +1,528 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-02",
+  "status": "PASS_REAL_HW_WITH_EXPLICIT_LIMITS",
+  "target": "original Jetson Nano, isolated Noble userspace on stock BSP",
+  "backend": "physical T265 firmware + CPU Python SDKSource/librealsense2.50.0",
+  "scope": "Actual live relocalization notifications, source epochs, volatile option restoration and stream recovery; no accuracy claim",
+  "runs": {
+    "live-motion-1": {
+      "execution_status": "MEASURED_REAL_HW",
+      "raw_result_sha256": "6c07768b7c83f8123345679711db3ae749a6bc5e725c8f8f5c22f2cf2964aa4c",
+      "payload_sha256": "4f06bd83791c9f32a8939f9bab5add7a8d6a1916bbfc152677a0a16f122af3ef",
+      "remote_exit_code": 0,
+      "source_sha256": {
+        "src/t265_reborn/__init__.py": "972b5da035a23cae0738962b9d17222cc083f30debe7f60a86a5db10a6748226",
+        "src/t265_reborn/cuda_depth.py": "f7d0288489233fd81cb76788ec82205dbd947ed048ce046a8347e89730fcb082",
+        "src/t265_reborn/depth.py": "bfb68b1c6f8a29d17121e78f25e90b5d561bc9ce4cac18e3eddd9c9fd1815c26",
+        "src/t265_reborn/geometry.py": "ff055cc0e7fcf2924736bccf047ac9643b9bf464b94136d749a22b312c72fd70",
+        "src/t265_reborn/mapping.py": "152a6540c962b8f7984170fe0a1d51ab9cfe3be7a63ef147caebaf5fc74c33fa",
+        "src/t265_reborn/model.py": "1d9493ec5c3ffe1f74f2d54aaca0957472418dad5976b91211c0397f5001bc21",
+        "src/t265_reborn/pipeline.py": "cf8ca5481807d76d52681bef7b2a0e49e9b86806dc3097c5a22a535d7bbab8b4",
+        "src/t265_reborn/recording.py": "4afdc1426a5d347b87cb7421e0dec6b00ec77317d342f71530ab42d2f86fa376",
+        "src/t265_reborn/ros.py": "2ce17e71cfe8451bc8968a3eecdc1c238ddf7d394ffa1f026f6050a45a75902a",
+        "src/t265_reborn/sdk.py": "5e35eb3b2d29b8377466b06758475a8fb65ae68affafa696d7c059a56aab7bc8",
+        "src/t265_reborn/sources.py": "0f0bec7c312362164386520d2e447290ea73df953fff3905d1a0420cbfe9439a",
+        "src/t265_reborn/verification.py": "da6eb059d2210bff67b6e594adabb450dd514c70326246eb1a02afbb162a1715",
+        "src/t265_reborn/viewer.py": "4645a63c1ec926ba42d8303e3c3c54af49e3c01de36740a3a141b6dfa2b95187",
+        "tools/t265_relocalization_probe.py": "07b17f4fc5dc54b06b8ad08babd4dd3607d744e0d2984150c5ae419d77bcee52"
+      },
+      "stages": [
+        {
+          "observation_seconds": 60.00877588200092,
+          "options": {
+            "option.enable_mapping": 1.0,
+            "option.enable_relocalization": 1.0,
+            "option.enable_pose_jumping": 1.0,
+            "option.enable_map_preservation": 0.0
+          },
+          "tracking_options_after_close": null,
+          "tracking_options_restored": null,
+          "checks": {
+            "five_streams": "PASS",
+            "real_relocalization": "NOT_OBSERVED",
+            "real_event_epoch_transition": "NOT_TESTED"
+          },
+          "confidence_counts": {
+            "2": 55,
+            "3": 11860
+          },
+          "consumed_pose_epochs": {
+            "0": 1785
+          },
+          "final_epoch": 0,
+          "relocalization_notification_count": 0,
+          "dropped": 0,
+          "clean_shutdown": true,
+          "streams": {
+            "stream.gyro:0": {
+              "count": 12013,
+              "sequence_gaps": 0,
+              "reordered": 0,
+              "nonfinite": 0
+            },
+            "stream.accel:0": {
+              "count": 3854,
+              "sequence_gaps": 0,
+              "reordered": 0,
+              "nonfinite": 0
+            },
+            "stream.fisheye:1": {
+              "count": 1800,
+              "sequence_gaps": 0,
+              "reordered": 0,
+              "nonfinite": 0
+            },
+            "stream.fisheye:2": {
+              "count": 1800,
+              "sequence_gaps": 0,
+              "reordered": 0,
+              "nonfinite": 0
+            },
+            "stream.pose:0": {
+              "count": 11915,
+              "sequence_gaps": 0,
+              "reordered": 0,
+              "nonfinite": 0
+            }
+          }
+        }
+      ]
+    },
+    "preserve-restart-1": {
+      "execution_status": "MEASURED_REAL_HW",
+      "raw_result_sha256": "40d6f602d39f492181ca25a8a6df0387ddbb00071f34f21c026f50d9755d8f07",
+      "payload_sha256": "c6f243d25dc987761adaeffa5e1937fbf722134d047cd19a9675b1aa6b06e99d",
+      "remote_exit_code": 0,
+      "source_sha256": {
+        "src/t265_reborn/__init__.py": "972b5da035a23cae0738962b9d17222cc083f30debe7f60a86a5db10a6748226",
+        "src/t265_reborn/cuda_depth.py": "f7d0288489233fd81cb76788ec82205dbd947ed048ce046a8347e89730fcb082",
+        "src/t265_reborn/depth.py": "bfb68b1c6f8a29d17121e78f25e90b5d561bc9ce4cac18e3eddd9c9fd1815c26",
+        "src/t265_reborn/geometry.py": "ff055cc0e7fcf2924736bccf047ac9643b9bf464b94136d749a22b312c72fd70",
+        "src/t265_reborn/mapping.py": "152a6540c962b8f7984170fe0a1d51ab9cfe3be7a63ef147caebaf5fc74c33fa",
+        "src/t265_reborn/model.py": "1d9493ec5c3ffe1f74f2d54aaca0957472418dad5976b91211c0397f5001bc21",
+        "src/t265_reborn/pipeline.py": "cf8ca5481807d76d52681bef7b2a0e49e9b86806dc3097c5a22a535d7bbab8b4",
+        "src/t265_reborn/recording.py": "4afdc1426a5d347b87cb7421e0dec6b00ec77317d342f71530ab42d2f86fa376",
+        "src/t265_reborn/ros.py": "2ce17e71cfe8451bc8968a3eecdc1c238ddf7d394ffa1f026f6050a45a75902a",
+        "src/t265_reborn/sdk.py": "d74888b615d2d3c74a95209fb2bb33e5869fb05620da765595b7ff29b7012675",
+        "src/t265_reborn/sources.py": "0f0bec7c312362164386520d2e447290ea73df953fff3905d1a0420cbfe9439a",
+        "src/t265_reborn/verification.py": "da6eb059d2210bff67b6e594adabb450dd514c70326246eb1a02afbb162a1715",
+        "src/t265_reborn/viewer.py": "4645a63c1ec926ba42d8303e3c3c54af49e3c01de36740a3a141b6dfa2b95187",
+        "tools/t265_relocalization_probe.py": "9438b2b1954a1db3ad15d47f9a952a8fe23374e3267ff8cfe1f1d0828dbdaf9f"
+      },
+      "stages": [
+        {
+          "observation_seconds": 10.008120705999318,
+          "options": {
+            "option.enable_mapping": 1.0,
+            "option.enable_relocalization": 1.0,
+            "option.enable_pose_jumping": 1.0,
+            "option.enable_map_preservation": 1.0
+          },
+          "tracking_options_after_close": null,
+          "tracking_options_restored": null,
+          "checks": {
+            "five_streams": "PASS",
+            "real_relocalization": "PASS",
+            "real_event_epoch_transition": "PASS"
+          },
+          "confidence_counts": {
+            "2": 1904
+          },
+          "consumed_pose_epochs": {
+            "0": 22,
+            "1": 263
+          },
+          "final_epoch": 1,
+          "relocalization_notification_count": 1,
+          "dropped": 0,
+          "clean_shutdown": true,
+          "streams": {
+            "stream.gyro:0": {
+              "count": 2002,
+              "sequence_gaps": 0,
+              "reordered": 0,
+              "nonfinite": 0
+            },
+            "stream.accel:0": {
+              "count": 643,
+              "sequence_gaps": 0,
+              "reordered": 0,
+              "nonfinite": 0
+            },
+            "stream.fisheye:1": {
+              "count": 300,
+              "sequence_gaps": 0,
+              "reordered": 0,
+              "nonfinite": 0
+            },
+            "stream.fisheye:2": {
+              "count": 300,
+              "sequence_gaps": 0,
+              "reordered": 0,
+              "nonfinite": 0
+            },
+            "stream.pose:0": {
+              "count": 1904,
+              "sequence_gaps": 0,
+              "reordered": 0,
+              "nonfinite": 0
+            }
+          }
+        },
+        {
+          "observation_seconds": 20.007302227000764,
+          "options": {
+            "option.enable_mapping": 1.0,
+            "option.enable_relocalization": 1.0,
+            "option.enable_pose_jumping": 1.0,
+            "option.enable_map_preservation": 1.0
+          },
+          "tracking_options_after_close": null,
+          "tracking_options_restored": null,
+          "checks": {
+            "five_streams": "PASS",
+            "real_relocalization": "PASS",
+            "real_event_epoch_transition": "PASS"
+          },
+          "confidence_counts": {
+            "2": 3913
+          },
+          "consumed_pose_epochs": {
+            "0": 25,
+            "1": 561
+          },
+          "final_epoch": 1,
+          "relocalization_notification_count": 1,
+          "dropped": 0,
+          "clean_shutdown": true,
+          "streams": {
+            "stream.gyro:0": {
+              "count": 4004,
+              "sequence_gaps": 0,
+              "reordered": 0,
+              "nonfinite": 0
+            },
+            "stream.accel:0": {
+              "count": 1285,
+              "sequence_gaps": 0,
+              "reordered": 0,
+              "nonfinite": 0
+            },
+            "stream.fisheye:1": {
+              "count": 600,
+              "sequence_gaps": 0,
+              "reordered": 0,
+              "nonfinite": 0
+            },
+            "stream.fisheye:2": {
+              "count": 600,
+              "sequence_gaps": 0,
+              "reordered": 0,
+              "nonfinite": 0
+            },
+            "stream.pose:0": {
+              "count": 3913,
+              "sequence_gaps": 0,
+              "reordered": 0,
+              "nonfinite": 0
+            }
+          }
+        }
+      ],
+      "native_metadata_sha256": "99f8bb4c30c2cca2938b16e88bc1ea8b9b997172455abece316b5e0981e3fe37",
+      "distinct_native_sdk_events": {
+        "learning": {
+          "log_lines": 2,
+          "distinct_session_timestamp_pairs": 1,
+          "notification_file_sha256": "8fd0c8e804d7527119452abc74c0a58b2486b430f7acbd782d59edd7e8725264"
+        },
+        "revisit": {
+          "log_lines": 2,
+          "distinct_session_timestamp_pairs": 1,
+          "notification_file_sha256": "871e0f827201318807f913b861fdef5e52e2496e36e4a6236920028074c662bf"
+        }
+      }
+    },
+    "preserve-restart-2": {
+      "execution_status": "MEASURED_REAL_HW",
+      "raw_result_sha256": "447ac0d2b6985ed1829388cae45eeee1b5e034bc7267184be78e9fd8726926ba",
+      "payload_sha256": "f6f16609a23af9232f9c7ca0231e1890dc7ed374fa8725212f03490c628b4613",
+      "remote_exit_code": 0,
+      "source_sha256": {
+        "src/t265_reborn/__init__.py": "972b5da035a23cae0738962b9d17222cc083f30debe7f60a86a5db10a6748226",
+        "src/t265_reborn/cuda_depth.py": "f7d0288489233fd81cb76788ec82205dbd947ed048ce046a8347e89730fcb082",
+        "src/t265_reborn/depth.py": "bfb68b1c6f8a29d17121e78f25e90b5d561bc9ce4cac18e3eddd9c9fd1815c26",
+        "src/t265_reborn/geometry.py": "ff055cc0e7fcf2924736bccf047ac9643b9bf464b94136d749a22b312c72fd70",
+        "src/t265_reborn/mapping.py": "152a6540c962b8f7984170fe0a1d51ab9cfe3be7a63ef147caebaf5fc74c33fa",
+        "src/t265_reborn/model.py": "1d9493ec5c3ffe1f74f2d54aaca0957472418dad5976b91211c0397f5001bc21",
+        "src/t265_reborn/pipeline.py": "cf8ca5481807d76d52681bef7b2a0e49e9b86806dc3097c5a22a535d7bbab8b4",
+        "src/t265_reborn/recording.py": "4afdc1426a5d347b87cb7421e0dec6b00ec77317d342f71530ab42d2f86fa376",
+        "src/t265_reborn/ros.py": "2ce17e71cfe8451bc8968a3eecdc1c238ddf7d394ffa1f026f6050a45a75902a",
+        "src/t265_reborn/sdk.py": "d74888b615d2d3c74a95209fb2bb33e5869fb05620da765595b7ff29b7012675",
+        "src/t265_reborn/sources.py": "0f0bec7c312362164386520d2e447290ea73df953fff3905d1a0420cbfe9439a",
+        "src/t265_reborn/verification.py": "da6eb059d2210bff67b6e594adabb450dd514c70326246eb1a02afbb162a1715",
+        "src/t265_reborn/viewer.py": "4645a63c1ec926ba42d8303e3c3c54af49e3c01de36740a3a141b6dfa2b95187",
+        "tools/t265_relocalization_probe.py": "a6420b30021f06c660e60c0877dab00ec8300668a1ea3ed38f46e4e83d56b449"
+      },
+      "stages": [
+        {
+          "observation_seconds": 10.003999425003713,
+          "options": {
+            "option.enable_mapping": 1.0,
+            "option.enable_relocalization": 1.0,
+            "option.enable_pose_jumping": 1.0,
+            "option.enable_map_preservation": 1.0
+          },
+          "tracking_options_after_close": {
+            "option.enable_map_preservation": 0.0
+          },
+          "tracking_options_restored": true,
+          "checks": {
+            "five_streams": "PASS",
+            "tracking_options_restored": "PASS",
+            "real_relocalization": "PASS",
+            "real_event_epoch_transition": "PASS"
+          },
+          "confidence_counts": {
+            "2": 1903
+          },
+          "consumed_pose_epochs": {
+            "0": 31,
+            "1": 254
+          },
+          "final_epoch": 1,
+          "relocalization_notification_count": 1,
+          "dropped": 0,
+          "clean_shutdown": true,
+          "streams": {
+            "stream.gyro:0": {
+              "count": 2001,
+              "sequence_gaps": 0,
+              "reordered": 0,
+              "nonfinite": 0
+            },
+            "stream.accel:0": {
+              "count": 642,
+              "sequence_gaps": 0,
+              "reordered": 0,
+              "nonfinite": 0
+            },
+            "stream.fisheye:1": {
+              "count": 300,
+              "sequence_gaps": 0,
+              "reordered": 0,
+              "nonfinite": 0
+            },
+            "stream.fisheye:2": {
+              "count": 300,
+              "sequence_gaps": 0,
+              "reordered": 0,
+              "nonfinite": 0
+            },
+            "stream.pose:0": {
+              "count": 1903,
+              "sequence_gaps": 0,
+              "reordered": 0,
+              "nonfinite": 0
+            }
+          }
+        },
+        {
+          "observation_seconds": 20.00766401200235,
+          "options": {
+            "option.enable_mapping": 1.0,
+            "option.enable_relocalization": 1.0,
+            "option.enable_pose_jumping": 1.0,
+            "option.enable_map_preservation": 1.0
+          },
+          "tracking_options_after_close": {
+            "option.enable_map_preservation": 0.0
+          },
+          "tracking_options_restored": true,
+          "checks": {
+            "five_streams": "PASS",
+            "tracking_options_restored": "PASS",
+            "real_relocalization": "PASS",
+            "real_event_epoch_transition": "PASS"
+          },
+          "confidence_counts": {
+            "2": 3906
+          },
+          "consumed_pose_epochs": {
+            "0": 42,
+            "1": 543
+          },
+          "final_epoch": 1,
+          "relocalization_notification_count": 1,
+          "dropped": 0,
+          "clean_shutdown": true,
+          "streams": {
+            "stream.gyro:0": {
+              "count": 4004,
+              "sequence_gaps": 0,
+              "reordered": 0,
+              "nonfinite": 0
+            },
+            "stream.accel:0": {
+              "count": 1285,
+              "sequence_gaps": 0,
+              "reordered": 0,
+              "nonfinite": 0
+            },
+            "stream.fisheye:1": {
+              "count": 600,
+              "sequence_gaps": 0,
+              "reordered": 0,
+              "nonfinite": 0
+            },
+            "stream.fisheye:2": {
+              "count": 600,
+              "sequence_gaps": 0,
+              "reordered": 0,
+              "nonfinite": 0
+            },
+            "stream.pose:0": {
+              "count": 3906,
+              "sequence_gaps": 0,
+              "reordered": 0,
+              "nonfinite": 0
+            }
+          }
+        }
+      ],
+      "native_metadata_sha256": "3fea162d483bbf1d4ccc6ef9a544223b2f82214453e44409980cdd98146208e9",
+      "distinct_native_sdk_events": {
+        "learning": {
+          "log_lines": 2,
+          "distinct_session_timestamp_pairs": 1,
+          "notification_file_sha256": "6a9e288234e7dd7697f7e140f296980bca115afa308cb7827a5bab29eba58be2"
+        },
+        "revisit": {
+          "log_lines": 2,
+          "distinct_session_timestamp_pairs": 1,
+          "notification_file_sha256": "f4a2d7b501155f3dea47c0a43dc6aded1a5a8c2c9773e047741ee8892d98d90c"
+        }
+      }
+    },
+    "default-recovery-1": {
+      "execution_status": "MEASURED_REAL_HW",
+      "raw_result_sha256": "2514d567aa113cebf595eb2d4e4cc2d47ce657d15974ce25f656c27e5e3a6a3b",
+      "payload_sha256": "e69ead4ee858a4844d88c3a0e1ac77540e38a81ad78911bf1e110ae1bdb32483",
+      "remote_exit_code": 0,
+      "source_sha256": {
+        "src/t265_reborn/__init__.py": "972b5da035a23cae0738962b9d17222cc083f30debe7f60a86a5db10a6748226",
+        "src/t265_reborn/cuda_depth.py": "f7d0288489233fd81cb76788ec82205dbd947ed048ce046a8347e89730fcb082",
+        "src/t265_reborn/depth.py": "bfb68b1c6f8a29d17121e78f25e90b5d561bc9ce4cac18e3eddd9c9fd1815c26",
+        "src/t265_reborn/geometry.py": "ff055cc0e7fcf2924736bccf047ac9643b9bf464b94136d749a22b312c72fd70",
+        "src/t265_reborn/mapping.py": "152a6540c962b8f7984170fe0a1d51ab9cfe3be7a63ef147caebaf5fc74c33fa",
+        "src/t265_reborn/model.py": "1d9493ec5c3ffe1f74f2d54aaca0957472418dad5976b91211c0397f5001bc21",
+        "src/t265_reborn/pipeline.py": "cf8ca5481807d76d52681bef7b2a0e49e9b86806dc3097c5a22a535d7bbab8b4",
+        "src/t265_reborn/recording.py": "4afdc1426a5d347b87cb7421e0dec6b00ec77317d342f71530ab42d2f86fa376",
+        "src/t265_reborn/ros.py": "2ce17e71cfe8451bc8968a3eecdc1c238ddf7d394ffa1f026f6050a45a75902a",
+        "src/t265_reborn/sdk.py": "d74888b615d2d3c74a95209fb2bb33e5869fb05620da765595b7ff29b7012675",
+        "src/t265_reborn/sources.py": "0f0bec7c312362164386520d2e447290ea73df953fff3905d1a0420cbfe9439a",
+        "src/t265_reborn/verification.py": "da6eb059d2210bff67b6e594adabb450dd514c70326246eb1a02afbb162a1715",
+        "src/t265_reborn/viewer.py": "4645a63c1ec926ba42d8303e3c3c54af49e3c01de36740a3a141b6dfa2b95187",
+        "tools/t265_relocalization_probe.py": "a6420b30021f06c660e60c0877dab00ec8300668a1ea3ed38f46e4e83d56b449"
+      },
+      "stages": [
+        {
+          "observation_seconds": 10.008005620999029,
+          "options": {
+            "option.enable_mapping": 1.0,
+            "option.enable_relocalization": 1.0,
+            "option.enable_pose_jumping": 1.0,
+            "option.enable_map_preservation": 0.0
+          },
+          "tracking_options_after_close": {},
+          "tracking_options_restored": true,
+          "checks": {
+            "five_streams": "PASS",
+            "tracking_options_restored": "NOT_APPLICABLE",
+            "real_relocalization": "NOT_OBSERVED",
+            "real_event_epoch_transition": "NOT_TESTED"
+          },
+          "confidence_counts": {
+            "2": 1911
+          },
+          "consumed_pose_epochs": {
+            "0": 286
+          },
+          "final_epoch": 0,
+          "relocalization_notification_count": 0,
+          "dropped": 0,
+          "clean_shutdown": true,
+          "streams": {
+            "stream.accel:0": {
+              "count": 643,
+              "sequence_gaps": 0,
+              "reordered": 0,
+              "nonfinite": 0
+            },
+            "stream.gyro:0": {
+              "count": 2002,
+              "sequence_gaps": 0,
+              "reordered": 0,
+              "nonfinite": 0
+            },
+            "stream.fisheye:1": {
+              "count": 300,
+              "sequence_gaps": 0,
+              "reordered": 0,
+              "nonfinite": 0
+            },
+            "stream.fisheye:2": {
+              "count": 300,
+              "sequence_gaps": 0,
+              "reordered": 0,
+              "nonfinite": 0
+            },
+            "stream.pose:0": {
+              "count": 1911,
+              "sequence_gaps": 0,
+              "reordered": 0,
+              "nonfinite": 0
+            }
+          }
+        }
+      ]
+    }
+  },
+  "limits": {
+    "capture_seconds_max": 60,
+    "remote_execution_seconds": 90,
+    "virtual_memory_bytes": 1073741824,
+    "source_archive_bytes_max": 262144
+  },
+  "sources": [
+    {
+      "url": "https://github.com/realsenseai/librealsense/blob/v2.50.0/doc/t265.md",
+      "access_date": "2026-10-02",
+      "version": "v2.50.0"
+    },
+    {
+      "url": "https://github.com/realsenseai/librealsense/blob/v2.50.0/src/tm2/tm-device.cpp",
+      "access_date": "2026-10-02",
+      "version": "v2.50.0"
+    }
+  ],
+  "sdk_archive_sha256": "c15fb7e89ec2253dfb15fce10d09796bd09ae370482708e22f1c0d6187f785c9",
+  "cpu_archive_sha256": "16ebde2b425fc27ce89aaf2dd31678605efd78b427b3f7cca33baf8bfef16bae",
+  "regression": {
+    "WSL_tests": 44,
+    "WSL_skips": 0,
+    "Nano_tests": 23,
+    "Nano_skips": 0,
+    "Nano_execution_exit": 0,
+    "Nano_raw_result_sha256": "ec606141b5ec1713c2c947acb1826965b7b2af22372dd8915a1fad75304aeb72"
+  },
+  "limitations": [
+    "Motion-only60s had no notification or observed tracker confidence0/1; actual occlusion was not established.",
+    "Map-preservation/restart is actual live camera input, not SDK-bag or firmware-loopback input; natural loop-closure robustness remains untested.",
+    "Firmware notifications and pose epochs do not establish position/map accuracy or calibrated uncertainty.",
+    "Live downstream map/GUI epoch behavior and WSL physical notification delivery were not tested here.",
+    "First motion trial checked finite timestamps/pose fields; final probe also checks motion vector finiteness.",
+    "Original wheel fusion is BLOCKED: user confirms no wheel device/measured data/calibration."
+  ]
+}

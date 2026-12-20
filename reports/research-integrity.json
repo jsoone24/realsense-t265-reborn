@@ -1,0 +1,387 @@
+{
+  "schema": 1,
+  "status": "MEASURED_EXPLORATORY_FEASIBILITY_WITH_SYNTHETIC_FAILURE",
+  "integrity_status": "NOT_ESTABLISHED",
+  "created_utc": "2026-10-03",
+  "worker_branch": "private-branch-4",
+  "base_commit": "private-revision-59",
+  "scope": "Separate motion estimator sharing fisheye images and stereo calibration/errors. Not independent sensor/error witness, core adoption, wheel fusion, held-out evaluation or validated integrity.",
+  "config": {
+    "schema": 1,
+    "experiment": "Exploratory stereo-depth independent motion witness v1",
+    "size": [
+      424,
+      400
+    ],
+    "fisheye_fov_degrees": 90,
+    "disparities": 32,
+    "block_size": 5,
+    "max_depth_m": 8,
+    "lr_check": true,
+    "min_depth_m": 0.3,
+    "max_features": 400,
+    "feature_quality": 0.01,
+    "feature_min_distance_px": 7,
+    "feature_block_size": 7,
+    "lk_window": [
+      21,
+      21
+    ],
+    "lk_levels": 3,
+    "lk_iterations": 30,
+    "lk_epsilon": 0.01,
+    "max_forward_backward_px": 1,
+    "pnp_iterations": 100,
+    "pnp_reprojection_px": 2,
+    "pnp_confidence": 0.99,
+    "min_correspondences": 12,
+    "min_inliers": 12,
+    "min_inlier_fraction": 0.5,
+    "rng_seed": 20261003,
+    "max_gt_gap_s": 0.025,
+    "max_estimated_gap_s": 0.25,
+    "rpe_delta_s": 1,
+    "position_label_m": 0.1,
+    "witness_translation_m": 0.1,
+    "witness_rotation_deg": 5,
+    "minimum_real_span_s": 30,
+    "work_deadline_seconds": 110,
+    "output_bytes": 268435456,
+    "thread_count": 1,
+    "online_pose_inputs": false,
+    "online_gt_inputs": false,
+    "scale_fit": false,
+    "continuity": "Failed edge terminates segment; next image/depth starts independent origin; no bridging or pose/GT recovery",
+    "scope": "One fixed exploratory baseline, no optimization or SLAM; witness thresholds are descriptive, not calibrated integrity guarantees"
+  },
+  "online_input_contract": "SHA-checked uint8 stereo images/calibration/timestamps only. Pose=None, imu=(), no firmware/GT/wheel/IMU input. No SDK initialized.",
+  "offline_coordinate_contract": "GT: T_gt_base*T_base_left*T_left_rect; firmware: T_fw_pose*T_pose_left*T_left_rect; VO composes inverse T_current_previous. Separate first-pose and full SE3 alignment; no scale fit.",
+  "rpe_contract": "1s; estimated trajectory bracket<=250ms for selected5Hz images; native OptiTrack start/end bracket<=25ms. Firmware uses nearest recorded pose timestamps and VO image timestamps; slight sample-set mismatch disclosed.",
+  "continuity_contract": "Failed edge ends segment; next image/depth starts independent VO origin. Disconnected whole-run metric invalid. Real selected runs had no rejected edges; failure/resumption path not exercised in real data.",
+  "baseline_repeats_per_real_run": 1,
+  "run_to_run_variation": "NOT_MEASURED; no sweep and fixed RNG seed",
+  "actual_backend": "WSL x86_64 OpenCV SGBM/LK/PnP CPU, native-depth-cpu",
+  "versions": {
+    "python": "3.12.3",
+    "opencv": "4.10.0",
+    "numpy": "1.26.4"
+  },
+  "actual_imported_source": {
+    "t265_reborn.depth": {
+      "relative_path": "src/t265_reborn/depth.py",
+      "sha256": "02f301b37854b8a44accda3e77ef94cb0ac4cadb6e9af0a700229bb0679d199b"
+    },
+    "t265_reborn.geometry": {
+      "relative_path": "src/t265_reborn/geometry.py",
+      "sha256": "3b5c097652a0d44b7cfc00e4c61d83f05c5d8467742da7193ea44c9fe8e6a81e"
+    },
+    "t265_reborn.model": {
+      "relative_path": "src/t265_reborn/model.py",
+      "sha256": "1d9493ec5c3ffe1f74f2d54aaca0957472418dad5976b91211c0397f5001bc21"
+    },
+    "t265_reborn.sources": {
+      "relative_path": "src/t265_reborn/sources.py",
+      "sha256": "0f0bec7c312362164386520d2e447290ea73df953fff3905d1a0420cbfe9439a"
+    }
+  },
+  "cases": [
+    {
+      "sequence": "office1-5",
+      "pairs": 221,
+      "span_s": 43.998242616000006,
+      "stereo_vo": {
+        "segment": 0,
+        "pairs": 221,
+        "span_s": 43.998242616000006,
+        "status": "MEASURED",
+        "associated_poses": 218,
+        "first_pose_alignment_ate_rmse_m": 0.08639168571102027,
+        "se3_alignment_ate_rmse_m": 0.05811757995941161,
+        "alignment_singular_values": [
+          439.59946295900426,
+          31.789795667984816,
+          0.0012568862891761436
+        ],
+        "scale_fit": false,
+        "rpe_pairs": 209,
+        "rpe_translation_rmse_m": 0.011151039520212819,
+        "rpe_rotation_rmse_deg": 0.5746236952672862
+      },
+      "firmware": {
+        "status": "MEASURED",
+        "associated_poses": 218,
+        "first_pose_alignment_ate_rmse_m": 0.10507199224993484,
+        "se3_alignment_ate_rmse_m": 0.04934977664482879,
+        "alignment_singular_values": [
+          419.45401649779575,
+          31.4647413326516,
+          4.7636115409932405e-06
+        ],
+        "scale_fit": false,
+        "rpe_pairs": 209,
+        "rpe_translation_rmse_m": 0.01424672603035218,
+        "rpe_rotation_rmse_deg": 1.2790079277326818
+      },
+      "tracked_edges": 220,
+      "failed_edges": 0,
+      "failure_reasons": {},
+      "segments": 1,
+      "gt_available": 218,
+      "gt_unavailable": 3,
+      "local": {
+        "global_position_bad_labels": 138,
+        "global_bad_labels_with_available_witness": 138,
+        "global_bad_labels_with_descriptive_alarm": 0,
+        "descriptive_alarm_count": 0,
+        "witness_disagreement_translation_rmse_m": 0.00569108311831433,
+        "witness_disagreement_rotation_rmse_deg": 0.3303765551610792,
+        "vo_step_gt_translation_rmse_m": 0.002920644340320407,
+        "firmware_step_gt_translation_rmse_m": 0.0053347213710565914,
+        "local_gt_bad_steps": 0
+      },
+      "post_result_cumulative": {
+        "analysis_order": "POST_RESULT_EXPLORATORY",
+        "translation_disagreement_rmse_m": 0.1647855630085948,
+        "translation_disagreement_max_m": 0.2437526578744816,
+        "rotation_disagreement_rmse_deg": 1.3944091135662577,
+        "rotation_disagreement_max_deg": 3.7133226487470785,
+        "alarms": 175,
+        "bad_labels": 138,
+        "good_labels": 80,
+        "unavailable_labels": 3,
+        "bad_label_alarm": 138,
+        "bad_label_no_alarm": 0,
+        "good_label_alarm": 34,
+        "good_label_no_alarm": 46,
+        "unavailable_label_alarm": 3,
+        "first_alarm_s": 9.999504804,
+        "first_bad_label_s": 10.399470091000001
+      },
+      "depth_valid_fraction_mean": 0.6976809954751131,
+      "depth_median_ms": 31.79334999731509,
+      "depth_plus_vo_median_ms": 37.587623999570496,
+      "runtime_s": 10.829123668998363,
+      "max_rss_kib": 107740,
+      "online_wall_s": 10.177494456002023,
+      "max_pose_image_offset_s": 0.006709965156247222,
+      "metadata_verified_after_execution": {
+        "events": true,
+        "wheel": true,
+        "groundtruth": true,
+        "calibration": true
+      },
+      "hashes": {
+        "record_manifest_sha256": "1d658cd0789c5b2db84a10f7b7f3f36243507dfdb64e7d403f10866a936642a3",
+        "config_sha256": "1c58597c1446f05e537f03d087f8cac6c2d52783f9c700d781bf85054ee23011",
+        "experiment_sha256": "82ada48bab6f958b74b4c6836e6813d8364b382a2285a21be3bc01be86c23eea",
+        "trajectory_sha256": "86cf81d0ca45f09d58b037c01d5f2efb96fca2dd4479d1464980e8b4a2d26c17"
+      },
+      "source_hashes": {
+        "source_gt_sha256": "9d364e93182d8c889a501e9e6f4f58a2b247674f93a0cc0d3546bd7a1a14cdeb",
+        "source_calibration_sha256": "de7c65e7415960789fe143a20a7a3716b35f6630fcbe46ed255a0291fdd6bcbc",
+        "raw_input_bag_sha256": "e3edee4f8703dfcd28b4bde27aa2ea17104fd1ed79295af6a5a1a3065d0f3e94"
+      },
+      "private_evidence": "private/research-integrity/office1-5-1/result.json",
+      "measurement_sha256": "14d8ca06b0e136efd7a26a19dee7680626727af93bc3a9540de07b1a5e3e0b1a",
+      "post_result_sha256": "b7c211cf6e5c94e91422c4d52cb6d79226f21c0a8f36c90e52ad038e1e2fa957"
+    },
+    {
+      "sequence": "office1-7",
+      "pairs": 169,
+      "span_s": 33.598527908,
+      "stereo_vo": {
+        "segment": 0,
+        "pairs": 169,
+        "span_s": 33.598527908,
+        "status": "MEASURED",
+        "associated_poses": 169,
+        "first_pose_alignment_ate_rmse_m": 0.050812442555920004,
+        "se3_alignment_ate_rmse_m": 0.035025968700316185,
+        "alignment_singular_values": [
+          361.41626248688954,
+          21.845015279690898,
+          0.0002690764600359778
+        ],
+        "scale_fit": false,
+        "rpe_pairs": 163,
+        "rpe_translation_rmse_m": 0.008944306699405019,
+        "rpe_rotation_rmse_deg": 0.49702069750331973
+      },
+      "firmware": {
+        "status": "MEASURED",
+        "associated_poses": 169,
+        "first_pose_alignment_ate_rmse_m": 0.18099471163860864,
+        "se3_alignment_ate_rmse_m": 0.13888086286314108,
+        "alignment_singular_values": [
+          387.73977025759115,
+          21.654813006268448,
+          0.0006896280842169549
+        ],
+        "scale_fit": false,
+        "rpe_pairs": 164,
+        "rpe_translation_rmse_m": 0.01997303697821564,
+        "rpe_rotation_rmse_deg": 0.5715409876838929
+      },
+      "tracked_edges": 168,
+      "failed_edges": 0,
+      "failure_reasons": {},
+      "segments": 1,
+      "gt_available": 169,
+      "gt_unavailable": 0,
+      "local": {
+        "global_position_bad_labels": 71,
+        "global_bad_labels_with_available_witness": 71,
+        "global_bad_labels_with_descriptive_alarm": 0,
+        "descriptive_alarm_count": 0,
+        "witness_disagreement_translation_rmse_m": 0.004889301782681231,
+        "witness_disagreement_rotation_rmse_deg": 0.10303636015567894,
+        "vo_step_gt_translation_rmse_m": 0.00308943102917327,
+        "firmware_step_gt_translation_rmse_m": 0.004674000379700536,
+        "local_gt_bad_steps": 0
+      },
+      "post_result_cumulative": {
+        "analysis_order": "POST_RESULT_EXPLORATORY",
+        "translation_disagreement_rmse_m": 0.14982131164929688,
+        "translation_disagreement_max_m": 0.3118175828054868,
+        "rotation_disagreement_rmse_deg": 1.5994215334426685,
+        "rotation_disagreement_max_deg": 3.6212199084478476,
+        "alarms": 62,
+        "bad_labels": 71,
+        "good_labels": 98,
+        "unavailable_labels": 0,
+        "bad_label_alarm": 62,
+        "bad_label_no_alarm": 9,
+        "good_label_alarm": 0,
+        "good_label_no_alarm": 98,
+        "unavailable_label_alarm": 0,
+        "first_alarm_s": 21.80172801,
+        "first_bad_label_s": 20.401798963
+      },
+      "depth_valid_fraction_mean": 0.7632042676119236,
+      "depth_median_ms": 31.1834220046876,
+      "depth_plus_vo_median_ms": 37.2950579985627,
+      "runtime_s": 8.06028618599521,
+      "max_rss_kib": 96932,
+      "online_wall_s": 7.546831899002427,
+      "max_pose_image_offset_s": 0.0025043761562493216,
+      "metadata_verified_after_execution": {
+        "events": true,
+        "wheel": true,
+        "groundtruth": true,
+        "calibration": true
+      },
+      "hashes": {
+        "record_manifest_sha256": "3b216d15bff9c12064700a9ceadca133cf762cfa2a4dd50ef77f786b654511a6",
+        "config_sha256": "1c58597c1446f05e537f03d087f8cac6c2d52783f9c700d781bf85054ee23011",
+        "experiment_sha256": "82ada48bab6f958b74b4c6836e6813d8364b382a2285a21be3bc01be86c23eea",
+        "trajectory_sha256": "94564f651a3ad1db0811a81ee50b0ab58ad81a62363c4107af0affaf88381aac"
+      },
+      "source_hashes": {
+        "source_gt_sha256": "a306837d993b43ab2743e92bab320dd261e73967a493019e6ba4e55310e8192e",
+        "source_calibration_sha256": "97463bfc21b7414f8d1fe7fd2cf768368158536edb5c4ce9d0f051649d7d45c5",
+        "raw_input_bag_sha256": "ffd010a83e78a2bbcdca8bb9b366b62105ec1f17fe22745dcc7fb52a44cb276c"
+      },
+      "private_evidence": "private/research-integrity/office1-7-1/result.json",
+      "measurement_sha256": "f7c89f782aceb453b24a6f0809098c701841c1d39b77f5c441154635b04f854c",
+      "post_result_sha256": "8a5d1d1efeaf117a7df9bd2e998ea57d817dcef6d6d5fc4ef24bdc66938c3689"
+    }
+  ],
+  "synthetic": {
+    "summary": {
+      "summary": {
+        "status": "MEASURED",
+        "associated_poses": 20,
+        "first_pose_alignment_ate_rmse_m": 0.002607601697028488,
+        "se3_alignment_ate_rmse_m": 0.0013874556175652582,
+        "alignment_singular_values": [
+          0.00645965893558423,
+          0.0,
+          0.0
+        ],
+        "scale_fit": false,
+        "rpe_pairs": 0,
+        "rpe_translation_rmse_m": null,
+        "rpe_rotation_rmse_deg": null
+      },
+      "segments": 1,
+      "expected_end_translation_m": 0.057,
+      "estimated_end_translation_m": [
+        0.06164717193370928,
+        0.0001570397499406289,
+        0.00013208039894408943
+      ],
+      "backend": "opencv-sgbm-cpu/native-depth-cpu",
+      "fixture": "Existing known2m translating optical plane; pose stripped before VO"
+    },
+    "endpoint_gate": "FAIL_3MM_END_TRANSLATION",
+    "actual_x_m": 0.057,
+    "estimated_x_m": 0.06164717193370928,
+    "end_x_error_m": 0.004647171933709275,
+    "checks_total": 3,
+    "checks_pass": 2,
+    "checks_fail": 1,
+    "standalone_exit": 1,
+    "known_nonplanar_transform_with_outliers": "PASS_1E_MINUS6_TOLERANCE",
+    "insufficient_correspondences_contract": "PASS_UNAVAILABLE",
+    "assertion_unchanged": true,
+    "threshold_changed": false,
+    "skip": false,
+    "expectedFailure": false,
+    "limitation": "Subpixel raster/warp/depth/PnP conditioning not separated; fixture<1s so1sRPE unavailable.",
+    "checks_lineage": {
+      "original_path": "tests/test_research_integrity.py",
+      "original_sha256": "0586710f60ec75e98e88631a44752809e8e1920c7494128d766cb31b528b0e9d",
+      "new_path": "experiments/research_integrity_checks.py",
+      "new_sha256": "27ac4533ddbda3e157c1a3b0f7e55e5bb81fc106d32f6eb2477dc1abcd062034",
+      "append_only": "CLI unittest.main entrypoint",
+      "original_command": "bash scripts/python_legacy.sh -B -m unittest discover -s tests -p test_research_integrity.py -v",
+      "original_status": "2PASS/1FAIL",
+      "new_exit": 1
+    },
+    "evidence": "private/research-integrity/{synthetic-tests.log,standalone-checks.log,checks-lineage.json}"
+  },
+  "budgets": {
+    "per_run_timeout_s": 120,
+    "work_deadline_s": 110,
+    "address_space_limit_bytes": 1073741824,
+    "new_evidence_limit_bytes": 268435456,
+    "new_download_bytes": 0,
+    "thread_count": 1,
+    "camera_access": false,
+    "nano_access": false,
+    "actual_private_evidence_bytes": 617215
+  },
+  "conclusions": [
+    "Both long runs produce connected image-only VO and measured OptiTrack errors: executed feasibility, not integrity/accuracy/parity PASS.",
+    "Office1-7 VO has smaller GT errors here. Office1-5 is alignment-sensitive: VO first-pose ATE/RPE lower; firmware full SE3 ATE lower.",
+    "Fixed local0.1m/5deg gate alarms0, missing138/71 global>0.1m firmware labels; no local GT step error>0.1m.",
+    "Post-result cumulative diagnostic preserves threshold and no-GT gauge: Office1-5 has34 good-label and3 unavailable-label alarms; Office1-7 misses9 bad labels. Frames are correlated, not209 independent failure cases.",
+    "Synthetic3mm endpoint gate fails by4.65mm. Research harness remains exit1; separated from product unittest discovery per Lead instruction, no skip/expectedFailure.",
+    "No natural tracking outage observed. Global first-pose labels include alignment/timing/extrinsic sensitivity; not causal firmware fault labels.",
+    "Prior D435 sensor agreement is not absolute depth truth; sensor/calibration/occlusion uncertainty remains. No new D435 evaluation or causal bias attribution.",
+    "No core monitor adoption or RL evidence. Follow-up needs predeclared independent scene/sequence holdout and cumulative timing/alignment/uncertainty protocol, plus synthetic scale diagnosis."
+  ],
+  "references": [
+    {
+      "title": "OpenCV4.10 PnP",
+      "url": "https://docs.opencv.org/4.10.0/d5/d1f/calib3d_solvePnP.html",
+      "accessed": "2026-10-03"
+    },
+    {
+      "title": "OpenCV4.10 LK",
+      "url": "https://docs.opencv.org/4.10.0/dc/d6b/group__video__track.html",
+      "accessed": "2026-10-03"
+    },
+    {
+      "path": "reports/openloris-depth-reference.json",
+      "sha256": "a2cf81d8d8753baadc1b6103764a272c11ac080e36fa74301c91bfa4c8053ee2"
+    },
+    {
+      "path": "reports/openloris-long-compute-budget.json"
+    },
+    {
+      "path": "reports/openloris-wheel-series.json"
+    }
+  ],
+  "integration_scope": "Exploratory artifacts/report only; standalone quality checks intentionally FAIL. Product tests/core/API and STATUS/matrix untouched."
+}

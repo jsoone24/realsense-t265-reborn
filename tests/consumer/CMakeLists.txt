@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.22)
+project(reborn_installed_consumer LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+find_package(t265_reborn 0.1 CONFIG REQUIRED)
+add_executable(installed-example ../../examples/geometry.cpp)
+target_link_libraries(installed-example PRIVATE t265_reborn::reborn_geometry)

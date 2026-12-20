@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "accessed_at": "2026-10-02",
+  "dependencies": [
+    {
+      "name": "librealsense-2.50.0",
+      "url": "https://codeload.github.com/realsenseai/librealsense/tar.gz/refs/tags/v2.50.0",
+      "commit": "c94410a420b74e5fb6a414bd12215c05ddd82b69",
+      "sha256": "cafeb2ed1efe5f42c4bd874296ce2860c7eebd15a9ce771f94580e0d0622098d",
+      "bytes": 69295008,
+      "path": ".deps/downloads/librealsense-v2.50.0.tar.gz",
+      "kind": "tar",
+      "extract_to": ".deps/src"
+    },
+    {
+      "name": "librealsense-2.53.1",
+      "url": "https://codeload.github.com/realsenseai/librealsense/tar.gz/refs/tags/v2.53.1",
+      "commit": "23b0904ba126e87327bc2908c1a5f79342eae867",
+      "sha256": "e09d0cca0316fa02427ce749c4e9cc8d34e3a86c127b32a8dca3ef483e71e908",
+      "bytes": 69469865,
+      "path": ".deps/downloads/librealsense-v2.53.1.tar.gz",
+      "kind": "tar",
+      "extract_to": ".deps/src"
+    },
+    {
+      "name": "libglfw3-dev",
+      "version": "3.3.10-1build1",
+      "url": "https://archive.ubuntu.com/ubuntu/pool/universe/g/glfw3/libglfw3-dev_3.3.10-1build1_amd64.deb",
+      "sha256": "f443edfb2a591c81e13292eebf177c08b8a1cc98be5c877cb7e088ab6e6b6377",
+      "bytes": 41546,
+      "path": ".deps/downloads/libglfw3-dev_3.3.10-1build1_amd64.deb",
+      "kind": "deb",
+      "extract_to": ".deps/sysroot",
+      "profile": "ubuntu24.04-x86_64"
+    },
+    {
+      "name": "libglfw3",
+      "version": "3.3.10-1build1",
+      "url": "https://archive.ubuntu.com/ubuntu/pool/universe/g/glfw3/libglfw3_3.3.10-1build1_amd64.deb",
+      "sha256": "40b75a7cf3c6afa6dcc9732f84dd4c044228e449a09bfcca169ab1631baaf096",
+      "bytes": 80480,
+      "path": ".deps/downloads/libglfw3_3.3.10-1build1_amd64.deb",
+      "kind": "deb",
+      "extract_to": ".deps/sysroot",
+      "profile": "ubuntu24.04-x86_64"
+    },
+    {
+      "name": "libusb-1.0-0-dev",
+      "version": "2:1.0.27-1",
+      "url": "https://archive.ubuntu.com/ubuntu/pool/main/libu/libusb-1.0/libusb-1.0-0-dev_1.0.27-1_amd64.deb",
+      "sha256": "01228d4112c04152ae5976563ac6c00fb1dcd8f620232395da6dc67af975003b",
+      "bytes": 77666,
+      "path": ".deps/downloads/libusb-1.0-0-dev_2%3a1.0.27-1_amd64.deb",
+      "kind": "deb",
+      "extract_to": ".deps/sysroot",
+      "profile": "ubuntu24.04-x86_64"
+    },
+    {
+      "name": "D4XX_FW_Image-5.13.0.50.bin",
+      "url": "https://librealsense.intel.com/Releases/RS4xx/FW/D4XX_FW_Image-5.13.0.50.bin",
+      "sha256": "c30da0560cdfb56521ded95579f9c7c116419d217b4a71651bc5d8522b7c7dce",
+      "bytes": 1573660,
+      "path": ".deps/firmware/Releases/RS4xx/FW/D4XX_FW_Image-5.13.0.50.bin",
+      "kind": "file",
+      "redistribution": "NOT_CLEARED"
+    },
+    {
+      "name": "SR3XX_FW_Image-3.26.1.0.bin",
+      "url": "https://librealsense.intel.com/Releases/SR300/FW/SR3XX_FW_Image-3.26.1.0.bin",
+      "sha256": "c4ac2144df13c3a64fca9d16c175595c903e6e45f02f0f238630a223b07c14d1",
+      "bytes": 787036,
+      "path": ".deps/firmware/Releases/SR300/FW/SR3XX_FW_Image-3.26.1.0.bin",
+      "kind": "file",
+      "redistribution": "NOT_CLEARED"
+    },
+    {
+      "name": "target-0.2.0.951.mvcmd",
+      "url": "https://librealsense.intel.com/Releases/TM2/FW/target/0.2.0.951/target-0.2.0.951.mvcmd",
+      "sha256": "0265fd111611908b822cdaf4a3fe5b631c50539b2805d2f364c498aa71c007c0",
+      "bytes": 9323648,
+      "path": ".deps/firmware/Releases/TM2/FW/target/0.2.0.951/target-0.2.0.951.mvcmd",
+      "kind": "file",
+      "redistribution": "NOT_CLEARED"
+    },
+    {
+      "name": "L51X_FW_Image-1.5.8.1.bin",
+      "url": "https://librealsense.intel.com/Releases/L5xx/FW/L51X_FW_Image-1.5.8.1.bin",
+      "sha256": "87a9a91b613d9d807b2bfc424abe9cac63cad75dfc04718592c44777cb0b4452",
+      "bytes": 1573660,
+      "path": ".deps/firmware/Releases/L5xx/FW/L51X_FW_Image-1.5.8.1.bin",
+      "kind": "file",
+      "redistribution": "NOT_CLEARED"
+    },
+    {
+      "name": "L53X_FW_Image-3.5.5.1.bin",
+      "url": "https://librealsense.intel.com/Releases/L5xx/FW/L53X_FW_Image-3.5.5.1.bin",
+      "sha256": "b837b2cff2b270b89eed3c0b212ab4108389a20b6e07c19dd5957918ff9ce7e0",
+      "bytes": 1573660,
+      "path": ".deps/firmware/Releases/L5xx/FW/L53X_FW_Image-3.5.5.1.bin",
+      "kind": "file",
+      "redistribution": "NOT_CLEARED"
+    },
+    {
+      "name": "librealsense-2.58.4",
+      "url": "https://codeload.github.com/realsenseai/librealsense/tar.gz/refs/tags/v2.58.4",
+      "bytes": 34261091,
+      "sha256": "3d07cafd0fc5c1b1803e1f6418cf7375a387593e873d3897015b8ec94be20e74",
+      "path": ".deps/downloads/librealsense-v2.58.4.tar.gz",
+      "kind": "tar",
+      "extract_to": ".deps/src"
+    },
+    {
+      "name": "pybind11-2.13.6",
+      "url": "https://codeload.github.com/pybind/pybind11/tar.gz/refs/tags/v2.13.6",
+      "bytes": 800804,
+      "sha256": "e08cb87f4773da97fa7b5f035de8763abc656d87d5773e62f6da0587d1f0ec20",
+      "path": ".deps/downloads/pybind11-v2.13.6.tar.gz",
+      "kind": "tar",
+      "extract_to": ".deps/src"
+    },
+    {
+      "name": "nlohmann-json3-dev",
+      "version": "3.11.3-1",
+      "url": "https://archive.ubuntu.com/ubuntu/pool/universe/n/nlohmann-json3/nlohmann-json3-dev_3.11.3-1_all.deb",
+      "sha256": "85e4e95dc4bdc6034d593e1933ee88e085319fee36cae83c178e8ddc1a66e8fd",
+      "bytes": 189676,
+      "path": ".deps/downloads/nlohmann-json3-dev_3.11.3-1_all.deb",
+      "kind": "deb",
+      "extract_to": ".deps/sysroot"
+    }
+  ]
+}

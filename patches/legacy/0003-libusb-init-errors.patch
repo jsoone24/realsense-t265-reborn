@@ -1,0 +1,32 @@
+T265 Reborn modification to librealsense v2.50.0 (2026-10-02): libusb init errors.
+See patches/README.md for original notices and scope.
+
+--- a/src/libusb/context-libusb.cpp
++++ b/src/libusb/context-libusb.cpp
+@@ -3,6 +3,7 @@
+ 
+ #include "context-libusb.h"
+ #include "../types.h"
++#include <stdexcept>
+ 
+ namespace librealsense
+ {
+@@ -12,9 +13,16 @@
+             auto sts = libusb_init(&_ctx);
+             if(sts != LIBUSB_SUCCESS)
+             {
+-                LOG_ERROR("libusb_init failed");
++                throw std::runtime_error(std::string("libusb_init failed: ") + libusb_error_name(sts));
+             }
+-            _count = libusb_get_device_list(_ctx, &_list);
++            const auto count = libusb_get_device_list(_ctx, &_list);
++            if(count < 0)
++            {
++                libusb_exit(_ctx);
++                _ctx = nullptr;
++                throw std::runtime_error(std::string("libusb_get_device_list failed: ") + libusb_error_name(int(count)));
++            }
++            _count = size_t(count);
+         }
+         
+         usb_context::~usb_context()

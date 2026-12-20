@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "status": "PASS_RECTIFIED_CAMERAINFO_CDR_CONTRACT",
+  "scope": "Optional ROS2 Jazzy message semantics and recorded synthetic check-only replay; no DDS transport or live clock/TF",
+  "base_commit": "private-revision-58",
+  "new_tests": 4,
+  "new_skips": 0,
+  "full_tests": 88,
+  "full_skips": 0,
+  "tests_wall_s": 0.9963107449948438,
+  "tests_source_sha256": {
+    "src/t265_reborn/ros.py": "740e3e905b22a922ef3f031d5e75e0482266409ce7ad294e02ec7f77d0236f43",
+    "tests/test_ros_calibration.py": "69a205846116a0695d78b0aafbb317e563d4fdf696f0659339cb513e9b3b6cac",
+    "src/t265_reborn/depth.py": "02f301b37854b8a44accda3e77ef94cb0ac4cadb6e9af0a700229bb0679d199b",
+    "src/t265_reborn/model.py": "1d9493ec5c3ffe1f74f2d54aaca0957472418dad5976b91211c0397f5001bc21"
+  },
+  "message_definition_sha256": "1fced83678f5f2708aff8540987594692452de9f0b43905ce3bfba689226f3aa",
+  "input_recipe": {
+    "synthetic_source": "frames1,default seed7,192x128,fx160,baseline.1m",
+    "kb4": "seed3,212x200,Kfxfy102,cx105.5,cy99.5,D[.01,-.005,0,0],Rz.025,t[-.06,.005,0]",
+    "expected_forward_view": "90deg,focal100,cx105.5,cy99.5",
+    "ros_timestamp_s": 1.9999999996
+  },
+  "input_recipe_sha256": "fb6b381ff5c38574dd600d9bc2693c0523d89307730c7cdc2e59489524d73d9a",
+  "fixture_manifest_sha256": "059575c4d6588e4980d3d30b3a574ab9e6a23f15f9b5c9e70f85d2e2539611c9",
+  "example_source_sha256": "611c096d5657c0e16b90817725279047765ea8ef59d1ee930d5ac279e47ed32d",
+  "example_execution": {
+    "command": [
+      "env",
+      "OPENBLAS_NUM_THREADS=1",
+      "OMP_NUM_THREADS=1",
+      "timeout",
+      "--signal=TERM",
+      "--kill-after=5",
+      "120",
+      "bash",
+      "<project>/scripts/python_ros.sh",
+      "-B",
+      "<project>/private/worker-worktrees/platform-repro/private/ros-calibration-contract/run_example.py"
+    ],
+    "exit_code": 0,
+    "wall_s": 0.2933400430047186
+  },
+  "example_result": {
+    "status": "PASS_CDR_CONTENT",
+    "frames": 3,
+    "requested_cap": 3,
+    "projection_hashes": [
+      "9bc01661eeaf73537ab608e2d59634eb1293736a899d2d87db681825cb750d50"
+    ],
+    "last_metadata": {
+      "source_calibration_hash": "62690f122f75e68700769f31dcdb9ce676e79f078ed188e3563909c9ec4dd89c",
+      "rectified_projection_sha256": "9bc01661eeaf73537ab608e2d59634eb1293736a899d2d87db681825cb750d50",
+      "sensor_timestamp_s": 0.06666666666666667,
+      "sensor_clock": "synthetic",
+      "time_mapping": {
+        "kind": "explicit source-origin relative simulation time",
+        "source_origin_s": 0.0
+      },
+      "depth_quantity": "rectified_left_Z_metres",
+      "invalid_depth": "NaN",
+      "frame_id": "left_rectified_optical",
+      "R_rectified_raw_left": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_info_model": "already-rectified virtual left pinhole; D=0,R=I,P=[K|0]",
+      "backend": "opencv-sgbm-cpu/native-depth-cpu",
+      "robot_tf": "not supplied",
+      "covariance": "not supplied"
+    },
+    "dds_initialized": false,
+    "sdk_opened": false,
+    "scope": "Recorded/synthetic depth CameraInfo; no live clock synchronization or robot TF"
+  },
+  "contract": {
+    "camera": "already-rectified virtual left pinhole",
+    "K": "DepthResult.K",
+    "P": "[DepthResult.K|0]",
+    "D": "zero5 plumb_bob",
+    "R": "identity in the virtual rectified frame",
+    "depth": "metres along rectified left +Z, NaN invalid",
+    "header": "Image/CameraInfo identical explicit mapped ROS stamp and frame",
+    "raw_KB4": "kept in source calibration; not re-advertised as processed camera distortion",
+    "original_rectification": "R_rectified_raw_left metadata, never applied twice",
+    "time_mapping": "source-origin relative simulation explicitly declared; original clock/time retained"
+  },
+  "limits": {
+    "deadline_s": 840,
+    "per_check_s": 120,
+    "memory_cap_bytes": 1073741824,
+    "new_evidence_cap_bytes": 67108864,
+    "threads": 1
+  },
+  "preserved_prior_run": "First4-tests CDR PASS without RLIMIT_AS retained as result-first-uncapped.json; capped4+88 follows",
+  "sdk_or_hardware_opened": false,
+  "nano_accessed": false,
+  "downloads": 0,
+  "rclpy_initialized": false,
+  "new_dds_publisher_transport": "NOT_TESTED; check-only branch tested",
+  "live_clock_sync": "NOT_TESTED",
+  "robot_TF_or_CameraInfo_raw_fisheye": "NOT_IMPLEMENTED",
+  "depth_accuracy_or_tracking_improvement": "NOT_CLAIMED",
+  "evidence": {
+    "tests": "private/ros-calibration-contract/result.json",
+    "example": "private/ros-calibration-contract/example-execution.json",
+    "example_stdout": "private/ros-calibration-contract/example.stdout",
+    "logs": "private/ros-calibration-contract/{new-tests,full-tests}.log"
+  }
+}
