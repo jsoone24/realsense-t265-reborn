@@ -1,6 +1,8 @@
 # T265 Reborn
 
-T265 Reborn computes depth from stereo images and builds maps on Linux. Start with synthetic frames on the CPU or connect a RealSense T265 using the [hardware setup guide](docs/reproduce.md). The Python package reads synthetic frames, neutral recordings and SDK streams through a common interface. The geometry header also works in a C++17 project.
+I started T265 Reborn because I wanted to keep using the RealSense T265 after [librealsense dropped support for it](https://github.com/realsenseai/librealsense/issues/11843). The camera's two fisheye images form a stereo pair. This project uses them to estimate depth and build 3D maps on Linux.
+
+You can try the [CPU example](#try-the-cpu-pipeline) with synthetic frames, replay a recording or [connect a T265](docs/reproduce.md). All three use the same Python interface. The [C++17 geometry example](#check-the-geometry-header) runs on its own.
 
 [한국어 시작 안내](START_HERE.md) · [API](docs/api.md) · [Compatibility](docs/compatibility.md) · [Known issues](docs/known-issues.md)
 
